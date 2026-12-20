@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup and restoration | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>09 · Backup and restoration</h1>
+<p>A 48Link backup is a ZIP of objects from the calculator’s current directory. Use it when you want to restore individual objects later. It does not recursively walk other directories or take a complete image of calculator RAM, the live stack or memory cards. An emulator profile checkpoint serves a separate purpose and is saved with <strong>Stop Emulator</strong>.</p>
+<h2 id="create">Back up the current directory</h2>
+<ol>
+<li>Use <strong>Choose Directory</strong> to select a writable PC destination. On the calculator, select the directory to preserve. For an emulator or physical calculator, set the transfer mode to <strong>BIN</strong> and connect.</li>
+<li>Check the calculator path and listing. The directory needs at least one object. Unreadable rows, unsupported names or names that differ only by case prevent a complete backup. Inspect the entries before proceeding.</li>
+<li>Choose <strong>Backup</strong>. Review the target and output directory, then confirm. 48Link receives each listed object, adds its metadata and SHA-256 digest to the manifest, checks that the directory listing stayed stable and verifies the archive before saving it.</li>
+<li>Check the Activity Log and use <strong>Open PC Directory</strong> to locate the ZIP. Existing backups keep their filenames. Cancellation or an incomplete read prevents publication of a new archive.</li>
+</ol>
+<h2 id="destinations">Recognise the source</h2>
+<table><thead><tr><th scope="col">Source</th><th scope="col">Location beneath the selected PC directory</th></tr></thead><tbody>
+<tr><td>Offline Demo</td><td><code>DEMO_…zip</code></td></tr>
+<tr><td>Physical Calculator</td><td><code>GX_…zip</code></td></tr>
+<tr><td>HP48GX Emulator</td><td><code>emulator-backups/&lt;profile-name-and-id&gt;/EMU_…zip</code></td></tr>
+</tbody></table>
+<p>The manifest records the target and directory. Emulator archives also identify the profile. 48Link can read the original GXLink 1 manifest format as well as compatible 48Link backups. Use <strong>Transfers → Verify backup archive…</strong> to check a ZIP offline. The checks cover member names, formats, CRCs, recorded sizes and SHA-256 digests. A successful integrity check shows that the contents agree with the manifest. Choose archives from a source you trust.</p>
+<h2 id="restore">Preview and restore selected objects</h2>
+<ol>
+<li>Connect the matching target, using BIN on a calculator. A demo archive restores to Offline Demo, a physical archive to a physical calculator, and an emulator archive to its recorded profile. For a physical restore confirm the intended device, <strong>FMT BIN</strong> and <strong>OVRW</strong> off.</li>
+<li>Check the active calculator directory. Choose <strong>Transfers → Restore backup…</strong> and select the ZIP. Read the source directory, destination directory, target, time and object sizes in the preview.</li>
+<li>Tick only the objects you want to restore. Existing, case-colliding and reserved names are blocked. A different empty directory on the same permitted target is one way to recover a copy without touching an existing object.</li>
+<li>Review the names and destination in the final confirmation. Approve only that selection. 48Link reads back each uploaded object before starting the next, even when ordinary upload verification is off.</li>
+</ol>
+<h2 id="partial">If restoration stops early</h2>
+<p>Read the report for the names already verified, the object being processed and those still pending. The verified objects remain in the destination. Refresh and inspect the affected name before retrying. Leave the 48Link window open if an upload outcome is uncertain so <a href="08-transfers.html#interruption">Inspect a previous upload</a> can compare the object. Select only the remaining eligible objects in a new preview. Keep the original ZIP throughout recovery.</p>
+<p>For a damaged or mismatched archive, see <a href="17-troubleshooting.html">Troubleshooting</a>. See <a href="18-data-privacy.html">Data storage and privacy</a> for the distinction between PC files, emulator profiles and backups.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="08-transfers.html">Previous · Sending and receiving objects</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="10-user-rpl.html">Next · Introduction to User RPL</a></p></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,225 @@
+{
+  "model": "HP48GX",
+  "revision": "R",
+  "rom_sha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+  "engine": "Saturnus v0.12.1",
+  "engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+  "stock_reference_sha256": "29d932785acfbed7388e8eb979619fe965658a1a0d050e76ccbc831260115ebb",
+  "result": "passed",
+  "examples": [
+    {
+      "command": "ABS",
+      "source": "« -17 ABS »",
+      "source_sha256": "06dd1601afa39b644a326bb504eb2c7de90dfc11b1fa1c15723c4c2f00598d75",
+      "remote": "REFA",
+      "transfer_sha256": "3c46f4775527dcc072ad1f43442c6d2d1904ad32a50be19ae49eae034923f920",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< -17 ABS\r\n\\>>\r\n",
+      "stack": [
+        77,
+        17
+      ],
+      "lcd_sha256": "f4d72525dd5ad4668f14ac47c06a28f66556501d69c98f1f7df7d7a9127c0634",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "DUP",
+      "source": "« 13 DUP + »",
+      "source_sha256": "caae0626c08ce30fe90ba9c7465a9fcd1a85ee64269f4392cdea2c8a0883f5c0",
+      "remote": "REFB",
+      "transfer_sha256": "15db98cc3553758be383cb35412e9cbb22973229d77d0a9f260c70db8d8f2a7f",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< 13 DUP +\r\n\\>>\r\n",
+      "stack": [
+        77,
+        26
+      ],
+      "lcd_sha256": "5e576c4805c054dc53b385f6f785974556fa52ce31b6b7451809c35dd71887e4",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "DET",
+      "source": "« [[ 2 0 ] [ 0 3 ]] DET »",
+      "source_sha256": "5232f9647376ba51b7509410d0af019be5af4cdbc91a6ebf050bfd3fde04a63f",
+      "remote": "REFC",
+      "transfer_sha256": "5acdc00d4e8f68ed62d6b86d7c6fd8030c5f47b8e0a7307fffdf02ae7b5318fa",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<<\r\n[[ 2 0 ]\r\n [ 0 3 ]]\r\nDET\r\n\\>>\r\n",
+      "stack": [
+        77,
+        6
+      ],
+      "lcd_sha256": "aa1cd36a43b3471e1625b25e43ca195afa76080b30cb5f6698e878c2ffce7c14",
+      "readback_verification": "unavailable"
+    },
+    {
+      "command": "DOT",
+      "source": "« [ 1 2 ] [ 3 4 ] DOT »",
+      "source_sha256": "087a61a4cd41ea295f99b4c1788424f52fbb0ff92cfdb06b06fad487007b68f7",
+      "remote": "REFD",
+      "transfer_sha256": "2c258540dcac6101e175867c1cb1982780183bf4edf9959edcd00dc9dc6c0772",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<<\r\n[ 1 2 ]\r\n[ 3 4 ]\r\nDOT\r\n\\>>\r\n",
+      "stack": [
+        77,
+        11
+      ],
+      "lcd_sha256": "b42e3bd62362ba84354666b6fa762ba6ad040235666eae3fdf6166ae6c871d4d",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "GET",
+      "source": "« { 3 8 13 } 2 GET »",
+      "source_sha256": "709c5f70988f9e184150e835bae297167873f3c7395632af2f29c2fe4a18c88e",
+      "remote": "REFE",
+      "transfer_sha256": "40dd6f7975529993a68f9fd9cae1b380fb4088b4b7598027ecae1a1970ec22a5",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< { 3 8 13 } 2 GET\r\n\\>>\r\n",
+      "stack": [
+        77,
+        8
+      ],
+      "lcd_sha256": "1036c8b28c2a950a2badae9cd03d41c811ded2e344beeefffff7e6704b0de713",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "NUM",
+      "source": "« \"A\" NUM »",
+      "source_sha256": "d262b76a52e1c193009ab7927e9dca46dc3abbeb7663efc26433b784927f093b",
+      "remote": "REFF",
+      "transfer_sha256": "7b44eecd506c57f248b22366ef5915e2fab97f9333ebe4fc3ad5fb8112672b03",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< \"A\" NUM\r\n\\>>\r\n",
+      "stack": [
+        77,
+        65
+      ],
+      "lcd_sha256": "6d7f0836ed656dd2b74b840ddb74f16b5644a5182ffa756170de4bd67ef859b4",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "UVAL",
+      "source": "« 12_m UVAL »",
+      "source_sha256": "28170fb6537154f40402d1c0eb70e8937a2c95fc5b6dead1f58b9c356dd0af58",
+      "remote": "REFG",
+      "transfer_sha256": "02778822e880b5f576c3e826edfa46e2ca88087098f74ecf0e5bff51db9f779b",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< '12_m' UVAL\r\n\\>>\r\n",
+      "stack": [
+        77,
+        12
+      ],
+      "lcd_sha256": "8a1daa1072ae2ff40a091e2f3a60650cefeed3e72f8fa5f5b2f34bb55670e97a",
+      "readback_verification": "unavailable"
+    },
+    {
+      "command": "√",
+      "source": "« 49 √ »",
+      "source_sha256": "a0ef0953ea9add7919631eb4fc3746dbca72bae9bf30a118d596f136fa7551bb",
+      "remote": "REFH",
+      "transfer_sha256": "aca6151c89b25e6d896400c01587cc2fdc7db02c7d36a464ab6a05000b4683e0",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< 49 \\v/\r\n\\>>\r\n",
+      "stack": [
+        77,
+        7
+      ],
+      "lcd_sha256": "4dabbec3efaf7b0ba51e09ee47aed0a4e7745f6ccd149bf50853c2de115f4a72",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "IF",
+      "source": "« IF 3 2 > THEN 9 ELSE 4 END »",
+      "source_sha256": "618fda5eacc6fe7ab9c2da8830996510e75b7b8c1a041d3976f99daa4847d7cf",
+      "remote": "REFI",
+      "transfer_sha256": "f80254b8563bb7048d7ef58c6c07e26343de593af0ce8245649956c0faece2c5",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<<\r\n  IF 3 2 >\r\n  THEN 9\r\n  ELSE 4\r\n  END\r\n\\>>\r\n",
+      "stack": [
+        77,
+        9
+      ],
+      "lcd_sha256": "469d59b1c656856b4855f6d6466d119025dd262bbd86fdf7bb9b86cf6a787ac5",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "FOR",
+      "source": "« 0 1 4 FOR k k + NEXT »",
+      "source_sha256": "259d6774004ce671782647a23ac793ffcf62a0246bd1434205457cab0c0d18e0",
+      "remote": "REFJ",
+      "transfer_sha256": "ee7e860391d0a663c76ce87d5817f8eaae414c483c2d8ce7d90ad177dba2183d",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< 0 1 4\r\n  FOR k k +\r\n  NEXT\r\n\\>>\r\n",
+      "stack": [
+        77,
+        10
+      ],
+      "lcd_sha256": "ecc214f54bf2a9bd0cb106190203168b628c7a81c5c92e9496b5748eef23657b",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "→",
+      "source": "« 7 → width « width 2 * » »",
+      "source_sha256": "7913b6fb5b730fc003de6357fd24330c63448f64ef19041df7d58e0d2830dbb5",
+      "remote": "REFK",
+      "transfer_sha256": "9f1cf004c7c13669de0526a7a56eb70423fde9e41d8569e1d51274748be6f6c1",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< 7 \\-> width\r\n  \\<< width 2 *\r\n  \\>>\r\n\\>>\r\n",
+      "stack": [
+        77,
+        14
+      ],
+      "lcd_sha256": "902e39161cbf02ed8ae2bbb7c7b9bb27e1605769803aa1f912364079f26edb85",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "PATH",
+      "source": "« PATH SIZE »",
+      "source_sha256": "032255f6bd050107fdf6f674aaaff996eb4de9005a9d47ebbbe75438982c7542",
+      "remote": "REFL",
+      "transfer_sha256": "c32dccbaa3ab23b41b59f5bfd2b5b03b45beeb17deb13a20f3d8ee02702e0033",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< PATH SIZE\r\n\\>>\r\n",
+      "stack": [
+        77,
+        1
+      ],
+      "lcd_sha256": "7b7785d6ebefd7ab94a278bdb7ab01fd8e339713d21a9d1b6b634267bf83e612",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "FS?",
+      "source": "« 1 FS? 1 FC? + »",
+      "source_sha256": "c48da8a2c71c6784bd13737a53f65eff75eed0e7824fbbdb1fd554deb79996b2",
+      "remote": "REFM",
+      "transfer_sha256": "45799b1446199f3a07f7c8f0281f66a67529cdc7863bb10aea4a07645ec915f1",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< 1 FS? 1 FC? +\r\n\\>>\r\n",
+      "stack": [
+        77,
+        1
+      ],
+      "lcd_sha256": "7b7785d6ebefd7ab94a278bdb7ab01fd8e339713d21a9d1b6b634267bf83e612",
+      "readback_verification": "unavailable"
+    },
+    {
+      "command": "TRANSIO",
+      "source": "« 3 TRANSIO 12 »",
+      "source_sha256": "5a606ed383139b4092996d36a8c8acf6e2cb94529266221779f2dcfb46d6cfc2",
+      "remote": "REFN",
+      "transfer_sha256": "0e4e26806fbdea2a8da1c30ec81b07001da966680d123a063a01097b2c2dfe36",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< 3 TRANSIO 12\r\n\\>>\r\n",
+      "stack": [
+        77,
+        12
+      ],
+      "lcd_sha256": "8a1daa1072ae2ff40a091e2f3a60650cefeed3e72f8fa5f5b2f34bb55670e97a",
+      "readback_verification": "verified"
+    },
+    {
+      "command": "MEM",
+      "source": "« MEM 0 > »",
+      "source_sha256": "9063fca8d62ed1a0c7190abf725356504c62ec106896e30f3d3b224de2cc54ba",
+      "remote": "REFO",
+      "transfer_sha256": "0e63db731141ebbe04aa25c09b240a0aed7b5fa3fe8fe4670ee363449c1db0f1",
+      "readback": "%%HP: T(3)A(D)F(.);\r\n\\<< MEM 0 >\r\n\\>>\r\n",
+      "stack": [
+        77,
+        1
+      ],
+      "lcd_sha256": "7b7785d6ebefd7ab94a278bdb7ab01fd8e339713d21a9d1b6b634267bf83e612",
+      "readback_verification": "verified"
+    }
+  ],
+  "traced_calls": {
+    "bind": 0,
+    "listen": 0
+  }
+}

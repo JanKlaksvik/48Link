@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emulator setup | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>06 · Emulator setup</h1>
+<p>The interactive target runs the HP48GX firmware in the 48Link build of Saturnus v0.12.1. Choose a persistent profile when you want to return to the same calculator. For experiments, choose a separate empty profile.</p>
+<h2 id="rom">Supply your own compatible firmware</h2>
+<p>A ROM image is a file containing the calculator’s firmware. Use a lawfully acquired copy that you have permission to use with the emulator. One possible source is a backup from your own revision R HP48GX, made with a documented ROM-dump procedure where permitted. Another is a copy supplied with permission from the rights holder. If the origin or permission is unclear, resolve it before selecting the file. The 48Link package contains no HP firmware.</p>
+<p>Keep the image in a private local folder outside source archives. Select the unpackaged image file itself. Setup checks its size and SHA-256 fingerprint against the supported revision. The expected size is <strong>524,288 bytes</strong>. To check your copy from a terminal, replace the example path with its actual location.</p>
+<pre><code>sha256sum "/path/to/your/gxrom-r"</code></pre>
+<p>Compare the reported SHA-256 with the fingerprint for revision R.</p>
+<pre><code>de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33</code></pre>
+<h2 id="setup">Choose the engine, ROM and profile</h2>
+<p>In the local amd64 Snap, the GX engine is preselected and checked automatically. Select your ROM from a readable location such as Documents and choose a profile inside the Snap’s common user data. The executable selection below applies to workspace and Debian installations.</p>
+<ol>
+<li>Choose <strong>HP48GX Emulator</strong> in the connection selector and open <strong>Emulator Setup</strong>. Select <strong>48Link engine · LCD, keyboard and transfers</strong> for an interactive calculator.</li>
+<li>For <strong>Saturnus executable</strong>, select your separately installed private build. The local development installation uses <code>~/48Link/engine-dev/saturnus-0.12.1-private/bin/saturnus</code>. If you selected a custom build path, recheck the Engine selection.</li>
+<li>For <strong>HP48GX ROM</strong>, select your checked image. For <strong>Persistent profile directory</strong>, choose a new or empty directory or a profile previously created by 48Link. The usual default is <code>~/.local/share/48link/emulators/saturnus/profiles/default</code>. Each running session requires exclusive access to its profile.</li>
+<li>Choose <strong>Save</strong>, then <strong>Start Emulator</strong>. Wait for the running state. The interactive engine opens the calculator panel. If it is hidden, choose <strong>Emulator → Show Calculator</strong>.</li>
+</ol>
+<figure><img src="../assets/emulator-setup.png" width="600" alt="Emulator Setup showing fields for the Saturnus program, calculator firmware and persistent profile"><figcaption>Choose local files and a profile that belongs to this calculator.</figcaption></figure>
+<h2 id="channels">How the private connections work</h2>
+<p>The emulator uses a private virtual serial cable, called a PTY, to carry Kermit file transfers. For the interactive engine, the application also passes a pair of connected Unix sockets to exchange LCD pixels and key presses. These endpoints are already connected when the emulator starts. You do not need a network address, a port number or a listening server on the PC.</p>
+<p>The optional <strong>Upstream engine · transfers only</strong> uses the stock Saturnus v0.12.1 executable. An installation created for this project normally has it at <code>~/.local/opt/48link/saturnus/0.12.1/saturnus</code>. Reconnecting after FINISH on the stock engine saves and relaunches the calculator to re-enter its server. Choose the 48Link engine for the LCD, keyboard and editor execution.</p>
+<h2 id="save-profile">Save your session</h2>
+<p>Choose <strong>Stop Emulator</strong> and wait for the stopped state before closing 48Link or reopening the profile elsewhere. An abrupt exit may leave an older saved state or a session that needs recovery. Keep the affected data and consult <a href="17-troubleshooting.html">Troubleshooting</a>. A <a href="09-backup-restore.html">directory backup</a> lets you recover selected calculator objects separately from the whole profile.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="05-physical-calculator.html">Previous · Connecting a physical HP48GX</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="07-virtual-calculator.html">Next · Using the virtual calculator</a></p></nav>
+</main>
+</body>
+</html>

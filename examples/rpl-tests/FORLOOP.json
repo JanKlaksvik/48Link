@@ -1,0 +1,20 @@
+{
+  "format": "48link-rpl-suite",
+  "version": 1,
+  "name": "Counted loop",
+  "program": "FORLOOP.rpl",
+  "cases": [
+    {
+      "name": "Sum to four",
+      "description": "Start with an empty stack and accumulate four iterations.",
+      "inputs": [],
+      "expected": [
+        "10"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": null
+    }
+  ]
+}

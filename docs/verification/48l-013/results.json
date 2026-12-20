@@ -1,0 +1,185 @@
+{
+  "task": "48L-013",
+  "version": "0.2.0-dev",
+  "os": "Ubuntu 26.04.1 LTS",
+  "engine": "Saturnus v0.12.1 with private control and serial PTY",
+  "gx_rom": "HP48GX revision R",
+  "automated": {
+    "baseline_passed": 117,
+    "final_passed": 164,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "upload_and_faults": {
+    "ascii": {
+      "status": "verified",
+      "sent": "%%HP: T(3)A(D)F(.);\n\\<<  @ comment omitted by firmware @  + 2.00     / \\>>\n",
+      "returned": "%%HP: T(3)A(D)F(.);\r\n\\<< + 2 /\r\n\\>>\r\n"
+    },
+    "binary": "Transfer verified. 269 bytes match byte-for-byte. SHA-256 31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06.",
+    "status_checks": {
+      "completed": "KEEPME appears in { HOME }. Read-back was not requested.",
+      "verified": "269 bytes match byte-for-byte. SHA-256 31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06.",
+      "failed": "Expected 269 bytes, SHA-256 ca4be6525095b177c64c06f4b3c05400553cd8bd592153ee8d4ee68f6b7debd6. Read back 269 bytes, SHA-256 31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06.",
+      "unavailable": "Read-back used a different transfer format. Check the calculator FMT setting."
+    },
+    "MIDPACK": {
+      "upload": true,
+      "acks": 2,
+      "fault": "D",
+      "inspection": "failed",
+      "detail": "MIDPACK was not found under its exact name in { HOME }.",
+      "preserved_existing_binary": true,
+      "resends": 0
+    },
+    "ENDPACK": {
+      "upload": true,
+      "acks": 5,
+      "fault": "B",
+      "inspection": "verified",
+      "detail": "269 bytes match byte-for-byte. SHA-256 31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06.",
+      "preserved_existing_binary": true,
+      "resends": 0
+    },
+    "traced_calls": {
+      "bind": 0,
+      "listen": 0
+    }
+  },
+  "desktop_interrupted_restore": {
+    "result": "passed",
+    "selected": [
+      "BYTECOPY",
+      "MIDDEL"
+    ],
+    "send_calls": [
+      "BYTECOPY"
+    ],
+    "verified_before_interruption": [],
+    "affected": "BYTECOPY",
+    "not_attempted": [
+      "MIDDEL"
+    ],
+    "directory_after_reconnect": [
+      "BYTECOPY"
+    ],
+    "read_only_reconciliation": "verified",
+    "ack_observation": {
+      "upload": true,
+      "acks": 5,
+      "fault": "B"
+    },
+    "traced_calls": {
+      "bind": 0,
+      "listen": 0
+    }
+  },
+  "desktop_restore": {
+    "result": "passed",
+    "qt_platform": "xcb",
+    "directory": "{ HOME WORK }",
+    "preview_available": {
+      "BYTECOPY": true,
+      "DIRGO": true,
+      "MIDDEL": false,
+      "IOPAR": false
+    },
+    "preview_count": 2,
+    "before_restore": [
+      "MIDDEL"
+    ],
+    "after_restore": [
+      "BYTECOPY",
+      "MIDDEL"
+    ],
+    "canceled_restore_preserved_directory": true,
+    "corrupt_payload_rejected": true,
+    "binary_bytes": 269,
+    "restored_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06",
+    "colliding_object_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06",
+    "upload_verified": [
+      "MIDDEL (User RPL tokens)",
+      "BYTECOPY (binary)"
+    ],
+    "traced_calls": {
+      "bind": 0,
+      "listen": 0
+    }
+  },
+  "firmware_cleanup_and_mutation": {
+    "removed": "LRSSBXBB",
+    "replaced_object": "LRMLMWXC",
+    "firmware_refusal": "Calculator error: Object changed",
+    "final_objects": [
+      "IOPAR",
+      "KEEP",
+      "LRMLMWXC",
+      "LRXXXXXX",
+      "MUTATE"
+    ],
+    "preserved": {
+      "LRXXXXXX": "0b69a3b70c4412007ec0c09fa3e23d7166c5ae9cd3e4b22f84d825bbfd1094e5",
+      "KEEP": "da1656911e014baa3f9d728575118346fdc581be839b787e2a5a4dc89738576c"
+    },
+    "source_side_effect_absent": true,
+    "shutdown": "stopped",
+    "traced_calls": {
+      "bind": 0,
+      "listen": 0
+    }
+  },
+  "firmware_directory_guard": {
+    "expected_directory": "{ HOME CHILD }",
+    "actual_directory": "{ HOME }",
+    "firmware_refusal": "Calculator error: Directory changed",
+    "remaining": [
+      "IOPAR",
+      "LRAAAAAA"
+    ],
+    "preserved_object_sha256": "b16107d1b270dad2346c9e67d02e1e2c4c09622650ad791b707d1424e9cbe00d",
+    "shutdown": "stopped",
+    "traced_calls": {
+      "bind": 0,
+      "listen": 0
+    }
+  },
+  "desktop_cleanup": {
+    "result": "passed",
+    "qt_platform": "xcb",
+    "before": [
+      "IOPAR",
+      "LRJIHJQW",
+      "LRLJTOMR",
+      "LRXXXXXX"
+    ],
+    "after": [
+      "IOPAR",
+      "LRLJTOMR",
+      "LRXXXXXX"
+    ],
+    "selected": {
+      "driver": "LRLJTOMR",
+      "program": "LRJIHJQW"
+    },
+    "declined_cleanup_no_change": true,
+    "stack_77_preserved": true,
+    "unrelated_ascii_sha256": "4ac0a462acfa6f46b819a5266f085d482f8a74a15894f693f1695eb8241f6595",
+    "traced_calls": {
+      "bind": 0,
+      "listen": 0
+    }
+  },
+  "editor_regression": {
+    "program_runs": 3,
+    "firmware_errors": [
+      "Calculator error: Bad Argument Type"
+    ],
+    "unsaved_draft_preserved": true,
+    "final_directory_objects": [
+      "IOPAR",
+      "KEEPDATA"
+    ]
+  },
+  "legacy_demo_fixture_sha256": "3376c4565f7f62850d8ab8176dda3e7bad7a1b00600770ea3318ef210fe118f0"
+}

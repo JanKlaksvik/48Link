@@ -1,0 +1,21 @@
+48Link – Calculator Development Studio, 0.2.0-beta.3
+
+48Link is a private project owned and published by Jan Olsen.
+
+Jan Olsen licenses the project contributions he controls under the
+GNU General Public License, version 3 only
+(SPDX-License-Identifier: GPL-3.0-only). The program comes without
+warranty to the extent permitted by law. See LICENSE for the complete
+terms and COPYRIGHT.md for the scope of the grant and the icon provenance.
+Jan Olsen distributes 48Link free of charge. Donations are voluntary.
+
+The upstream Saturnus v0.12.1 material carries its original MIT terms,
+copyright (c) 2026 James Bergamin. See notices/saturnus/LICENSE and
+notices/saturnus/AI_NOTICE. Original local private-control additions carry
+a scoped MIT grant in notices/saturnus/48LINK-MODIFICATIONS.md. The grant for project contributions does not
+replace third-party license terms. See THIRD-PARTY-NOTICES.md and
+SBOM.spdx.json for component details and CORRESPONDING-SOURCE.md for
+matching source and build instructions. The referenced files are under
+/usr/share/doc/48link/ in the installed Debian package.
+
+48Link is not affiliated with or endorsed by HP.

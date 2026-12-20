@@ -1,0 +1,2 @@
+%%HP: T(3)A(D)F(.);
+\<< IF DUP 0 < THEN NEG ELSE 2 * END \>>

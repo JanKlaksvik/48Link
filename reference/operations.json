@@ -1,0 +1,3971 @@
+[
+  {
+    "name": "+",
+    "full_name": "Add",
+    "category": "Arithmetic",
+    "description": "Add numbers or compatible unit quantities. With two strings the result is their concatenation.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "sum (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (complex)",
+          "right (complex)"
+        ],
+        "outputs": [
+          "sum (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "prefix (string)",
+          "suffix (string)"
+        ],
+        "outputs": [
+          "joined text (string)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (unit object)",
+          "b (compatible unit object)"
+        ],
+        "outputs": [
+          "sum (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 18 24 + »",
+        "note": "Returns 42."
+      }
+    ],
+    "related": [
+      "-",
+      "*"
+    ],
+    "source": "AUR 3-395"
+  },
+  {
+    "name": "-",
+    "full_name": "Subtract",
+    "category": "Arithmetic",
+    "description": "Subtract the level-one value from the value below it. Arrays of matching dimensions may be subtracted element by element.",
+    "signatures": [
+      {
+        "inputs": [
+          "initial (real)",
+          "amount (real)"
+        ],
+        "outputs": [
+          "difference (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (complex)",
+          "b (complex)"
+        ],
+        "outputs": [
+          "difference (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (array)",
+          "B (same-size array)"
+        ],
+        "outputs": [
+          "difference (array)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 17 5 - »",
+        "note": "Returns 12."
+      }
+    ],
+    "related": [
+      "+",
+      "NEG"
+    ],
+    "source": "AUR 3-397"
+  },
+  {
+    "name": "*",
+    "full_name": "Multiply",
+    "category": "Arithmetic",
+    "description": "Multiply numbers, scale an array, or form a matrix product when the inner dimensions agree.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (real)",
+          "b (real)"
+        ],
+        "outputs": [
+          "product (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (complex)",
+          "b (complex)"
+        ],
+        "outputs": [
+          "product (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "scale (real)",
+          "A (array)"
+        ],
+        "outputs": [
+          "scaled A (array)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (matrix)",
+          "B (matrix)"
+        ],
+        "outputs": [
+          "A times B (matrix)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 6 7 * »",
+        "note": "Returns 42."
+      }
+    ],
+    "related": [
+      "/",
+      "SQ",
+      "DOT"
+    ],
+    "source": "AUR 3-399"
+  },
+  {
+    "name": "/",
+    "full_name": "Divide",
+    "category": "Arithmetic",
+    "description": "Divide the level-two number by the number on top. Unit quantities can form a quotient carrying a derived unit.",
+    "signatures": [
+      {
+        "inputs": [
+          "numerator (real)",
+          "divisor (nonzero real)"
+        ],
+        "outputs": [
+          "quotient (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (complex)",
+          "b (nonzero complex)"
+        ],
+        "outputs": [
+          "quotient (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (unit object)",
+          "b (nonzero unit object)"
+        ],
+        "outputs": [
+          "quotient (quantity)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 27 4 / »",
+        "note": "Returns 6.75."
+      }
+    ],
+    "related": [
+      "*",
+      "INV"
+    ],
+    "source": "AUR 3-401"
+  },
+  {
+    "name": "^",
+    "full_name": "Raise to a power",
+    "category": "Arithmetic",
+    "description": "Raise the deeper operand to the top operand. Noninteger powers can take a real calculation into the complex domain.",
+    "signatures": [
+      {
+        "inputs": [
+          "base (positive real)",
+          "power (real)"
+        ],
+        "outputs": [
+          "power (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "base (complex)",
+          "power (complex)"
+        ],
+        "outputs": [
+          "power (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 4 ^ »",
+        "note": "Returns 81."
+      }
+    ],
+    "related": [
+      "SQ",
+      "√",
+      "EXP"
+    ],
+    "source": "AUR 3-402"
+  },
+  {
+    "name": "ABS",
+    "full_name": "Absolute value",
+    "category": "Arithmetic",
+    "description": "Measure size without a sign. A complex value gives its distance from zero. A vector gives its Euclidean length.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "magnitude (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "magnitude (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "v (vector)"
+        ],
+        "outputs": [
+          "length (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "q (unit object)"
+        ],
+        "outputs": [
+          "absolute quantity (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -17 ABS »",
+        "note": "Returns 17."
+      }
+    ],
+    "related": [
+      "SIGN",
+      "NEG"
+    ],
+    "source": "AUR 3-5"
+  },
+  {
+    "name": "NEG",
+    "full_name": "Negate",
+    "category": "Arithmetic",
+    "description": "Reverse the sign of a value. Applying this command to a numeric array changes the sign of each entry.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "opposite (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "opposite (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (array)"
+        ],
+        "outputs": [
+          "negated A (array)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 6 NEG »",
+        "note": "Returns −6."
+      }
+    ],
+    "related": [
+      "ABS",
+      "-"
+    ],
+    "source": "AUR 3-199"
+  },
+  {
+    "name": "INV",
+    "full_name": "Reciprocal or inverse",
+    "category": "Arithmetic",
+    "description": "For a scalar, divide one by the input. For a nonsingular square matrix, compute its inverse.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (nonzero real)"
+        ],
+        "outputs": [
+          "reciprocal (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (nonzero complex)"
+        ],
+        "outputs": [
+          "reciprocal (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (nonsingular square matrix)"
+        ],
+        "outputs": [
+          "inverse (matrix)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 INV »",
+        "note": "Returns 0.25."
+      }
+    ],
+    "related": [
+      "/",
+      "^"
+    ],
+    "source": "AUR 3-156"
+  },
+  {
+    "name": "SIGN",
+    "full_name": "Sign or direction",
+    "category": "Arithmetic",
+    "description": "Report the sign of a real value. For a nonzero complex value, keep its direction and normalize its magnitude.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "−1, 0 or 1 (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (nonzero complex)"
+        ],
+        "outputs": [
+          "unit direction (complex)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -12 SIGN »",
+        "note": "Returns −1."
+      }
+    ],
+    "related": [
+      "ABS",
+      "NEG"
+    ],
+    "source": "AUR 3-306"
+  },
+  {
+    "name": "SQ",
+    "full_name": "Square",
+    "category": "Arithmetic",
+    "description": "Multiply the argument by itself. A square matrix is multiplied by itself using matrix multiplication.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "square (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "square (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (square matrix)"
+        ],
+        "outputs": [
+          "A squared (matrix)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 7 SQ »",
+        "note": "Returns 49."
+      }
+    ],
+    "related": [
+      "√",
+      "*"
+    ],
+    "source": "AUR 3-316"
+  },
+  {
+    "name": "√",
+    "full_name": "Square root",
+    "category": "Arithmetic",
+    "description": "Compute the principal square root. Negative real inputs have a complex square root.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (nonnegative real)"
+        ],
+        "outputs": [
+          "root (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "x (negative real)"
+        ],
+        "outputs": [
+          "root (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal root (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 49 √ »",
+        "note": "Returns 7."
+      }
+    ],
+    "related": [
+      "SQ",
+      "^"
+    ],
+    "source": "AUR 3-420"
+  },
+  {
+    "name": "MOD",
+    "full_name": "Modulo",
+    "category": "Arithmetic",
+    "description": "Find the remainder after subtracting the divisor times the floor of the quotient. A positive divisor gives a nonnegative remainder.",
+    "signatures": [
+      {
+        "inputs": [
+          "dividend (real)",
+          "divisor (nonzero real)"
+        ],
+        "outputs": [
+          "remainder (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 17 5 MOD »",
+        "note": "Returns 2."
+      }
+    ],
+    "related": [
+      "/",
+      "FLOOR"
+    ],
+    "source": "AUR 3-195"
+  },
+  {
+    "name": "MIN",
+    "full_name": "Minimum",
+    "category": "Arithmetic",
+    "description": "Choose the smaller of two real values.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (real)",
+          "b (real)"
+        ],
+        "outputs": [
+          "smaller value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -4 3 MIN »",
+        "note": "Returns −4."
+      }
+    ],
+    "related": [
+      "MAX"
+    ],
+    "source": "AUR 3-191"
+  },
+  {
+    "name": "MAX",
+    "full_name": "Maximum",
+    "category": "Arithmetic",
+    "description": "Choose the larger of two real values.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (real)",
+          "b (real)"
+        ],
+        "outputs": [
+          "larger value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -4 3 MAX »",
+        "note": "Returns 3."
+      }
+    ],
+    "related": [
+      "MIN"
+    ],
+    "source": "AUR 3-183"
+  },
+  {
+    "name": "FLOOR",
+    "full_name": "Floor",
+    "category": "Arithmetic",
+    "description": "Round downward to an integer, including for negative values.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "lower integer (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "q (unit object)"
+        ],
+        "outputs": [
+          "rounded quantity (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -2.1 FLOOR »",
+        "note": "Returns −3."
+      }
+    ],
+    "related": [
+      "CEIL",
+      "IP"
+    ],
+    "source": "AUR 3-118"
+  },
+  {
+    "name": "CEIL",
+    "full_name": "Ceiling",
+    "category": "Arithmetic",
+    "description": "Round upward to the next integer unless the value is already integral.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "upper integer (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "q (unit object)"
+        ],
+        "outputs": [
+          "rounded quantity (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -2.1 CEIL »",
+        "note": "Returns −2."
+      }
+    ],
+    "related": [
+      "FLOOR",
+      "IP"
+    ],
+    "source": "AUR 3-44"
+  },
+  {
+    "name": "IP",
+    "full_name": "Integer part",
+    "category": "Arithmetic",
+    "description": "Discard the fractional part, moving toward zero.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "integer part (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "q (unit object)"
+        ],
+        "outputs": [
+          "integer part (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -2.75 IP »",
+        "note": "Returns −2."
+      }
+    ],
+    "related": [
+      "FP",
+      "FLOOR"
+    ],
+    "source": "AUR 3-157"
+  },
+  {
+    "name": "FP",
+    "full_name": "Fractional part",
+    "category": "Arithmetic",
+    "description": "Remove the integer part and retain the signed fractional remainder.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "fraction (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "q (unit object)"
+        ],
+        "outputs": [
+          "fractional part (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« -2.75 FP »",
+        "note": "Returns −0.75."
+      }
+    ],
+    "related": [
+      "IP"
+    ],
+    "source": "AUR 3-121"
+  },
+  {
+    "name": "RND",
+    "full_name": "Round",
+    "category": "Arithmetic",
+    "description": "Round a number to the precision specified on top. Nonnegative precision from 0 to 11 counts decimal places. A precision from −1 to −11 counts significant digits.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)",
+          "precision (integer real)"
+        ],
+        "outputs": [
+          "rounded value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)",
+          "precision (integer real)"
+        ],
+        "outputs": [
+          "rounded value (complex)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2.346 2 RND »",
+        "note": "Returns 2.35."
+      }
+    ],
+    "related": [
+      "TRNC"
+    ],
+    "source": "AUR 3-279"
+  },
+  {
+    "name": "TRNC",
+    "full_name": "Truncate",
+    "category": "Arithmetic",
+    "description": "Keep the selected precision by discarding excess digits. A positive precision counts decimal places and a negative precision counts significant digits in the documented range.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)",
+          "precision (integer real)"
+        ],
+        "outputs": [
+          "truncated value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)",
+          "precision (integer real)"
+        ],
+        "outputs": [
+          "truncated value (complex)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2.346 2 TRNC »",
+        "note": "Returns 2.34."
+      }
+    ],
+    "related": [
+      "RND",
+      "IP"
+    ],
+    "source": "AUR 3-353"
+  },
+  {
+    "name": "EXP",
+    "full_name": "Natural exponential",
+    "category": "Mathematics",
+    "description": "Raise the natural base e to the argument.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "result (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "result (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 EXP »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "LN"
+    ],
+    "source": "AUR 3-108"
+  },
+  {
+    "name": "LN",
+    "full_name": "Natural logarithm",
+    "category": "Mathematics",
+    "description": "Find the exponent of e corresponding to the input. A positive real argument has a real logarithm.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (positive real)"
+        ],
+        "outputs": [
+          "result (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "result (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1 LN »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "EXP",
+      "LOG"
+    ],
+    "source": "AUR 3-172"
+  },
+  {
+    "name": "LOG",
+    "full_name": "Common logarithm",
+    "category": "Mathematics",
+    "description": "Find the base-ten logarithm. A power of ten gives its exponent.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (positive real)"
+        ],
+        "outputs": [
+          "result (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "result (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1000 LOG »",
+        "note": "Returns 3."
+      }
+    ],
+    "related": [
+      "ALOG",
+      "LN"
+    ],
+    "source": "AUR 3-174"
+  },
+  {
+    "name": "ALOG",
+    "full_name": "Common antilogarithm",
+    "category": "Mathematics",
+    "description": "Use the input as a base-ten exponent.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "result (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "result (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 ALOG »",
+        "note": "Returns 1000."
+      }
+    ],
+    "related": [
+      "LOG",
+      "EXP"
+    ],
+    "source": "AUR 3-12"
+  },
+  {
+    "name": "SIN",
+    "full_name": "Sine",
+    "category": "Trigonometry",
+    "description": "Use the current angle mode to take the sine of a real angle.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 SIN »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "ASIN",
+      "COS"
+    ],
+    "source": "AUR 3-307"
+  },
+  {
+    "name": "COS",
+    "full_name": "Cosine",
+    "category": "Trigonometry",
+    "description": "Use the current angle mode to take the cosine of a real angle.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 COS »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "ACOS",
+      "SIN"
+    ],
+    "source": "AUR 3-66"
+  },
+  {
+    "name": "TAN",
+    "full_name": "Tangent",
+    "category": "Trigonometry",
+    "description": "For a real input, interpret the value in the calculator’s selected angular units and return its tangent.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 TAN »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "ATAN",
+      "SIN",
+      "COS"
+    ],
+    "source": "AUR 3-342"
+  },
+  {
+    "name": "ASIN",
+    "full_name": "Arc sine",
+    "category": "Trigonometry",
+    "description": "Recover the principal angle whose sine is the argument.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real from −1 to 1)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 ASIN »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "SIN"
+    ],
+    "source": "AUR 3-21"
+  },
+  {
+    "name": "ACOS",
+    "full_name": "Arc cosine",
+    "category": "Trigonometry",
+    "description": "Recover the principal angle whose cosine is the argument.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real from −1 to 1)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1 ACOS »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "COS"
+    ],
+    "source": "AUR 3-7"
+  },
+  {
+    "name": "ATAN",
+    "full_name": "Arc tangent",
+    "category": "Trigonometry",
+    "description": "Recover the principal angle whose tangent is the argument.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 ATAN »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "TAN"
+    ],
+    "source": "AUR 3-26"
+  },
+  {
+    "name": "SINH",
+    "full_name": "Hyperbolic sine",
+    "category": "Trigonometry",
+    "description": "Calculate the odd hyperbolic function formed from the difference of two natural exponentials.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 SINH »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "ASINH",
+      "COSH"
+    ],
+    "source": "AUR 3-308"
+  },
+  {
+    "name": "COSH",
+    "full_name": "Hyperbolic cosine",
+    "category": "Trigonometry",
+    "description": "Calculate the even hyperbolic function formed from the sum of two natural exponentials.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 COSH »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "ACOSH",
+      "SINH"
+    ],
+    "source": "AUR 3-67"
+  },
+  {
+    "name": "TANH",
+    "full_name": "Hyperbolic tangent",
+    "category": "Trigonometry",
+    "description": "Calculate hyperbolic sine divided by hyperbolic cosine.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 TANH »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "ATANH",
+      "SINH",
+      "COSH"
+    ],
+    "source": "AUR 3-343"
+  },
+  {
+    "name": "ASINH",
+    "full_name": "Inverse hyperbolic sine",
+    "category": "Trigonometry",
+    "description": "Find the argument whose hyperbolic sine gives the supplied value.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 ASINH »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "SINH"
+    ],
+    "source": "AUR 3-23"
+  },
+  {
+    "name": "ACOSH",
+    "full_name": "Inverse hyperbolic cosine",
+    "category": "Trigonometry",
+    "description": "Find the principal inverse of hyperbolic cosine. Inputs at or above one have real results.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real at least 1)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1 ACOSH »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "COSH"
+    ],
+    "source": "AUR 3-9"
+  },
+  {
+    "name": "ATANH",
+    "full_name": "Inverse hyperbolic tangent",
+    "category": "Trigonometry",
+    "description": "Find the inverse hyperbolic tangent. Real inputs strictly between −1 and 1 have real results.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real strictly between −1 and 1)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "principal value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 ATANH »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "TANH"
+    ],
+    "source": "AUR 3-28"
+  },
+  {
+    "name": "RAND",
+    "full_name": "Random number",
+    "category": "Mathematics",
+    "description": "Advance the calculator’s pseudo-random sequence and put its next value on the stack.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "sample (positive real below 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« RAND »",
+        "note": "Returns a real value strictly between 0 and 1."
+      }
+    ],
+    "related": [],
+    "source": "AUR 3-256"
+  },
+  {
+    "name": "FACT",
+    "full_name": "Factorial",
+    "category": "Mathematics",
+    "description": "Compute the factorial of a nonnegative integer. This compatibility spelling calls the same function as !.",
+    "signatures": [
+      {
+        "inputs": [
+          "n (nonnegative integer real)"
+        ],
+        "outputs": [
+          "factorial (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 5 FACT »",
+        "note": "Returns 120."
+      }
+    ],
+    "related": [
+      "!",
+      "COMB",
+      "PERM"
+    ],
+    "source": "AUR 3-112"
+  },
+  {
+    "name": "!",
+    "full_name": "Factorial and gamma",
+    "category": "Mathematics",
+    "description": "Multiply the positive integers through n. For nonintegral real x the extension uses the gamma function evaluated at x + 1.",
+    "signatures": [
+      {
+        "inputs": [
+          "n (nonnegative integer real)"
+        ],
+        "outputs": [
+          "factorial (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "x (positive nonintegral real)"
+        ],
+        "outputs": [
+          "gamma of x + 1 (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 ! »",
+        "note": "Returns 24."
+      }
+    ],
+    "related": [
+      "FACT",
+      "COMB",
+      "PERM"
+    ],
+    "source": "AUR 3-412"
+  },
+  {
+    "name": "COMB",
+    "full_name": "Combinations",
+    "category": "Mathematics",
+    "description": "Count selections of m distinct items from n when the order of selection is immaterial.",
+    "signatures": [
+      {
+        "inputs": [
+          "n (nonnegative integer real)",
+          "m (integer real from 0 to n)"
+        ],
+        "outputs": [
+          "count (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 5 2 COMB »",
+        "note": "Returns 10 unordered pairs."
+      }
+    ],
+    "related": [
+      "PERM",
+      "FACT"
+    ],
+    "source": "AUR 3-58"
+  },
+  {
+    "name": "PERM",
+    "full_name": "Permutations",
+    "category": "Mathematics",
+    "description": "Count ordered selections of m items from n distinct possibilities without repetition.",
+    "signatures": [
+      {
+        "inputs": [
+          "n (nonnegative integer real)",
+          "m (integer real from 0 to n)"
+        ],
+        "outputs": [
+          "count (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 5 2 PERM »",
+        "note": "Returns 20 ordered pairs."
+      }
+    ],
+    "related": [
+      "COMB",
+      "FACT"
+    ],
+    "source": "AUR 3-224"
+  },
+  {
+    "name": "π",
+    "full_name": "Pi",
+    "category": "Mathematics",
+    "description": "Push the circle constant. The symbolic-constants and numerical-results flags determine whether the calculator displays its symbol or its 12-digit approximation.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "constant (symbolic)"
+        ]
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "approximation (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« π →NUM »",
+        "note": "Returns approximately 3.14159265359."
+      }
+    ],
+    "related": [
+      "→NUM"
+    ],
+    "source": "AUR 3-417"
+  },
+  {
+    "name": "→NUM",
+    "full_name": "Evaluate to number",
+    "category": "Mathematics",
+    "description": "Evaluate a symbolic argument numerically, resolving intermediate expressions to obtain a number. Names used in the expression must have numerical meanings.",
+    "signatures": [
+      {
+        "inputs": [
+          "expression (algebraic)"
+        ],
+        "outputs": [
+          "value (number)"
+        ]
+      },
+      {
+        "inputs": [
+          "variable (name with numerical value)"
+        ],
+        "outputs": [
+          "value (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« π →NUM »",
+        "note": "Produces the numeric approximation of pi."
+      }
+    ],
+    "related": [
+      "EVAL",
+      "π"
+    ],
+    "source": "AUR 3-207"
+  },
+  {
+    "name": "D→R",
+    "full_name": "Degrees to radians",
+    "category": "Trigonometry",
+    "description": "Convert a degree measure to radians independently of the current angle mode.",
+    "signatures": [
+      {
+        "inputs": [
+          "degrees (real)"
+        ],
+        "outputs": [
+          "radians (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 180 D→R »",
+        "note": "Returns approximately 3.14159265359."
+      }
+    ],
+    "related": [
+      "R→D"
+    ],
+    "source": "AUR 3-99"
+  },
+  {
+    "name": "R→D",
+    "full_name": "Radians to degrees",
+    "category": "Trigonometry",
+    "description": "Convert an angle expressed in radians to a degree measure independently of the current angle mode.",
+    "signatures": [
+      {
+        "inputs": [
+          "radians (real)"
+        ],
+        "outputs": [
+          "degrees (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 R→D »",
+        "note": "Returns 0 degrees."
+      }
+    ],
+    "related": [
+      "D→R"
+    ],
+    "source": "AUR 3-294"
+  },
+  {
+    "name": "B→R",
+    "full_name": "Binary integer to real",
+    "category": "Arithmetic",
+    "description": "Convert a binary integer to a calculator real. A large integer can exceed the twelve decimal digits available in a real.",
+    "signatures": [
+      {
+        "inputs": [
+          "integer (binary integer)"
+        ],
+        "outputs": [
+          "value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 R→B B→R »",
+        "note": "Returns the real number 3 if the binary word size is at least two bits."
+      }
+    ],
+    "related": [
+      "R→B"
+    ],
+    "source": "AUR 3-42"
+  },
+  {
+    "name": "R→B",
+    "full_name": "Real to binary integer",
+    "category": "Arithmetic",
+    "description": "Convert a positive real integer to a binary integer. The current base controls its display.",
+    "signatures": [
+      {
+        "inputs": [
+          "n (positive integer real)"
+        ],
+        "outputs": [
+          "bits (binary integer)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 7 R→B »",
+        "note": "Represents seven using the calculator’s binary integer type with a word size of at least three."
+      }
+    ],
+    "related": [
+      "B→R"
+    ],
+    "source": "AUR 3-292"
+  },
+  {
+    "name": "DUP",
+    "full_name": "Duplicate",
+    "category": "Stack manipulation",
+    "description": "Leave two copies of the original level-1 object in the first two stack levels.",
+    "signatures": [
+      {
+        "inputs": [
+          "item (object)"
+        ],
+        "outputs": [
+          "item (object)",
+          "copy (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 13 DUP + »",
+        "note": "Returns 26."
+      }
+    ],
+    "related": [
+      "OVER",
+      "DUP2",
+      "DUPN"
+    ],
+    "source": "AUR 3-97"
+  },
+  {
+    "name": "DUP2",
+    "full_name": "Duplicate pair",
+    "category": "Stack manipulation",
+    "description": "Copy the top two stack objects as a pair, preserving their order.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (object)",
+          "b (object)"
+        ],
+        "outputs": [
+          "a (object)",
+          "b (object)",
+          "a (object)",
+          "b (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 7 DUP2 »",
+        "note": "Leaves 3, 7, 3 and 7 from deepest to top."
+      }
+    ],
+    "related": [
+      "DUP",
+      "DUPN"
+    ],
+    "source": "AUR 3-98"
+  },
+  {
+    "name": "DUPN",
+    "full_name": "Duplicate n objects",
+    "category": "Stack manipulation",
+    "description": "Consume a count and make a second copy of that many stack objects in the same order.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (n objects)",
+          "n (integer real)"
+        ],
+        "outputs": [
+          "originals (n objects)",
+          "copies (n objects)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 8 2 DUPN »",
+        "note": "Leaves 4, 8, 4 and 8 from deepest to top."
+      }
+    ],
+    "related": [
+      "DUP",
+      "DUP2"
+    ],
+    "source": "AUR 3-98"
+  },
+  {
+    "name": "DROP",
+    "full_name": "Drop top object",
+    "category": "Stack manipulation",
+    "description": "Remove the single object at stack level one.",
+    "signatures": [
+      {
+        "inputs": [
+          "item (object)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 7 DROP »",
+        "note": "Leaves 3."
+      }
+    ],
+    "related": [
+      "DROP2",
+      "DROPN"
+    ],
+    "source": "AUR 3-95"
+  },
+  {
+    "name": "DROP2",
+    "full_name": "Drop two objects",
+    "category": "Stack manipulation",
+    "description": "Remove the two objects nearest the top of the stack.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (object)",
+          "b (object)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 7 11 DROP2 »",
+        "note": "Leaves 3."
+      }
+    ],
+    "related": [
+      "DROP",
+      "DROPN"
+    ],
+    "source": "AUR 3-96"
+  },
+  {
+    "name": "DROPN",
+    "full_name": "Drop n objects",
+    "category": "Stack manipulation",
+    "description": "Use the count on top to remove that many additional objects.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (n objects)",
+          "n (integer real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1 4 9 2 DROPN »",
+        "note": "Leaves 1."
+      }
+    ],
+    "related": [
+      "DROP",
+      "DROP2"
+    ],
+    "source": "AUR 3-96"
+  },
+  {
+    "name": "SWAP",
+    "full_name": "Exchange top two objects",
+    "category": "Stack manipulation",
+    "description": "Exchange stack levels one and two.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (object)",
+          "b (object)"
+        ],
+        "outputs": [
+          "b (object)",
+          "a (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 9 SWAP - »",
+        "note": "Returns 5."
+      }
+    ],
+    "related": [
+      "ROT",
+      "OVER"
+    ],
+    "source": "AUR 3-338"
+  },
+  {
+    "name": "OVER",
+    "full_name": "Copy second object",
+    "category": "Stack manipulation",
+    "description": "Copy the item just below the top onto the stack, keeping both original items.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (object)",
+          "b (object)"
+        ],
+        "outputs": [
+          "a (object)",
+          "b (object)",
+          "a (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 5 OVER »",
+        "note": "Leaves 2, 5 and 2."
+      }
+    ],
+    "related": [
+      "PICK",
+      "DUP"
+    ],
+    "source": "AUR 3-215"
+  },
+  {
+    "name": "ROT",
+    "full_name": "Rotate three objects",
+    "category": "Stack manipulation",
+    "description": "Bring the third stack item to the top, shifting the other two down one level.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (object)",
+          "b (object)",
+          "c (object)"
+        ],
+        "outputs": [
+          "b (object)",
+          "c (object)",
+          "a (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 5 8 ROT »",
+        "note": "Leaves 5, 8 and 2."
+      }
+    ],
+    "related": [
+      "ROLL",
+      "ROLLD"
+    ],
+    "source": "AUR 3-282"
+  },
+  {
+    "name": "PICK",
+    "full_name": "Copy indexed stack object",
+    "category": "Stack manipulation",
+    "description": "After consuming the index, count levels from one at the top and copy the requested object.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (n objects)",
+          "n (positive integer real)"
+        ],
+        "outputs": [
+          "items (n objects)",
+          "selected item (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 5 7 3 PICK »",
+        "note": "Copies 3 above the original three numbers."
+      }
+    ],
+    "related": [
+      "OVER",
+      "DUP",
+      "ROLL"
+    ],
+    "source": "AUR 3-226"
+  },
+  {
+    "name": "ROLL",
+    "full_name": "Roll an item to the top",
+    "category": "Stack manipulation",
+    "description": "Move the item at the specified depth to level one after consuming the depth argument.",
+    "signatures": [
+      {
+        "inputs": [
+          "deep item (object)",
+          "intervening items (n−1 objects)",
+          "n (positive integer real)"
+        ],
+        "outputs": [
+          "intervening items (n−1 objects)",
+          "deep item (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 5 6 3 ROLL »",
+        "note": "Leaves 5, 6 and 4."
+      }
+    ],
+    "related": [
+      "ROLLD",
+      "ROT"
+    ],
+    "source": "AUR 3-280"
+  },
+  {
+    "name": "ROLLD",
+    "full_name": "Roll the top item down",
+    "category": "Stack manipulation",
+    "description": "Move the top object down to the requested depth after consuming the depth argument.",
+    "signatures": [
+      {
+        "inputs": [
+          "lower items (n−1 objects)",
+          "item (object)",
+          "n (positive integer real)"
+        ],
+        "outputs": [
+          "item (object)",
+          "lower items (n−1 objects)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 5 6 3 ROLLD »",
+        "note": "Leaves 6, 4 and 5."
+      }
+    ],
+    "related": [
+      "ROLL",
+      "ROT"
+    ],
+    "source": "AUR 3-281"
+  },
+  {
+    "name": "DEPTH",
+    "full_name": "Stack depth",
+    "category": "Stack manipulation",
+    "description": "Push the number of items already present on the stack. All pre-existing items stay in place.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "depth (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« DEPTH »",
+        "note": "On an empty stack, returns 0."
+      }
+    ],
+    "related": [
+      "PICK"
+    ],
+    "source": "AUR 3-82"
+  },
+  {
+    "name": "CLEAR",
+    "full_name": "Clear stack",
+    "category": "Stack manipulation",
+    "description": "Remove every object from the stack. A call inside a program also removes objects that were already present when the program started.",
+    "signatures": [
+      {
+        "inputs": [
+          "contents (all stack objects)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« « CLEAR » »",
+        "note": "Places a program on the stack. Evaluating that program would remove the entire stack."
+      }
+    ],
+    "related": [
+      "DROP",
+      "DROPN"
+    ],
+    "source": "AUR 3-50"
+  },
+  {
+    "name": "→LIST",
+    "full_name": "Build list from stack",
+    "category": "Lists",
+    "description": "Collect the requested number of stack items into a list, preserving their deep-to-top order.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (n objects)",
+          "n (nonnegative integer real)"
+        ],
+        "outputs": [
+          "items (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 6 2 →LIST »",
+        "note": "Returns { 4 6 }."
+      }
+    ],
+    "related": [
+      "LIST→",
+      "OBJ→"
+    ],
+    "source": "AUR 3-169"
+  },
+  {
+    "name": "LIST→",
+    "full_name": "Unpack list onto stack",
+    "category": "Lists",
+    "description": "Place each element on a separate stack level in list order and put the element count on top.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list)"
+        ],
+        "outputs": [
+          "elements (n objects)",
+          "count (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 4 6 } LIST→ »",
+        "note": "Leaves 4, 6 and 2."
+      }
+    ],
+    "related": [
+      "→LIST",
+      "OBJ→"
+    ],
+    "source": "AUR 3-169"
+  },
+  {
+    "name": "OBJ→",
+    "full_name": "Decompose object",
+    "category": "Programming",
+    "description": "Unpack an object according to its type. Lists produce an element count, arrays produce dimension lists, and strings execute as command lines.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list)"
+        ],
+        "outputs": [
+          "elements (n objects)",
+          "count (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "real part (real)",
+          "imaginary part (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "labelled value (tagged object)"
+        ],
+        "outputs": [
+          "value (object)",
+          "tag (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 9 8 } OBJ→ »",
+        "note": "Leaves 9, 8 and 2."
+      }
+    ],
+    "related": [
+      "LIST→",
+      "STR→",
+      "DTAG"
+    ],
+    "source": "AUR 3-209"
+  },
+  {
+    "name": "SIZE",
+    "full_name": "Size or dimensions",
+    "category": "Programming",
+    "description": "Count characters or list elements. For a numeric array, report its shape as a list of dimensions.",
+    "signatures": [
+      {
+        "inputs": [
+          "text (string)"
+        ],
+        "outputs": [
+          "length (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "items (list)"
+        ],
+        "outputs": [
+          "count (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (array)"
+        ],
+        "outputs": [
+          "dimensions (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 8 13 21 } SIZE »",
+        "note": "Returns 3."
+      }
+    ],
+    "related": [
+      "GET",
+      "POS"
+    ],
+    "source": "AUR 3-309"
+  },
+  {
+    "name": "TYPE",
+    "full_name": "Object type number",
+    "category": "Programming",
+    "description": "Report the numeric type code used by the calculator for the supplied object.",
+    "signatures": [
+      {
+        "inputs": [
+          "item (object)"
+        ],
+        "outputs": [
+          "type code (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 12 TYPE »",
+        "note": "Returns 0, the code for a real number."
+      }
+    ],
+    "related": [
+      "SAME"
+    ],
+    "source": "AUR 3-359"
+  },
+  {
+    "name": "→STR",
+    "full_name": "Object to string",
+    "category": "Strings",
+    "description": "Produce the calculator’s text representation of an object. Display settings can affect the representation of a number.",
+    "signatures": [
+      {
+        "inputs": [
+          "value (object)"
+        ],
+        "outputs": [
+          "representation (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 4 9 } →STR »",
+        "note": "Produces a string representing the list."
+      }
+    ],
+    "related": [
+      "STR→"
+    ],
+    "source": "AUR 3-334"
+  },
+  {
+    "name": "STR→",
+    "full_name": "Evaluate string",
+    "category": "Strings",
+    "description": "Execute a string as calculator command-line input. Words in the string can run commands and modify calculator state.",
+    "signatures": [
+      {
+        "inputs": [
+          "line (string)"
+        ],
+        "outputs": [
+          "results (zero or more objects)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"6 7 +\" STR→ »",
+        "note": "Returns 13."
+      }
+    ],
+    "related": [
+      "→STR",
+      "OBJ→"
+    ],
+    "source": "AUR 3-333"
+  },
+  {
+    "name": "GET",
+    "full_name": "Read an element",
+    "category": "Lists",
+    "description": "Select an element using positions counted from one. A matrix accepts a list containing row and column.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list)",
+          "position (integer real)"
+        ],
+        "outputs": [
+          "element (object)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (matrix)",
+          "row and column (list)"
+        ],
+        "outputs": [
+          "entry (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 3 8 13 } 2 GET »",
+        "note": "Returns 8."
+      }
+    ],
+    "related": [
+      "PUT",
+      "SIZE"
+    ],
+    "source": "AUR 3-127"
+  },
+  {
+    "name": "PUT",
+    "full_name": "Replace an element",
+    "category": "Lists",
+    "description": "Replace a list or array entry at a one-based position. Passing the container itself returns an updated copy. Passing its variable name changes the stored object.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list)",
+          "position (integer real)",
+          "replacement (object)"
+        ],
+        "outputs": [
+          "updated items (list)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (matrix)",
+          "row and column (list)",
+          "value (number)"
+        ],
+        "outputs": [
+          "updated A (matrix)"
+        ]
+      },
+      {
+        "inputs": [
+          "container (name of list)",
+          "position (integer real)",
+          "replacement (object)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 3 8 13 } 2 5 PUT »",
+        "note": "Returns { 3 5 13 }."
+      }
+    ],
+    "related": [
+      "GET",
+      "REPL"
+    ],
+    "source": "AUR 3-244"
+  },
+  {
+    "name": "CHR",
+    "full_name": "Character from code",
+    "category": "Strings",
+    "description": "Supply an HP48 character code to get a string containing that character.",
+    "signatures": [
+      {
+        "inputs": [
+          "code (integer real from 0 to 255)"
+        ],
+        "outputs": [
+          "character (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 65 CHR »",
+        "note": "Returns \"A\"."
+      }
+    ],
+    "related": [
+      "NUM"
+    ],
+    "source": "AUR 3-48"
+  },
+  {
+    "name": "NUM",
+    "full_name": "Code of first character",
+    "category": "Strings",
+    "description": "Read the HP character code for the first character of a nonempty string.",
+    "signatures": [
+      {
+        "inputs": [
+          "text (nonempty string)"
+        ],
+        "outputs": [
+          "code (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"A\" NUM »",
+        "note": "Returns 65."
+      }
+    ],
+    "related": [
+      "CHR"
+    ],
+    "source": "AUR 3-204"
+  },
+  {
+    "name": "→TAG",
+    "full_name": "Attach tag",
+    "category": "Programming",
+    "description": "Attach a label to an object. A short string, name, or real number can supply the label.",
+    "signatures": [
+      {
+        "inputs": [
+          "item (object)",
+          "label (string)"
+        ],
+        "outputs": [
+          "labelled item (tagged object)"
+        ]
+      },
+      {
+        "inputs": [
+          "item (object)",
+          "label (name)"
+        ],
+        "outputs": [
+          "labelled item (tagged object)"
+        ]
+      },
+      {
+        "inputs": [
+          "item (object)",
+          "label (real)"
+        ],
+        "outputs": [
+          "labelled item (tagged object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 9 \"count\" →TAG »",
+        "note": "Returns 9 labelled count."
+      }
+    ],
+    "related": [
+      "DTAG",
+      "OBJ→"
+    ],
+    "source": "AUR 3-341"
+  },
+  {
+    "name": "DTAG",
+    "full_name": "Remove tags",
+    "category": "Programming",
+    "description": "Strip the labels from a tagged item to recover the underlying object. An untagged argument passes through unchanged.",
+    "signatures": [
+      {
+        "inputs": [
+          "value (tagged object)"
+        ],
+        "outputs": [
+          "unlabelled value (object)"
+        ]
+      },
+      {
+        "inputs": [
+          "value (untagged object)"
+        ],
+        "outputs": [
+          "value (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 9 \"count\" →TAG DTAG »",
+        "note": "Returns the real number 9."
+      }
+    ],
+    "related": [
+      "→TAG",
+      "OBJ→"
+    ],
+    "source": "AUR 3-97"
+  },
+  {
+    "name": "<",
+    "full_name": "Less than",
+    "category": "Conditional structures",
+    "description": "Test whether the deeper operand is strictly less than the other. Strings compare in HP character-code order.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (string)",
+          "right (string)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (binary integer)",
+          "right (binary integer)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 9 < »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "==",
+      "≠"
+    ],
+    "source": "AUR 3-403"
+  },
+  {
+    "name": "≤",
+    "full_name": "Less than or equal",
+    "category": "Conditional structures",
+    "description": "Compares two values in stack order. The test succeeds for equality or when level 2 sorts first. Strings follow HP character-code order.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (string)",
+          "right (string)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (binary integer)",
+          "right (binary integer)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 4 ≤ »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "==",
+      "≠"
+    ],
+    "source": "AUR 3-404"
+  },
+  {
+    "name": ">",
+    "full_name": "Greater than",
+    "category": "Conditional structures",
+    "description": "Test whether the deeper operand is strictly greater than the other. Strings compare in HP character-code order.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (string)",
+          "right (string)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (binary integer)",
+          "right (binary integer)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 9 > »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "==",
+      "≠"
+    ],
+    "source": "AUR 3-406"
+  },
+  {
+    "name": "≥",
+    "full_name": "Greater than or equal",
+    "category": "Conditional structures",
+    "description": "Compares two values in stack order. The test succeeds for equality or when level 1 sorts first. Strings follow HP character-code order.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (string)",
+          "right (string)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (binary integer)",
+          "right (binary integer)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 9 9 ≥ »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "==",
+      "≠"
+    ],
+    "source": "AUR 3-407"
+  },
+  {
+    "name": "AND",
+    "full_name": "Logical and",
+    "category": "Conditional structures",
+    "description": "For real numbers return 1 when both operands are nonzero. For binary integers, set each result bit when both bits are set.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (real)",
+          "b (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (binary integer)",
+          "b (binary integer)"
+        ],
+        "outputs": [
+          "bit mask (binary integer)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 0 AND »",
+        "note": "Returns 0."
+      }
+    ],
+    "related": [
+      "NOT"
+    ],
+    "source": "AUR 3-13"
+  },
+  {
+    "name": "OR",
+    "full_name": "Logical or",
+    "category": "Conditional structures",
+    "description": "For real numbers return 1 when at least one operand is nonzero. For binary integers, set each result bit when either bit is set.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (real)",
+          "b (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (binary integer)",
+          "b (binary integer)"
+        ],
+        "outputs": [
+          "bit mask (binary integer)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 0 OR »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "NOT"
+    ],
+    "source": "AUR 3-213"
+  },
+  {
+    "name": "XOR",
+    "full_name": "Logical exclusive or",
+    "category": "Conditional structures",
+    "description": "For real numbers return 1 when exactly one operand is nonzero. For binary integers, set each result bit when the two bits differ.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (real)",
+          "b (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "a (binary integer)",
+          "b (binary integer)"
+        ],
+        "outputs": [
+          "bit mask (binary integer)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 3 XOR »",
+        "note": "Returns 0, since both inputs are true."
+      }
+    ],
+    "related": [
+      "NOT"
+    ],
+    "source": "AUR 3-382"
+  },
+  {
+    "name": "NOT",
+    "full_name": "Logical inverse",
+    "category": "Conditional structures",
+    "description": "Turn zero into 1 and any nonzero real into 0. For a binary integer, complement each bit within the current word size.",
+    "signatures": [
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "mask (binary integer)"
+        ],
+        "outputs": [
+          "complement (binary integer)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 NOT »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "source": "AUR 3-201"
+  },
+  {
+    "name": "=",
+    "full_name": "Form equation",
+    "category": "Mathematics",
+    "description": "Build an equation from the two operands when symbolic results are selected. With numerical results selected, subtract the level-1 operand from level 2.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "equation (algebraic, symbolic-results mode)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "difference (real, numerical-results mode)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 6 4 = »",
+        "note": "Symbolic results give the equation 6=4 here. Numerical results give 2."
+      }
+    ],
+    "related": [
+      "==",
+      "-"
+    ],
+    "source": "AUR 3-408"
+  },
+  {
+    "name": "==",
+    "full_name": "Test equality",
+    "category": "Conditional structures",
+    "description": "Compare values and return 1 for equality or 0 for inequality. A symbolic operand can produce an algebraic comparison.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (string)",
+          "right (string)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (name)",
+          "right (algebraic)"
+        ],
+        "outputs": [
+          "comparison (algebraic, symbolic mode)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 8 8 == »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "SAME",
+      "≠",
+      "="
+    ],
+    "source": "AUR 3-410"
+  },
+  {
+    "name": "≠",
+    "full_name": "Test inequality",
+    "category": "Conditional structures",
+    "description": "Compare values and return 1 when they differ. With symbolic operands the comparison can remain an algebraic expression.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (real)",
+          "right (real)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "left (string)",
+          "right (string)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 7 8 ≠ »",
+        "note": "Returns 1."
+      }
+    ],
+    "related": [
+      "==",
+      "SAME"
+    ],
+    "source": "AUR 3-411"
+  },
+  {
+    "name": "SAME",
+    "full_name": "Test object identity",
+    "category": "Conditional structures",
+    "description": "Compare the objects as supplied, including symbolic names and expressions. The result is a numeric truth value.",
+    "signatures": [
+      {
+        "inputs": [
+          "left (object)",
+          "right (object)"
+        ],
+        "outputs": [
+          "truth value (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 'A' 'A' SAME »",
+        "note": "Returns 1 for the two identical quoted names."
+      }
+    ],
+    "related": [
+      "==",
+      "≠"
+    ],
+    "source": "AUR 3-294"
+  },
+  {
+    "name": "HEAD",
+    "full_name": "First list element or character",
+    "category": "Lists",
+    "description": "Take the first element of a nonempty list, or the first character of a nonempty string.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (nonempty list)"
+        ],
+        "outputs": [
+          "first item (object)"
+        ]
+      },
+      {
+        "inputs": [
+          "text (nonempty string)"
+        ],
+        "outputs": [
+          "first character (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 3 8 13 } HEAD »",
+        "note": "Returns 3."
+      }
+    ],
+    "related": [
+      "TAIL",
+      "GET"
+    ],
+    "source": "AUR 3-136"
+  },
+  {
+    "name": "TAIL",
+    "full_name": "All but the first element",
+    "category": "Lists",
+    "description": "Return the remainder after removing the first element or character. The result has the same container type as its input.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list)"
+        ],
+        "outputs": [
+          "remaining items (list)"
+        ]
+      },
+      {
+        "inputs": [
+          "text (string)"
+        ],
+        "outputs": [
+          "remaining text (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 3 8 13 } TAIL »",
+        "note": "Returns { 8 13 }."
+      }
+    ],
+    "related": [
+      "HEAD",
+      "SUB"
+    ],
+    "source": "AUR 3-341"
+  },
+  {
+    "name": "REVLIST",
+    "full_name": "Reverse list",
+    "category": "Lists",
+    "description": "Read a list from back to front and return its elements in that order.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list)"
+        ],
+        "outputs": [
+          "reordered items (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 5 1 4 } REVLIST »",
+        "note": "Returns { 4 1 5 }."
+      }
+    ],
+    "related": [
+      "SORT"
+    ],
+    "source": "AUR 3-274"
+  },
+  {
+    "name": "SORT",
+    "full_name": "Sort ascending",
+    "category": "Lists",
+    "description": "Order list elements from smallest to largest. Use elements of the same supported type, such as reals or strings.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list of reals)"
+        ],
+        "outputs": [
+          "ordered items (list)"
+        ]
+      },
+      {
+        "inputs": [
+          "items (list of strings)"
+        ],
+        "outputs": [
+          "ordered items (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 5 1 4 } SORT »",
+        "note": "Returns { 1 4 5 }."
+      }
+    ],
+    "related": [
+      "REVLIST"
+    ],
+    "source": "AUR 3-315"
+  },
+  {
+    "name": "ΣLIST",
+    "full_name": "List sum",
+    "category": "Lists",
+    "description": "Combine consecutively listed items by addition. A list of reals gives their arithmetic total.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list of reals)"
+        ],
+        "outputs": [
+          "total (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 4 6 8 } ΣLIST »",
+        "note": "Returns 18."
+      }
+    ],
+    "related": [
+      "ΠLIST",
+      "+"
+    ],
+    "source": "AUR 3-170"
+  },
+  {
+    "name": "ΠLIST",
+    "full_name": "List product",
+    "category": "Lists",
+    "description": "Multiply the elements of a list in sequence. A list of reals gives their product.",
+    "signatures": [
+      {
+        "inputs": [
+          "items (list of reals)"
+        ],
+        "outputs": [
+          "product (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { 3 4 5 } ΠLIST »",
+        "note": "Returns 60."
+      }
+    ],
+    "related": [
+      "ΣLIST",
+      "*"
+    ],
+    "source": "AUR 3-171"
+  },
+  {
+    "name": "POS",
+    "full_name": "Position of a match",
+    "category": "Strings",
+    "description": "Find the first occurrence of a substring or list element. Positions start at one and an unsuccessful search returns zero.",
+    "signatures": [
+      {
+        "inputs": [
+          "text (string)",
+          "pattern (string)"
+        ],
+        "outputs": [
+          "position (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "items (list)",
+          "needle (object)"
+        ],
+        "outputs": [
+          "position (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"banana\" \"na\" POS »",
+        "note": "Returns 3."
+      }
+    ],
+    "related": [
+      "SUB",
+      "SIZE"
+    ],
+    "source": "AUR 3-234"
+  },
+  {
+    "name": "SUB",
+    "full_name": "Extract a range",
+    "category": "Strings",
+    "description": "Extract adjacent items between two positions in a list or text string. Count positions from 1 and keep both endpoints.",
+    "signatures": [
+      {
+        "inputs": [
+          "text (string)",
+          "first (integer real)",
+          "last (integer real)"
+        ],
+        "outputs": [
+          "substring (string)"
+        ]
+      },
+      {
+        "inputs": [
+          "items (list)",
+          "first (integer real)",
+          "last (integer real)"
+        ],
+        "outputs": [
+          "slice (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"panel\" 2 4 SUB »",
+        "note": "Returns \"ane\"."
+      }
+    ],
+    "related": [
+      "REPL",
+      "POS",
+      "TAIL"
+    ],
+    "source": "AUR 3-336"
+  },
+  {
+    "name": "REPL",
+    "full_name": "Replace a range",
+    "category": "Strings",
+    "description": "Write replacement elements into a container starting at the indicated position. For strings, the position counts characters starting at one.",
+    "signatures": [
+      {
+        "inputs": [
+          "text (string)",
+          "start (integer real)",
+          "replacement (string)"
+        ],
+        "outputs": [
+          "updated text (string)"
+        ]
+      },
+      {
+        "inputs": [
+          "items (list)",
+          "start (integer real)",
+          "replacement (list)"
+        ],
+        "outputs": [
+          "updated list (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"cable\" 2 \"or\" REPL »",
+        "note": "Returns \"corle\"."
+      }
+    ],
+    "related": [
+      "SUB",
+      "PUT"
+    ],
+    "source": "AUR 3-270"
+  },
+  {
+    "name": "DET",
+    "full_name": "Determinant",
+    "category": "Arrays and matrices",
+    "description": "Return a square matrix’s determinant. Under exact arithmetic a singular matrix yields zero.",
+    "signatures": [
+      {
+        "inputs": [
+          "A (real square matrix)"
+        ],
+        "outputs": [
+          "determinant (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (complex square matrix)"
+        ],
+        "outputs": [
+          "determinant (number)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [[ 2 0 ] [ 0 3 ]] DET »",
+        "note": "Returns 6."
+      }
+    ],
+    "related": [
+      "INV",
+      "TRACE"
+    ],
+    "source": "AUR 3-82"
+  },
+  {
+    "name": "DOT",
+    "full_name": "Dot product",
+    "category": "Arrays and matrices",
+    "description": "Multiply corresponding entries of equally shaped arrays and sum the products. For complex entries, multiplication uses the entries directly without conjugation.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (real vector)",
+          "b (same-length real vector)"
+        ],
+        "outputs": [
+          "dot product (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (real matrix)",
+          "B (same-shape real matrix)"
+        ],
+        "outputs": [
+          "dot product (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [ 1 2 ] [ 3 4 ] DOT »",
+        "note": "Returns 11."
+      }
+    ],
+    "related": [
+      "CROSS",
+      "CONJ"
+    ],
+    "source": "AUR 3-94"
+  },
+  {
+    "name": "CROSS",
+    "full_name": "Cross product",
+    "category": "Arrays and matrices",
+    "description": "Return the vector product of the operands. Treat a missing third coordinate in a two-component vector as zero.",
+    "signatures": [
+      {
+        "inputs": [
+          "a (2- or 3-element real vector)",
+          "b (2- or 3-element real vector)"
+        ],
+        "outputs": [
+          "cross product (3-element real vector)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [ 1 0 0 ] [ 0 1 0 ] CROSS »",
+        "note": "Returns [ 0 0 1 ]."
+      }
+    ],
+    "related": [
+      "DOT"
+    ],
+    "source": "AUR 3-69"
+  },
+  {
+    "name": "CONJ",
+    "full_name": "Complex conjugate",
+    "category": "Mathematics",
+    "description": "Reverse the sign of the imaginary component. For a complex array apply the conjugation to each entry.",
+    "signatures": [
+      {
+        "inputs": [
+          "z (complex)"
+        ],
+        "outputs": [
+          "conjugate (complex)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (complex array)"
+        ],
+        "outputs": [
+          "conjugate (complex array)"
+        ]
+      },
+      {
+        "inputs": [
+          "x (real)"
+        ],
+        "outputs": [
+          "x (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 CONJ »",
+        "note": "Returns 3."
+      }
+    ],
+    "related": [
+      "TRN"
+    ],
+    "source": "AUR 3-62"
+  },
+  {
+    "name": "TRN",
+    "full_name": "Conjugate transpose",
+    "category": "Arrays and matrices",
+    "description": "Exchange the rows and columns. Complex matrix entries are also conjugated. Passing a stored matrix name updates that variable in place.",
+    "signatures": [
+      {
+        "inputs": [
+          "A (real matrix)"
+        ],
+        "outputs": [
+          "transpose (real matrix)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (complex matrix)"
+        ],
+        "outputs": [
+          "conjugate transpose (complex matrix)"
+        ]
+      },
+      {
+        "inputs": [
+          "variable (name of matrix)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [[ 2 3 ]] TRN »",
+        "note": "Returns a two-row, one-column matrix containing 2 and 3."
+      }
+    ],
+    "related": [
+      "CONJ"
+    ],
+    "source": "AUR 3-353"
+  },
+  {
+    "name": "TRACE",
+    "full_name": "Matrix trace",
+    "category": "Arrays and matrices",
+    "description": "Add the entries on the main diagonal of a square matrix.",
+    "signatures": [
+      {
+        "inputs": [
+          "A (real square matrix)"
+        ],
+        "outputs": [
+          "diagonal sum (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [[ 3 8 ] [ 2 5 ]] TRACE »",
+        "note": "Returns 8."
+      }
+    ],
+    "related": [
+      "DET"
+    ],
+    "source": "AUR 3-351"
+  },
+  {
+    "name": "IDN",
+    "full_name": "Identity matrix",
+    "category": "Arrays and matrices",
+    "description": "Build a square identity matrix of the requested order. Passing a matrix name as the argument replaces its stored contents.",
+    "signatures": [
+      {
+        "inputs": [
+          "order (positive integer real)"
+        ],
+        "outputs": [
+          "identity (real square matrix)"
+        ]
+      },
+      {
+        "inputs": [
+          "A (real square matrix)"
+        ],
+        "outputs": [
+          "identity (real square matrix)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 IDN »",
+        "note": "Returns the order-two identity matrix."
+      }
+    ],
+    "related": [
+      "DET"
+    ],
+    "source": "AUR 3-143"
+  },
+  {
+    "name": "RNRM",
+    "full_name": "Row norm",
+    "category": "Arrays and matrices",
+    "description": "For a matrix, find the largest row sum of entry magnitudes. For a vector, find the largest element magnitude.",
+    "signatures": [
+      {
+        "inputs": [
+          "A (matrix)"
+        ],
+        "outputs": [
+          "row norm (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "v (vector)"
+        ],
+        "outputs": [
+          "largest magnitude (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [ 2 -7 4 ] RNRM »",
+        "note": "Returns 7."
+      }
+    ],
+    "related": [
+      "CNRM",
+      "ABS"
+    ],
+    "source": "AUR 3-280"
+  },
+  {
+    "name": "CNRM",
+    "full_name": "Column norm",
+    "category": "Arrays and matrices",
+    "description": "For a matrix, find the largest column sum of entry magnitudes. For a vector, add all its element magnitudes.",
+    "signatures": [
+      {
+        "inputs": [
+          "A (matrix)"
+        ],
+        "outputs": [
+          "column norm (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "v (vector)"
+        ],
+        "outputs": [
+          "sum of magnitudes (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [ 2 -7 4 ] CNRM »",
+        "note": "Returns 13."
+      }
+    ],
+    "related": [
+      "RNRM",
+      "ABS"
+    ],
+    "source": "AUR 3-53"
+  },
+  {
+    "name": "→ARRY",
+    "full_name": "Assemble array from stack",
+    "category": "Arrays and matrices",
+    "description": "Place the entries on the stack, then give their count for a vector or the dimensions list for a matrix. Supply the matrix entries one row at a time.",
+    "signatures": [
+      {
+        "inputs": [
+          "elements (n numbers)",
+          "n (integer real)"
+        ],
+        "outputs": [
+          "vector (array)"
+        ]
+      },
+      {
+        "inputs": [
+          "entries (rows × columns numbers)",
+          "shape (two-element list)"
+        ],
+        "outputs": [
+          "matrix (array)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 8 2 →ARRY »",
+        "note": "Returns the vector [ 3 8 ]."
+      }
+    ],
+    "related": [
+      "ARRY→",
+      "→LIST"
+    ],
+    "source": "AUR 3-20"
+  },
+  {
+    "name": "ARRY→",
+    "full_name": "Unpack array onto stack",
+    "category": "Arrays and matrices",
+    "description": "Put the entries on separate stack levels in row order and return the dimension list on top.",
+    "signatures": [
+      {
+        "inputs": [
+          "A (array)"
+        ],
+        "outputs": [
+          "entries (n numbers)",
+          "dimensions (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« [ 3 8 ] ARRY→ »",
+        "note": "Leaves 3, 8 and { 2 }."
+      }
+    ],
+    "related": [
+      "→ARRY",
+      "OBJ→"
+    ],
+    "source": "AUR 3-19"
+  },
+  {
+    "name": "UVAL",
+    "full_name": "Value of unit quantity",
+    "category": "Units",
+    "description": "Extract the number expressed in the quantity’s existing unit. Use CONVERT first when another unit is required.",
+    "signatures": [
+      {
+        "inputs": [
+          "quantity (unit object)"
+        ],
+        "outputs": [
+          "magnitude in its units (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 12_m UVAL »",
+        "note": "Returns 12."
+      }
+    ],
+    "related": [
+      "CONVERT",
+      "→UNIT"
+    ],
+    "source": "AUR 3-366"
+  },
+  {
+    "name": "CONVERT",
+    "full_name": "Convert compatible units",
+    "category": "Units",
+    "description": "Express the source quantity in the unit specified by the target. The target supplies only its unit and must have compatible dimensions.",
+    "signatures": [
+      {
+        "inputs": [
+          "source (unit object)",
+          "target (compatible unit object)"
+        ],
+        "outputs": [
+          "converted quantity (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 120_cm 1_m CONVERT »",
+        "note": "Returns 1.2 metres."
+      }
+    ],
+    "related": [
+      "UBASE",
+      "UVAL"
+    ],
+    "source": "AUR 3-65"
+  },
+  {
+    "name": "UBASE",
+    "full_name": "Convert to SI base units",
+    "category": "Units",
+    "description": "Rewrite a quantity in SI base units, scaling its numerical value along with the unit conversion.",
+    "signatures": [
+      {
+        "inputs": [
+          "quantity (unit object)"
+        ],
+        "outputs": [
+          "quantity in SI base units (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1_cm UBASE »",
+        "note": "Returns 0.01 metres."
+      }
+    ],
+    "related": [
+      "CONVERT",
+      "UVAL"
+    ],
+    "source": "AUR 3-360"
+  },
+  {
+    "name": "→UNIT",
+    "full_name": "Attach unit expression",
+    "category": "Units",
+    "description": "Use the numeric operand as the value and the other operand as a unit template. The template’s numerical magnitude is ignored.",
+    "signatures": [
+      {
+        "inputs": [
+          "value (real)",
+          "template (unit object)"
+        ],
+        "outputs": [
+          "quantity (unit object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 1_s →UNIT »",
+        "note": "Returns 4 seconds."
+      }
+    ],
+    "related": [
+      "UVAL",
+      "OBJ→"
+    ],
+    "source": "AUR 3-362"
+  },
+  {
+    "name": "MEAN",
+    "full_name": "Column means",
+    "category": "Statistics",
+    "description": "Treat each column in ΣDAT as a separate sample and average its values.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "result for one column (real)"
+        ]
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "results for multiple columns (real vector)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« MEAN »",
+        "note": "For a single column containing 2, 4 and 6, returns 4."
+      }
+    ],
+    "related": [
+      "TOT",
+      "SDEV"
+    ],
+    "source": "AUR 3-185"
+  },
+  {
+    "name": "SDEV",
+    "full_name": "Sample standard deviations",
+    "category": "Statistics",
+    "description": "Measure the sample standard deviation in each column of ΣDAT, using the number of observations minus one in the variance denominator.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "result for one column (real)"
+        ]
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "results for multiple columns (real vector)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« SDEV »",
+        "note": "For a single column containing 2, 4 and 6, returns 2."
+      }
+    ],
+    "related": [
+      "VAR",
+      "PSDEV"
+    ],
+    "source": "AUR 3-300"
+  },
+  {
+    "name": "VAR",
+    "full_name": "Sample variances",
+    "category": "Statistics",
+    "description": "Find a sample variance for each ΣDAT column using two or more observations.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "result for one column (real)"
+        ]
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "results for multiple columns (real vector)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« VAR »",
+        "note": "For a single column containing 2, 4 and 6, returns 4."
+      }
+    ],
+    "related": [
+      "SDEV",
+      "PVAR"
+    ],
+    "source": "AUR 3-367"
+  },
+  {
+    "name": "PSDEV",
+    "full_name": "Population standard deviations",
+    "category": "Statistics",
+    "description": "Measure the population standard deviation in each column of ΣDAT, treating the recorded observations as the full population.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "result for one column (real)"
+        ]
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "results for multiple columns (real vector)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« PSDEV »",
+        "note": "For a single column containing 2 and 6, returns 2."
+      }
+    ],
+    "related": [
+      "PVAR",
+      "SDEV"
+    ],
+    "source": "AUR 3-242"
+  },
+  {
+    "name": "PVAR",
+    "full_name": "Population variances",
+    "category": "Statistics",
+    "description": "Calculate the variance in each column of ΣDAT using the full number of observations as the divisor.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "result for one column (real)"
+        ]
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "results for multiple columns (real vector)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« PVAR »",
+        "note": "For a single column containing 2 and 6, returns 4."
+      }
+    ],
+    "related": [
+      "PSDEV",
+      "VAR"
+    ],
+    "source": "AUR 3-247"
+  },
+  {
+    "name": "TOT",
+    "full_name": "Column totals",
+    "category": "Statistics",
+    "description": "Sum each ΣDAT column separately, collecting the totals across the data set.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "result for one column (real)"
+        ]
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "results for multiple columns (real vector)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« TOT »",
+        "note": "For a single column containing 2, 4 and 6, returns 12."
+      }
+    ],
+    "related": [
+      "MEAN"
+    ],
+    "source": "AUR 3-351"
+  },
+  {
+    "name": "NΣ",
+    "full_name": "Statistics row count",
+    "category": "Statistics",
+    "description": "Count observations in the current statistics matrix ΣDAT. Each row represents one observation.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "row count (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« NΣ »",
+        "note": "For a statistics matrix with three rows, returns 3."
+      }
+    ],
+    "related": [
+      "MEAN",
+      "TOT"
+    ],
+    "source": "AUR 3-208"
+  }
+]

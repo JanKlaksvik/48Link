@@ -1,0 +1,604 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index a582707..4afc01c 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -923,7 +923,7 @@ version = "0.3.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "38e2275cc4e4fc009b0669731a1e5ab7ebf11f469eaede2bab9309a5b4d6057f"
+ dependencies = [
+- "memoffset",
++ "memoffset 0.9.1",
+  "rustc_version",
+ ]
+ 
+@@ -2053,6 +2053,15 @@ version = "2.8.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+ 
++[[package]]
++name = "memoffset"
++version = "0.7.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5de893c32cde5f383baa4c04c5d6dbdd735cfd4a794b0debdb2bb1b421da5ff4"
++dependencies = [
++ "autocfg",
++]
++
+ [[package]]
+ name = "memoffset"
+ version = "0.9.1"
+@@ -2165,6 +2174,7 @@ dependencies = [
+  "bitflags 1.3.2",
+  "cfg-if",
+  "libc",
++ "memoffset 0.7.1",
+ ]
+ 
+ [[package]]
+@@ -2991,6 +3001,7 @@ dependencies = [
+  "clap",
+  "ctrlc",
+  "miniz_oxide 0.9.1",
++ "nix 0.26.4",
+  "saturnus-core",
+  "saturnus-drive",
+  "saturnus-host",
+diff --git a/README.md b/README.md
+index 931bdbb..0be84ef 100644
+--- a/README.md
++++ b/README.md
+@@ -535,6 +535,43 @@ satx can also run Saturnus in-process, without a socket: its address
+ `saturnus:///path/to/sxrom-j` (or `saturnus://48gx@/path/to/gxrom-r`)
+ does that, and `just satx-e2e-saturnus` runs the same suite that way.
+ 
++## Private control descriptor (48Link local build)
++
++This optional Linux extension belongs to 48Link's local build of v0.12.1.
++The parent creates an unnamed `AF_UNIX/SOCK_STREAM` socket pair before
++launch. It passes exactly the engine end through exec as `--control-fd FD`
++(FD ≥ 3), closes that end in the parent, and keeps the other end private.
++Both socket addresses must be unnamed and the peer must have the same user
++ID. The file descriptor is marked close-on-exec inside Saturnus. There is
++no bind, listen, token file or reconnect address. A holder of a deliberately
++duplicated descriptor can use it. Operating-system debugging and privilege
++boundaries still apply.
++
++For simultaneous Kermit, supply `--serial stdio` with a dedicated raw PTY on
++stdin/stdout. The private mode rejects TCP serial, `--control`, `--serve`
++and their listener configuration flags. A worker handles control I/O and
++queues commands for the same calculator thread that operates the serial
++bridge. Clients should inhibit key input while transferring and wait for
++Kermit FINISH before returning to the keyboard.
++
++Send one UTF-8 JSON object followed by LF per request (at most 1,024 bytes
++including LF). Each reply occupies one line. Send the next request after
++its reply. Service starts after boot and startup keys.
++
++| Request | Successful `result` |
++| --- | --- |
++| `{"op":"status"}` | Upstream machine info, including model, running state, ROM digest, serial endpoint and `control: "socketpair"`. |
++| `{"op":"screen"}` | Upstream framebuffer, including width, height, dark/light rows, packed pixels and annunciators. |
++| `{"op":"keyDown","key":"enter"}`, `{"op":"keyUp","key":"enter"}` | Upstream key result. Key names use the model's documented mappings. |
++| `{"op":"shutdown"}` | `null`. The ACK confirms receipt. Wait for process exit and check its status to confirm checkpoint completion. |
++
++Success is `{"ok":true,"result":...}`. A rejected request returns
++`{"ok":false,"error":"..."}`. An oversized or unterminated frame closes
++the session. EOF, shutdown and loss of the peer stop the engine through
++the same stop path used for SIGTERM. On an orderly stop held keys are
++released before the normal `--save` and card writeback. SIGKILL cannot
++produce a new checkpoint.
++
+ ## Control API and `saturnus ctl`
+ 
+ `run --serve` (or `run --control PORT`) also serves a control API: HTTP/1.1
+diff --git a/crates/saturnus-cli/Cargo.toml b/crates/saturnus-cli/Cargo.toml
+index 661f4e3..a3e8bc4 100644
+--- a/crates/saturnus-cli/Cargo.toml
++++ b/crates/saturnus-cli/Cargo.toml
+@@ -32,6 +32,10 @@ miniz_oxide = "0.9"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
+ 
++[target.'cfg(target_os = "linux")'.dependencies]
++# Safe raw-descriptor operations for the inherited private channel.
++nix = { version = "=0.26.4", default-features = false, features = ["fs", "socket", "user"] }
++
+ [dev-dependencies]
+ saturnus-drive = { workspace = true, features = ["testing"] }
+ 
+diff --git a/crates/saturnus-cli/src/control/mod.rs b/crates/saturnus-cli/src/control/mod.rs
+index e07639d..dee919d 100644
+--- a/crates/saturnus-cli/src/control/mod.rs
++++ b/crates/saturnus-cli/src/control/mod.rs
+@@ -5,6 +5,8 @@
+ //! written down there. Security rules: kb/docs/control-api-security.md.
+ 
+ pub mod client;
++#[cfg(target_os = "linux")]
++pub mod private;
+ pub mod server;
+ 
+ pub use saturnus_drive::loopback::{http, token};
+diff --git a/crates/saturnus-cli/src/main.rs b/crates/saturnus-cli/src/main.rs
+index f2b0510..698c931 100644
+--- a/crates/saturnus-cli/src/main.rs
++++ b/crates/saturnus-cli/src/main.rs
+@@ -183,6 +183,11 @@ struct RunArgs {
+     /// --serve.
+     #[arg(long, value_name = "ADDR")]
+     control: Option<String>,
++    /// Linux: use an inherited, connected Unix socket pair for private LCD and keyboard control.
++    /// May be combined with --serial stdio. Enables no network listener.
++    #[arg(long, value_name = "FD", hide = !cfg!(target_os = "linux"),
++          conflicts_with_all = ["serve", "control", "no_control", "token_file", "no_serial", "serial_remote"])]
++    control_fd: Option<i32>,
+     /// With --serve: no control API.
+     #[arg(long, conflicts_with = "control")]
+     no_control: bool,
+@@ -310,6 +315,8 @@ fn help_when_bare(args: impl IntoIterator<Item = OsString>) -> Vec<OsString> {
+ struct Serving {
+     serial: Option<SerialSpec>,
+     control: bool,
++    #[cfg(target_os = "linux")]
++    private: Option<control::private::Endpoint>,
+ }
+ 
+ /// The mode of a run. A run serves with `--serve`, `--serial` or
+@@ -319,7 +326,15 @@ struct Serving {
+ /// `tcp:127.0.0.1:4841` on models with a serial port) and serves the
+ /// control API with `--control` (with `--serve`, by default on port 4840).
+ fn serving(args: &RunArgs, model: Model) -> Result<Option<Serving>> {
+-    if !(args.serve || args.serial.is_some() || args.control.is_some()) {
++    if args.control_fd.is_some() {
++        #[cfg(not(target_os = "linux"))]
++        bail!("--control-fd requires Linux");
++        if matches!(args.serial, Some(SerialSpec::Tcp(_))) {
++            bail!("--control-fd supports only --serial stdio or no serial bridge");
++        }
++    }
++    if !(args.serve || args.serial.is_some() || args.control.is_some() || args.control_fd.is_some())
++    {
+         let only = [
+             (args.no_serial, "--no-serial"),
+             (args.no_control, "--no-control"),
+@@ -358,7 +373,15 @@ fn serving(args: &RunArgs, model: Model) -> Result<Option<Serving>> {
+         );
+     }
+     let control = args.control.is_some() || (args.serve && !args.no_control);
+-    Ok(Some(Serving { serial, control }))
++    Ok(Some(Serving {
++        serial,
++        control,
++        #[cfg(target_os = "linux")]
++        private: args
++            .control_fd
++            .map(control::private::Endpoint::inherited)
++            .transpose()?,
++    }))
+ }
+ 
+ fn run(args: &RunArgs) -> Result<()> {
+@@ -416,12 +439,7 @@ fn run(args: &RunArgs) -> Result<()> {
+     for line in &script {
+         s.apply(line)?;
+     }
+-    let machine = if serving.is_none() {
+-        if args.trace > 0 {
+-            eprintln!("{}", s.trace_text().trim_start());
+-        }
+-        s.machine
+-    } else {
++    let machine = if let Some(serving) = serving {
+         for line in &autostart {
+             s.apply(line)?;
+         }
+@@ -429,13 +447,12 @@ fn run(args: &RunArgs) -> Result<()> {
+             // The trace covers the run before serving.
+             eprintln!("{}", s.trace_text().trim_start());
+         }
+-        serve(
+-            args,
+-            s.machine,
+-            &image,
+-            spec,
+-            serving.is_some_and(|s| s.control),
+-        )?
++        serve(args, s.machine, &image, serving)?
++    } else {
++        if args.trace > 0 {
++            eprintln!("{}", s.trace_text().trim_start());
++        }
++        s.machine
+     };
+     // Every output is attempted: a failing one (a bad --screen path) must
+     // not lose the RAM cards, which go first. The failures are reported
+@@ -494,19 +511,13 @@ impl runner::Sink for LogSink {
+ /// Serve the serial port (`spec`) and the control API, the machine paced
+ /// to wall-clock time, until SIGINT/SIGTERM (or the serial client leaves
+ /// with `--exit-on-disconnect`); returns the machine.
+-fn serve(
+-    args: &RunArgs,
+-    machine: Machine,
+-    rom_image: &[u8],
+-    spec: Option<SerialSpec>,
+-    with_control: bool,
+-) -> Result<Machine> {
++fn serve(args: &RunArgs, machine: Machine, rom_image: &[u8], serving: Serving) -> Result<Machine> {
+     let stop = Arc::new(AtomicBool::new(false));
+     let flag = Arc::clone(&stop);
+     ctrlc::set_handler(move || flag.store(true, Ordering::Relaxed))
+         .context("cannot install the SIGINT/SIGTERM handler")?;
+     // With the serial port on stdio, stdout carries its bytes.
+-    let stdio = spec == Some(SerialSpec::Stdio);
++    let stdio = serving.serial == Some(SerialSpec::Stdio);
+     let say = |line: String| -> Result<()> {
+         if stdio {
+             eprintln!("{line}");
+@@ -517,7 +528,7 @@ fn serve(
+         Ok(())
+     };
+     let clock_hz = machine.model().clock_hz();
+-    let (port, serial_endpoint) = match spec {
++    let (port, serial_endpoint) = match serving.serial {
+         Some(spec) => {
+             let opts = BridgeOptions {
+                 spec,
+@@ -531,7 +542,7 @@ fn serve(
+         }
+         None => (None, None),
+     };
+-    let control = if !with_control {
++    let control = if !serving.control {
+         None
+     } else {
+         let addr = control::resolve_control(args.control.as_deref())?;
+@@ -555,13 +566,19 @@ fn serve(
+         .map(|n| n.to_string_lossy().into_owned())
+         .unwrap_or_default();
+     let (tx, rx) = std::sync::mpsc::sync_channel(control::server::QUEUE_DEPTH);
+-    let mut r = Runner::for_host(LogSink, "http");
++    let private = args.control_fd.is_some();
++    let mut r = Runner::for_host(LogSink, if private { "socketpair" } else { "http" });
+     r.set_info(json!({
+         "romSha256": sha,
+         "romRevision": rom::revision(&sha),
+         "serial": serial_endpoint,
+-        "control": control.as_ref().map(|(_, port, _)| format!("http://127.0.0.1:{port}")),
++        "control": if private { Some("socketpair".to_string()) }
++                   else { control.as_ref().map(|(_, port, _)| format!("http://127.0.0.1:{port}")) },
+     }));
++    #[cfg(target_os = "linux")]
++    if let Some(endpoint) = serving.private {
++        control::private::spawn(endpoint, tx.clone(), Arc::clone(&stop))?;
++    }
+     let hook = ServeHook::new(stop, port);
+     let errors = hook.errors();
+     r.set_hook(Box::new(hook));
+@@ -584,9 +601,15 @@ fn serve(
+     if let Some(e) = errors.lock().ok().and_then(|mut e| e.take()) {
+         return Err(e.context("the serial bridge failed"));
+     }
+-    r.into_emulator()
++    let mut machine = r
++        .into_emulator()
+         .map(Emulator::into_machine)
+-        .context("internal error: the calculator stopped unexpectedly")
++        .context("internal error: the calculator stopped unexpectedly")?;
++    if private {
++        // The controlling keyboard disappears on close, EOF or SIGTERM.
++        machine.release_all_keys();
++    }
++    Ok(machine)
+ }
+ 
+ fn load_state(m: &mut Machine, p: &Path) -> Result<()> {
+diff --git a/crates/saturnus-cli/src/control/private.rs b/crates/saturnus-cli/src/control/private.rs
+new file mode 100644
+index 0000000..11db3c7
+--- /dev/null
++++ b/crates/saturnus-cli/src/control/private.rs
+@@ -0,0 +1,220 @@
++//! Linux control over a single inherited Unix socket pair. The parent creates
++//! the pair before exec; this code never creates a socket or opens an address.
++
++use std::io::{self, BufRead, BufReader, Read, Write};
++use std::os::fd::RawFd;
++use std::sync::Arc;
++use std::sync::atomic::{AtomicBool, Ordering};
++use std::sync::mpsc::{SyncSender, channel};
++use std::time::Duration;
++
++use anyhow::{Context, Result, ensure};
++use nix::fcntl::{FcntlArg, FdFlag, fcntl};
++use nix::sys::socket::{self, MsgFlags, SockType, UnixAddr, sockopt};
++use nix::sys::time::{TimeVal, TimeValLike};
++use serde::Deserialize;
++use serde_json::{Value, json};
++
++use saturnus_drive::runner::{PROTOCOL, Request, Ticket};
++
++const MAX_FRAME: usize = 1024;
++const REPLY_TIMEOUT: Duration = Duration::from_secs(3);
++
++/// A validated borrowed launch descriptor. The launching process passes it
++/// through exec and the OS closes it on exit. No other component owns it.
++#[derive(Debug)]
++pub struct Endpoint(RawFd);
++
++impl Endpoint {
++    pub fn inherited(fd: RawFd) -> Result<Self> {
++        ensure!(
++            fd >= 3,
++            "control fd must be separate from stdin/stdout/stderr"
++        );
++        let local: UnixAddr =
++            socket::getsockname(fd).context("expected an inherited Unix socket")?;
++        let peer: UnixAddr =
++            socket::getpeername(fd).context("expected a connected Unix socket pair")?;
++        ensure!(
++            local.is_unnamed()
++                && peer.is_unnamed()
++                && socket::getsockopt(fd, sockopt::SockType)? == SockType::Stream,
++            "control fd must be an unnamed AF_UNIX stream socket pair"
++        );
++        let cred = socket::getsockopt(fd, sockopt::PeerCredentials)?;
++        ensure!(
++            cred.uid() == nix::unistd::geteuid().as_raw(),
++            "control peer has a different user"
++        );
++        // Only the engine should inherit the descriptor, even if a future
++        // diagnostic runs another executable.
++        let flags = FdFlag::from_bits_truncate(fcntl(fd, FcntlArg::F_GETFD)?);
++        fcntl(fd, FcntlArg::F_SETFD(flags | FdFlag::FD_CLOEXEC))?;
++        socket::setsockopt(fd, sockopt::SendTimeout, &TimeVal::seconds(3))?;
++        Ok(Self(fd))
++    }
++}
++
++impl Read for &Endpoint {
++    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
++        socket::recv(self.0, buf, MsgFlags::empty()).map_err(Into::into)
++    }
++}
++
++impl Write for &Endpoint {
++    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
++        socket::send(self.0, buf, MsgFlags::MSG_NOSIGNAL).map_err(Into::into)
++    }
++    fn flush(&mut self) -> io::Result<()> {
++        Ok(())
++    }
++}
++
++#[derive(Debug, Deserialize)]
++#[serde(tag = "op", rename_all = "camelCase", deny_unknown_fields)]
++enum Command {
++    Screen {},
++    Status {},
++    KeyDown { key: String },
++    KeyUp { key: String },
++    Shutdown {},
++}
++
++impl Command {
++    fn message(&self) -> Option<Value> {
++        Some(match self {
++            Self::Screen {} => json!({"cmd":"screen", "v":PROTOCOL}),
++            Self::Status {} => json!({"cmd":"info", "v":PROTOCOL}),
++            Self::KeyDown { key } => json!({"cmd":"keyDown", "v":PROTOCOL, "key":key}),
++            Self::KeyUp { key } => json!({"cmd":"keyUp", "v":PROTOCOL, "key":key}),
++            Self::Shutdown {} => return None,
++        })
++    }
++}
++
++/// Accept a whole newline-terminated JSON frame; partial EOF and oversize
++/// frames end the session without executing their contents.
++fn frame(reader: &mut impl BufRead) -> io::Result<Option<Vec<u8>>> {
++    let mut data = Vec::new();
++    reader
++        .take(MAX_FRAME as u64 + 1)
++        .read_until(b'\n', &mut data)?;
++    if data.is_empty() {
++        return Ok(None);
++    }
++    if data.len() > MAX_FRAME || data.last() != Some(&b'\n') {
++        return Err(io::Error::new(
++            io::ErrorKind::InvalidData,
++            "invalid private control frame length or terminator",
++        ));
++    }
++    Ok(Some(data))
++}
++
++fn call(tx: &SyncSender<Request>, msg: Value) -> Result<Value, String> {
++    let (reply, answer) = channel();
++    let ticket = Ticket::new();
++    tx.try_send(Request {
++        msg,
++        file: None,
++        reply: Some(reply),
++        ticket: Some(Arc::clone(&ticket)),
++    })
++    .map_err(|_| "emulator command queue is unavailable".to_string())?;
++    match answer.recv_timeout(REPLY_TIMEOUT) {
++        Ok(result) => result,
++        Err(_) if ticket.cancel() => {
++            Err("emulator command was canceled before execution".to_string())
++        }
++        Err(_) => Err("emulator reply unavailable; the command may already have run".to_string()),
++    }
++}
++
++fn serve(endpoint: &Endpoint, tx: &SyncSender<Request>) -> io::Result<()> {
++    let mut reader = BufReader::new(endpoint);
++    let mut writer = endpoint;
++    while let Some(data) = frame(&mut reader)? {
++        let command = serde_json::from_slice::<Command>(&data);
++        let shutdown = matches!(&command, Ok(Command::Shutdown {}));
++        let result = match command {
++            Ok(command) => command
++                .message()
++                .map_or(Ok(Value::Null), |msg| call(tx, msg)),
++            Err(error) => Err(format!("invalid private control request: {error}")),
++        };
++        let reply = match result {
++            Ok(value) => json!({"ok":true, "result":value}),
++            Err(message) => json!({"ok":false, "error":message}),
++        };
++        let mut line = serde_json::to_vec(&reply)?;
++        line.push(b'\n');
++        writer.write_all(&line)?;
++        if shutdown {
++            break;
++        }
++    }
++    Ok(())
++}
++
++/// The machine thread retains sole access to the calculator. A disconnected
++/// or stalled writer feeds the same stop flag as SIGTERM, allowing --save
++/// and card writeback to follow the ordinary shutdown path.
++pub fn spawn(endpoint: Endpoint, tx: SyncSender<Request>, stop: Arc<AtomicBool>) -> Result<()> {
++    std::thread::Builder::new()
++        .name("saturnus-private-control".to_string())
++        .spawn(move || {
++            if let Err(e) = serve(&endpoint, &tx) {
++                eprintln!("private control closed: {e}");
++            }
++            stop.store(true, Ordering::Relaxed);
++        })
++        .context("cannot start private control worker")?;
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::io::Cursor;
++
++    #[test]
++    fn only_named_operations_and_fields_are_accepted() {
++        for input in [
++            r#"{"op":"screen","file":"image.png"}"#,
++            r#"{"op":"run"}"#,
++            r#"{"op":"keyDown"}"#,
++            r#"{"op":"keyUp","key":123}"#,
++            r#"{"op":"status","cmd":"poke"}"#,
++            r#"{"op":"keyDown","key":"1","shift":"leftshift"}"#,
++        ] {
++            assert!(serde_json::from_str::<Command>(input).is_err(), "{input}");
++        }
++        for (input, command) in [
++            (r#"{"op":"screen"}"#, "screen"),
++            (r#"{"op":"status"}"#, "info"),
++            (r#"{"op":"keyDown","key":"enter"}"#, "keyDown"),
++            (r#"{"op":"keyUp","key":"enter"}"#, "keyUp"),
++        ] {
++            let msg = serde_json::from_str::<Command>(input)
++                .unwrap()
++                .message()
++                .unwrap();
++            assert_eq!(msg["v"], PROTOCOL);
++            assert_eq!(msg["cmd"], command);
++        }
++    }
++
++    #[test]
++    fn frames_handle_coalescing_truncation_and_size_limit() {
++        let mut bytes = Cursor::new(b"a\nb\n");
++        assert_eq!(frame(&mut bytes).unwrap().unwrap(), b"a\n");
++        assert_eq!(frame(&mut bytes).unwrap().unwrap(), b"b\n");
++        assert!(frame(&mut bytes).unwrap().is_none());
++        assert!(frame(&mut Cursor::new(b"{\"op\":\"shutdown\"}")).is_err());
++        let mut data = vec![b'x'; MAX_FRAME];
++        data[MAX_FRAME - 1] = b'\n';
++        assert!(frame(&mut Cursor::new(&data)).is_ok());
++        data.insert(0, b'x');
++        assert!(frame(&mut Cursor::new(data)).is_err());
++    }
++}
+diff --git a/crates/saturnus-cli/tests/private_control.rs b/crates/saturnus-cli/tests/private_control.rs
+new file mode 100644
+index 0000000..5fcbdf2
+--- /dev/null
++++ b/crates/saturnus-cli/tests/private_control.rs
+@@ -0,0 +1,78 @@
++//! The keyboard must not survive a controller that vanished before key-up.
++#![cfg(target_os = "linux")]
++#![allow(clippy::unwrap_used, clippy::expect_used)]
++
++mod common;
++
++use std::io::{BufRead, BufReader, Write};
++use std::os::fd::AsRawFd;
++use std::os::unix::net::UnixStream;
++use std::process::{Child, Stdio};
++use std::time::{Duration, Instant};
++
++use nix::fcntl::{FcntlArg, FdFlag, fcntl};
++use saturnus_core::{Machine, Model, io::Key};
++
++struct ChildGuard(Child);
++
++impl Drop for ChildGuard {
++    fn drop(&mut self) {
++        let _ = self.0.kill();
++        let _ = self.0.wait();
++    }
++}
++
++#[test]
++fn peer_eof_releases_held_key_before_checkpoint() {
++    let dir = common::TempDir::new("private-eof");
++    let image = vec![0; Model::Hp48gx.rom_bytes()];
++    let rom = dir.0.join("synthetic");
++    let checkpoint = dir.0.join("state");
++    std::fs::write(&rom, &image).unwrap();
++    let (mut host, engine) = UnixStream::pair().unwrap();
++    // This test binary launches only this child. The host end remains
++    // close-on-exec, so dropping it produces EOF in the real engine.
++    let fd = engine.as_raw_fd();
++    fcntl(fd, FcntlArg::F_SETFD(FdFlag::empty())).unwrap();
++    let mut child = ChildGuard(
++        common::bin()
++            .args([
++                "run",
++                "--model",
++                "48gx",
++                "--control-fd",
++                &fd.to_string(),
++                "--rom",
++            ])
++            .arg(&rom)
++            .arg("--save")
++            .arg(&checkpoint)
++            .stdin(Stdio::null())
++            .stdout(Stdio::null())
++            .spawn()
++            .unwrap(),
++    );
++    drop(engine);
++    host.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
++    host.write_all(b"{\"op\":\"keyDown\",\"key\":\"1\"}\n")
++        .unwrap();
++    let mut response = String::new();
++    BufReader::new(&host).read_line(&mut response).unwrap();
++    let ack: serde_json::Value = serde_json::from_str(&response).unwrap();
++    assert_eq!(ack["ok"], true, "{response}");
++    drop(host);
++    let deadline = Instant::now() + Duration::from_secs(5);
++    loop {
++        if let Some(status) = child.0.try_wait().unwrap() {
++            assert!(status.success(), "{status}");
++            break;
++        }
++        assert!(Instant::now() < deadline, "emulator did not exit on EOF");
++        std::thread::sleep(Duration::from_millis(10));
++    }
++    let mut restored = Machine::new(Model::Hp48gx, &image).unwrap();
++    restored
++        .load_state(&std::fs::read(checkpoint).unwrap())
++        .unwrap();
++    assert!(!restored.key_is_down(Key::One));
++}

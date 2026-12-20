@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to 48Link | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>01 · Introduction to 48Link</h1>
+<p>48Link is a desktop workspace for the HP48GX. You can write a program on your PC, move it to a calculator, and keep a copy of the calculator’s objects on your PC. With the optional emulator and your own firmware, you can also run the program and watch the calculator’s stack on screen.</p>
+<h2 id="targets">Choose a place to work</h2>
+<table>
+<thead><tr><th scope="col">Connection target</th><th scope="col">When to choose it</th></tr></thead>
+<tbody>
+<tr><td>Offline Demo</td><td>Practise sending a file, receiving it and making a backup. The example calculator lives in memory until you quit. Start here without a cable, emulator or ROM.</td></tr>
+<tr><td>Physical Calculator</td><td>Exchange objects with your own HP48GX using a serial cable and C-Kermit. Use the <a href="05-physical-calculator.html">physical connection guide</a> to select the adapter and start the calculator’s Kermit server.</td></tr>
+<tr><td>HP48GX Emulator</td><td>Run the actual revision R firmware locally with your own ROM. The interactive engine provides a working LCD, keyboard and persistent memory. See <a href="06-emulator-setup.html">Emulator setup</a>.</td></tr>
+</tbody></table>
+<h2 id="terms">What moves between the PC and the calculator?</h2>
+<p>A PC <strong>file</strong> has a filename such as <code>MIDDEL.rpl</code>. A calculator <strong>object</strong> is a value such as a number, string or program. You can keep an object under a name such as <code>MIDDEL</code> in a calculator <strong>directory</strong>. The top directory is <code>HOME</code>. The <strong>stack</strong> holds the objects you are working with right now. Storing a program in a directory lets you run it again by name.</p>
+<p>The <strong>Kermit server</strong> is a mode in which the calculator accepts file requests. <strong>Send</strong> goes from the PC to the calculator. <strong>Receive</strong> brings a copy back.</p>
+<h2 id="first-session">Your first session</h2>
+<p>Start with the <a href="03-getting-started.html">Offline Demo walkthrough</a>. Then try the <a href="10-user-rpl.html">introduction to User RPL</a> to learn how the calculator evaluates an expression. The editor and its command reference also work while the calculator is disconnected.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="index.html">Previous · Contents</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="02-installation.html">Next · Installation and system requirements</a></p></nav>
+</main>
+</body>
+</html>

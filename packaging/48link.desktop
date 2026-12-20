@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=48Link
+GenericName=Calculator Development Studio
+Comment=Edit User RPL programs, transfer objects and back up an HP 48GX directory
+Exec=48link
+# The hicolor theme supplies both scalable and fixed-size icons under this name.
+Icon=48link
+Terminal=false
+Categories=Utility;FileTransfer;
+StartupWMClass=48Link

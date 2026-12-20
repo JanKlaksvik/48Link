@@ -1,0 +1,39 @@
+[package]
+name = "saturnus"
+version.workspace = true
+description = "The Saturnus emulator of HP calculators on the command line: run ROMs, play key scripts, save screens, serve the serial port and the control API"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+documentation = "https://github.com/ractive/saturnus#readme"
+keywords = ["emulator", "calculator", "hp48", "hp49g", "cli"]
+categories = ["emulators", "command-line-utilities"]
+include = ["/src/**", "/README.md", "/LICENSE"]
+
+[[bin]]
+name = "saturnus"
+path = "src/main.rs"
+
+[dependencies]
+saturnus-core.workspace = true
+saturnus-drive.workspace = true
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+ctrlc = { version = "3", features = ["termination"] }
+saturnus-host.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Safe raw-descriptor operations for the inherited private channel.
+nix = { version = "=0.26.4", default-features = false, features = ["fs", "socket", "user"] }
+
+[dev-dependencies]
+saturnus-drive = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true
+

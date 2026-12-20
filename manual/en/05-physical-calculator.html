@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting a physical HP48GX | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>05 · Connecting a physical HP48GX</h1>
+<p>For your first connection, use a calculator with adequate battery power and open a directory with a familiar variable so you can recognize it in 48Link.</p>
+<h2 id="cable">Connect the cable and find the serial port</h2>
+<p>Select <strong>Physical Calculator</strong> and plug the USB-to-RS-232 adapter into the PC. Watch the serial port list for the device that appears. Connect the HP48-compatible four-pin cable between the adapter and the calculator. A built-in RS-232 port also works with the corresponding cable.</p>
+<p>USB adapters appear first (<code>ttyUSB</code> and <code>ttyACM</code>), with numeric suffixes in order, such as <code>ttyUSB2</code> before <code>ttyUSB10</code>. Legacy <code>ttyS</code> ports follow. The list updates as adapters are attached or removed. Choose the adapter yourself if several are present, or type its full device path in the serial port field, for example <code>/dev/ttyUSB0</code>. <strong>Scan</strong> refreshes the list immediately.</p>
+<p>48Link remembers the port after a successful directory listing. Unplugging the selected USB adapter leaves the field at <strong>Select serial port…</strong>. If the remembered USB path returns, 48Link selects it again unless you have chosen another port. Choose <strong>Connect</strong> when you are ready. Check the path again if you swap adapters, since Linux can reuse device numbers.</p>
+<h2 id="snap">Allow a strict Snap to use the adapter</h2>
+<p>A Snap needs its <code>serial-port</code> plug connected to the slot for your adapter. Each installed instance has its own plug. If the connection dialog reports a missing Snap connection, choose <strong>Copy Command</strong> and run the following read-only command in a host terminal:</p>
+<pre><code>LC_ALL=C snap interface --attrs serial-port</code></pre>
+<p>If the serial port field was empty, enter the adapter’s <code>path</code> from the terminal output in the main window and choose <strong>Connect</strong> again. Copy the terminal output, including the slot names and their <code>path</code> attributes. Choose <strong>Paste Adapter Details</strong> in 48Link.</p>
+<p>When the selected port matches one slot, the dialog offers a <code>sudo snap connect</code> command for this installation and that slot. Choose <strong>Copy Command</strong> to copy the complete command on one line. Review it and run it in the host terminal, or ask your administrator to run it. Then return to 48Link and choose <strong>Connect</strong>.</p>
+<p>If no slot matches, reconnect the adapter and check its current path. If the host lists no serial slots, ask your administrator to check snapd’s serial hotplug support for the adapter. See <a href="17-troubleshooting.html#serial">serial connection troubleshooting</a> for port permissions and busy devices.</p>
+<h2 id="server">Set up the calculator</h2>
+<ol>
+<li>On the HP48GX, enter the intended test directory. Press right shift, then <strong>1</strong> for <strong>I/O</strong>. Open <strong>Transfer</strong>.</li>
+<li>Choose <strong>Wire</strong>, <strong>Kermit</strong>, <strong>9600</strong> baud, parity <strong>None</strong> and checksum <strong>3</strong>. Turn the calculator’s overwrite setting <strong>OVRW</strong> off. Choose <strong>FMT BIN</strong> for a binary object or backup, or <strong>FMT ASC</strong> for User RPL source.</li>
+<li>Return to I/O and choose <strong>Start Server</strong>, or execute <code>SERVER</code>. Leave the calculator in server mode.</li>
+<li>In 48Link, check the selected port and choose <strong>Connect</strong>. The first request reads the current directory. Compare it with the variables you expected from the calculator’s <strong>VAR</strong> menu.</li>
+</ol>
+<h2 id="refresh-warning">If your HP 48GX beeps during Refresh</h2>
+<p>The calculator may display <strong>Bad Packet Block Check</strong> while
+48Link reads the directory. The read may take a few extra seconds. Wait for
+the result in the <strong>Activity Log</strong> before pressing Refresh again.</p>
+<ul>
+  <li>If the log says <strong>Directory refreshed successfully</strong> and
+  the object list looks correct, you can continue.</li>
+  <li>If the read fails, you cancel it or the list appears out of date,
+  reconnect and refresh the directory before transferring files.</li>
+</ul>
+<p>If the warning occurs during a file transfer, backup or restore,
+check the outcome of that operation separately. A successful directory read
+does not verify file contents. If you are unsure whether an object was
+written, inspect the destination before trying again.</p>
+<h2 id="first-read">Try a small read first</h2>
+<p>With the calculator set to BIN, select a small ordinary variable and choose <strong>Receive to PC</strong>. Look in the Activity Log for the new local file. A successful receive leaves the original variable on the calculator. For ASC transfers, choose <strong>Disconnect</strong>, set FMT to ASC on the calculator, restart its server and reconnect. Keep OVRW off.</p>
+<p>If the server stops responding, record the error in the Activity Log. End the failed server session on the calculator with <strong>ON</strong> before starting it again. An interrupted upload may already have reached the calculator. See <a href="08-transfers.html#interruption">Inspect an interrupted upload</a> and <a href="17-troubleshooting.html">Troubleshooting</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="04-interface.html">Previous · User interface overview</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="06-emulator-setup.html">Next · Emulator setup</a></p></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syntax highlighting | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>12 · Syntax highlighting</h1>
+<p>Color makes it easier to follow a program while editing. For example, in <code>« "DUP" DUP »</code>, the quoted text is the string containing the letters D, U and P. The following <code>DUP</code> is a command that copies the string. The editor displays these two occurrences differently.</p>
+<h2 id="recognition">Read the colors in context</h2>
+<ul><li>Paired program delimiters, conditionals and loops identify structure. Try placing the cursor on <code>IF</code> to find the corresponding <code>THEN</code>, <code>ELSE</code> and <code>END</code> in a complete group.</li>
+<li>Recognized commands and operators use category styles. A complete, case-sensitive command name matters. The name <code>DUPLICATE</code> can be a user's variable even though it begins with <code>DUP</code>.</li>
+<li>Numbers, strings in double quotes, quoted objects in single quotes and comments have their own treatment. A comment beginning with <code>@</code> ends at the next <code>@</code> or at the end of the line. A command inside a comment stays part of that comment.</li>
+<li>Local names declared after <code>→</code> and the loop variable declared after <code>FOR</code> receive a declaration style. References to those names retain the ordinary text color.</li></ul>
+<figure><img src="../assets/rpl-syntax-dark.png" alt="Dark 48Link editor showing User RPL structure, commands, literals and HP ASCII escapes in a program"><figcaption>The editor adapts its highlighting palette to the selected application appearance.</figcaption></figure>
+<h2 id="transfer">Read HP ASCII transfer spellings</h2>
+<p>A source file may start with a line such as <code>%%HP: T(3)A(D)F(.);</code>. The transfer mode on that line determines how the calculator interprets escapes. With T(3), <code>\&lt;&lt;</code> represents <code>«</code>, <code>\&gt;&gt;</code> represents <code>»</code>, <code>\-&gt;</code> represents <code>→</code> and <code>\v/</code> represents <code>√</code>. A valid escape outside a comment has a dotted underline. The editor also accepts standalone <code>&lt;&lt;</code> and <code>&gt;&gt;</code> program delimiters in an editable draft. A headerless draft uses the T(3) default when prepared for transfer.</p>
+<p>The following two program bodies express the same calculation in native and T(3) notation. The highlighter keeps the spelling you entered.</p>
+<pre>« 49 √ »
+\&lt;&lt; 49 \v/ \&gt;&gt;</pre>
+<h2 id="preference">Change the preference</h2>
+<p>Choose <strong>View → Syntax Highlighting</strong> in the editor. Its check mark shows whether coloring is on. The setting is remembered and applies to all tabs. Each tab tracks its own open strings, comments and structure. Toggling coloring preserves your text, selection, undo history and save state. Structural matching at the cursor and <a href="13-command-reference.html">command lookup</a> also work with coloring off.</p>
+<p>A highlight identifies a known spelling or structure. It cannot establish that operands have the correct types, that every command exists in the current directory or that a program will complete. Run a <a href="15-automated-testing.html">firmware test</a> to check a particular result.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="11-editor.html">Previous · RPL editor</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="13-command-reference.html">Next · Command reference and autocomplete</a></p></nav>
+</main>
+</body>
+</html>

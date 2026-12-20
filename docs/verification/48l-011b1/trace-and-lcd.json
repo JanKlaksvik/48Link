@@ -1,0 +1,14 @@
+{
+  "trace": "strace -f -qq -e trace=bind,listen",
+  "bind_calls": 0,
+  "listen_calls": 0,
+  "trace_sha256": "16a7dfdf522be75eeabf29e437db3633368e75d02ed25d463923d32af1cee432",
+  "stack_rows": "15\u201354 inclusive, joined without separators",
+  "stack_sha256": {
+    "operands-before-kermit": "e5dbb0bef2a6fa23d5e55febe8cc300f65237ff62ba136b81efc16efd91fa47f",
+    "operands-after-finish": "e5dbb0bef2a6fa23d5e55febe8cc300f65237ff62ba136b81efc16efd91fa47f",
+    "middel-result-3": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+    "persisted-result-3": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+    "reference-three": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "model": "48gx",
+  "rom_sha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+  "stock_sha256": "29d932785acfbed7388e8eb979619fe965658a1a0d050e76ccbc831260115ebb",
+  "modified_engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+  "status": {
+    "control": "socketpair",
+    "cycles": 2704768,
+    "displayOn": true,
+    "halted": null,
+    "host": "socketpair",
+    "loop": "sleep",
+    "model": "48gx",
+    "protocol": 1,
+    "romName": "gxrom-r",
+    "romRevision": "48GX R",
+    "romSha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+    "running": true,
+    "serial": "stdio",
+    "speed": "1"
+  },
+  "isolation": {
+    "engine_sockets": 1,
+    "named_control_endpoints": 0,
+    "same_uid_probe_inherited_control": false,
+    "procfs_reopen_errno_child_parent": [
+      6,
+      6
+    ]
+  },
+  "ascii": {
+    "sent_bytes": 34,
+    "received_bytes": 37,
+    "sent_sha256": "97af40030ef06d5cfdeeee1e413c7f37ca8f22025a6bd289d80a6c21ba18fead",
+    "received_sha256": "4ac0a462acfa6f46b819a5266f085d482f8a74a15894f693f1695eb8241f6595"
+  },
+  "lcd_reads_during_binary_get": 18,
+  "binary": {
+    "sent_bytes": 269,
+    "received_bytes": 269,
+    "sent_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06",
+    "received_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06"
+  },
+  "objects": {
+    "BYTECOPY": "String",
+    "MIDDEL": "Program",
+    "IOPAR": "List"
+  },
+  "saved_state_bytes": 131477,
+  "control_eof_exit": 0,
+  "terminated_client_error": "ControlError",
+  "unexpected_exit": -9,
+  "expected_arithmetic_result": 6,
+  "shift_results": {
+    "left_square": 9,
+    "right_nth_root": 3
+  },
+  "middel_result": 3,
+  "stack_preserved_on_finish": true,
+  "stack_preserved_on_restart": true,
+  "restored_binary_equal": true,
+  "restart_started_a_new_process": true
+}

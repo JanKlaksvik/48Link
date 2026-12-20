@@ -1,0 +1,36 @@
+{
+  "format": "48link-rpl-suite",
+  "version": 1,
+  "name": "Conditional branches",
+  "program": "BRANCH.rpl",
+  "cases": [
+    {
+      "name": "Negative branch",
+      "description": "Negate a negative argument.",
+      "inputs": [
+        "-8"
+      ],
+      "expected": [
+        "8"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": null
+    },
+    {
+      "name": "Positive branch",
+      "description": "Double a nonnegative argument.",
+      "inputs": [
+        "6"
+      ],
+      "expected": [
+        "12"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": null
+    }
+  ]
+}

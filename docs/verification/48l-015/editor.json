@@ -1,0 +1,224 @@
+{
+  "task": "48L-015",
+  "version": "0.2.0-dev",
+  "os": "Ubuntu 26.04.1 LTS",
+  "python": "3.14.4",
+  "pyqt": "5.15.11",
+  "qt": "5.15.18",
+  "registered_spellings": 147,
+  "automated": {
+    "baseline": 207,
+    "final": 231,
+    "new": 24,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0
+  },
+  "screenshot_qt_platform": "xcb",
+  "palette": {
+    "light": {
+      "background": "#ffffff",
+      "foregrounds": {
+        "program": {
+          "color": "#70408e",
+          "contrast": 7.47
+        },
+        "control": {
+          "color": "#773984",
+          "contrast": 7.77
+        },
+        "loop": {
+          "color": "#824618",
+          "contrast": 7.4
+        },
+        "math": {
+          "color": "#174e9d",
+          "contrast": 8.04
+        },
+        "stack": {
+          "color": "#00616d",
+          "contrast": 7.17
+        },
+        "flag": {
+          "color": "#7b4159",
+          "contrast": 7.66
+        },
+        "directory": {
+          "color": "#38558a",
+          "contrast": 7.41
+        },
+        "io": {
+          "color": "#884217",
+          "contrast": 7.4
+        },
+        "number": {
+          "color": "#925017",
+          "contrast": 6.21
+        },
+        "string": {
+          "color": "#326229",
+          "contrast": 7.2
+        },
+        "operator": {
+          "color": "#714388",
+          "contrast": 7.34
+        },
+        "object": {
+          "color": "#4d5e22",
+          "contrast": 7.14
+        },
+        "tag": {
+          "color": "#75532d",
+          "contrast": 6.93
+        },
+        "local": {
+          "color": "#195e5e",
+          "contrast": 7.49
+        },
+        "quoted": {
+          "color": "#785022",
+          "contrast": 7.07
+        },
+        "comment": {
+          "color": "#4e626c",
+          "contrast": 6.39
+        },
+        "escape": {
+          "color": "#664b90",
+          "contrast": 7.06
+        },
+        "header": {
+          "color": "#526174",
+          "contrast": 6.32
+        }
+      },
+      "screenshot_sha256": "11f64a821c693eda476f5614961f94fd8fe4d8b7872fc92f8f36c2571bb05e87"
+    },
+    "dark": {
+      "background": "#20303b",
+      "foregrounds": {
+        "program": {
+          "color": "#d9acf4",
+          "contrast": 7.21
+        },
+        "control": {
+          "color": "#ebacf2",
+          "contrast": 7.57
+        },
+        "loop": {
+          "color": "#ffd09a",
+          "contrast": 9.53
+        },
+        "math": {
+          "color": "#93c7ff",
+          "contrast": 7.66
+        },
+        "stack": {
+          "color": "#8cdfdf",
+          "contrast": 8.88
+        },
+        "flag": {
+          "color": "#f7b7cb",
+          "contrast": 8.14
+        },
+        "directory": {
+          "color": "#b3c9ff",
+          "contrast": 8.22
+        },
+        "io": {
+          "color": "#ffba97",
+          "contrast": 8.22
+        },
+        "number": {
+          "color": "#fbc487",
+          "contrast": 8.63
+        },
+        "string": {
+          "color": "#b0dc98",
+          "contrast": 8.75
+        },
+        "operator": {
+          "color": "#d8b7ef",
+          "contrast": 7.72
+        },
+        "object": {
+          "color": "#c5d99f",
+          "contrast": 8.92
+        },
+        "tag": {
+          "color": "#e7c89f",
+          "contrast": 8.5
+        },
+        "local": {
+          "color": "#83e1c4",
+          "contrast": 8.75
+        },
+        "quoted": {
+          "color": "#e7c89f",
+          "contrast": 8.5
+        },
+        "comment": {
+          "color": "#a9b8c2",
+          "contrast": 6.67
+        },
+        "escape": {
+          "color": "#cdbbf8",
+          "contrast": 7.79
+        },
+        "header": {
+          "color": "#b8c3d6",
+          "contrast": 7.64
+        }
+      },
+      "screenshot_sha256": "97bf8da91b6554d3a06eacb6a74479e3afb53a8d21a1979ef5356969a5015041"
+    }
+  },
+  "performance": [
+    {
+      "source_bytes": 262115,
+      "qt_blocks": 7947,
+      "initial_full_edit_ms": 248.9,
+      "five_edit_ms": [
+        10.3,
+        7.4,
+        7.5,
+        7.4,
+        7.6
+      ],
+      "median_edit_ms": 7.5,
+      "recolored_blocks_per_edit": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "source_bytes": 262115,
+      "qt_blocks": 5,
+      "initial_full_edit_ms": 267.8,
+      "five_edit_ms": [
+        203.8,
+        207.6,
+        205.4,
+        201.5,
+        207.7
+      ],
+      "median_edit_ms": 205.4,
+      "recolored_blocks_per_edit": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "catalog_check": {
+    "source": "Saturnus v0.12.1 upstream crates/saturnus-cli/data/commands/48gx.json",
+    "sha256": "58bea15cf94936a8d9a2b1063d2258120c19af949666bf75d2e277e08018b828",
+    "present": 147,
+    "missing": []
+  }
+}

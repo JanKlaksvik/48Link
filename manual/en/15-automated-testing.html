@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated program testing | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>15 · Automated program testing</h1>
+<p>A test case describes what to put on the stack and what you expect to get back. 48Link sends the current editor draft to a fresh HP48GX revision R calculator for each case. The firmware runs the program. The host retrieves a tagged binary result over Kermit, checks its structure and compares the measured values with your expectations.</p>
+<h2 id="first-suite">Run a first suite</h2>
+<ol><li>Open <code>AVERAGE.rpl</code> from the project's <code>examples/rpl-tests</code> directory in the editor. In this tab, choose <strong>Tests → Test Manager…</strong>, then <strong>Load suite…</strong> and select <code>AVERAGE.json</code> beside it. Each manager belongs to the tab that opened it.</li>
+<li>To make your own suite, choose <strong>New suite</strong>, give it a name and choose <strong>Add case…</strong>. Give the case a unique name and a description. In <strong>Initial stack</strong> type <code>2 4</code>. In <strong>Expected stack</strong> type <code>3</code>. Separate real numbers with spaces, deepest first. Leave a stack field blank for zero objects. For this exact result leave both tolerances at zero.</li>
+<li>Check the timeout in seconds and save the case. <strong>Run selected</strong> runs the highlighted row. <strong>Run all tests</strong> runs the suite. If needed, use <strong>Test engine…</strong> to select the verified private Saturnus executable and your revision R ROM. The manager initially uses those files from Emulator Setup when available.</li>
+<li>Select a result row to see the case description and diagnostic detail. <strong>Cancel execution</strong> stops the independent run. A cancellation or a case left unattempted in that batch is recorded as UNVERIFIED. Closing a running manager or its tab offers to cancel and waits for cleanup.</li></ol>
+<figure><img src="../assets/rpl-test-manager.png" alt="Test Manager displaying measured average results and an intentional failing expectation"><figcaption>The result table shows expected and actual stack values, absolute and relative deviation, duration and verdict.</figcaption></figure>
+<h2 id="comparison">Choose a tolerance</h2>
+<p>For expected <var>e</var> and actual <var>a</var>, absolute deviation is <code>|a − e|</code>. A level passes if this is at most <code>max(absolute tolerance, relative tolerance × |e|)</code>. Every level and the complete depth must match. A relative tolerance of <code>0.01</code> permits one percent of the expected magnitude. The allowed difference is symmetric for positive and negative expectations.</p>
+<p>The GX rounds real numbers to 12 significant digits. For instance, the measured result of 1 divided by 3 was <code>0.333333333333</code>. The Arithmetic suite accepts this against <code>0.333333333333333333</code> using a relative tolerance of <code>0.00000000001</code>. For an expected value of zero, use an absolute tolerance to allow a small difference. At zero expectation, relative deviation is zero for an exact match and undefined otherwise.</p>
+<h2 id="verdicts">Read the verdict</h2>
+<table><thead><tr><th scope="col">Verdict</th><th scope="col">What the evidence shows</th></tr></thead><tbody>
+<tr><td>PASS</td><td>Every real stack level and the stack depth matched, or the firmware returned exactly the expected calculator error. An expected and measured empty stack passes.</td></tr>
+<tr><td>FAIL</td><td>The measured depth, number or expected error differed. Expecting 4 for the average of 2 and 4 yields actual 3, absolute deviation 1 and relative deviation 0.25.</td></tr>
+<tr><td>ERROR</td><td>An unexpected calculator error, elapsed deadline or infrastructure failure prevented the expected outcome.</td></tr>
+<tr><td>UNVERIFIED</td><td>The evidence is missing, incomplete or unsupported, or the case was cancelled. A string such as <code>"3"</code>, a list or a complex object on the resulting stack receives this verdict. Current result comparison supports real numbers and empty stacks.</td></tr>
+</tbody></table>
+<p>To test an anticipated error, enter its exact firmware message in <strong>Expected calculator error</strong> and leave Expected stack blank. For example, <code>« / »</code> with an empty initial stack returns <code>Too Few Arguments</code>. Leave the error field empty when you expect a successful return. Duration starts at program launch and ends at the successful Kermit completion check. It includes communication latency. Cold startup, uploads and downloading the result fall outside that interval.</p>
+<h2 id="isolation">Understand the test calculator</h2>
+<p>Each case cold-starts its own disposable profile in HOME with default flags, an empty stack and the random generator seeded with 1. The driver installs its own test objects and I/O settings there. The active emulator's stack, variables, flags and saved profile stay separate, including during cancellation. The test process uses its own private PTY and inherited socket pair. You can run a test while the interactive calculator is open. Clock-sensitive programs and programs that wait for a person can behave differently between runs or exceed the timeout.</p>
+<h2 id="reports">Save definitions and export measurements</h2>
+<p><strong>Save suite…</strong> writes portable version 1 JSON with the named cases and a path to the associated program relative to the suite. Real values and tolerances are stored as decimal strings. Keep the saved RPL file and JSON in the same relative layout when moving them. Use <strong>Load suite…</strong> from the associated tab. Opening a suite does not execute its programs.</p>
+<p><strong>Export report…</strong> writes a JSON or CSV report for the latest run. A selected run includes that case. Reports retain the source snapshot's SHA-256, measurements, deviations, duration, verdict and diagnostics. Choose JSON to retain structured values such as an empty stack (<code>[]</code>) or missing observations (<code>null</code>). Choose CSV to open a table in a spreadsheet, where stack and deviation columns contain JSON arrays. Editing the program afterward leaves the recorded report associated with the earlier source hash.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="14-running-programs.html">Previous · Running programs in the emulator</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="16-examples.html">Next · Practical programming examples</a></p></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,2673 @@
+[
+  {
+    "name": "«",
+    "full_name": "Begin program",
+    "category": "Programming",
+    "description": "Opens a User RPL program object. Nested delimiters let a program put another program on the stack.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "program (program object)"
+        ],
+        "note": "When a complete delimited program is entered as data."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 4 + »",
+        "note": "Enter this object, then use EVAL to obtain 7."
+      }
+    ],
+    "related": [
+      "»",
+      "EVAL"
+    ],
+    "source": "AUR 1-2–1-4"
+  },
+  {
+    "name": "»",
+    "full_name": "End program",
+    "category": "Programming",
+    "description": "Closes the innermost open program. Its commands determine the stack effect when the program runs.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "Structural delimiter with no independent stack arguments."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« « 3 4 + » EVAL »",
+        "note": "The first closing delimiter completes the nested program. EVAL executes it."
+      }
+    ],
+    "related": [
+      "«",
+      "EVAL"
+    ],
+    "source": "AUR 1-2–1-4"
+  },
+  {
+    "name": "→",
+    "full_name": "Bind local variables",
+    "category": "Variables",
+    "description": "Assigns stack objects to the listed names, then runs the program or algebraic expression that forms their local scope.",
+    "signatures": [
+      {
+        "inputs": [
+          "value₁ … valueₙ (objects)"
+        ],
+        "outputs": [
+          "body results (variable count)"
+        ],
+        "note": "The last binding takes the level-1 object. The source supplies the names and body."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 7 → width « width 2 * » »",
+        "note": "The local name width holds 7. The result is 14."
+      }
+    ],
+    "related": [
+      "FOR",
+      "RCL",
+      "STO"
+    ],
+    "source": "AUR 3-424–3-425"
+  },
+  {
+    "name": "IF",
+    "full_name": "Begin conditional",
+    "category": "Conditional structures",
+    "description": "Starts a test clause. Its THEN chooses whether the following branch runs.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "The IF keyword starts the structure. Its test clause must supply a real truth value for THEN."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IF 3 2 > THEN 9 ELSE 4 END »",
+        "note": "The comparison is true, so the program returns 9."
+      }
+    ],
+    "related": [
+      "THEN",
+      "ELSE",
+      "END"
+    ],
+    "source": "AUR 3-144–3-145"
+  },
+  {
+    "name": "THEN",
+    "full_name": "Begin conditional branch",
+    "category": "Conditional structures",
+    "description": "In IF and CASE, consumes the test result and enters the branch for a nonzero result. In IFERR it marks the error handler.",
+    "signatures": [
+      {
+        "inputs": [
+          "test (real)"
+        ],
+        "outputs": [],
+        "note": "In IF or a CASE clause."
+      },
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "In IFERR the protected code signals an error instead of returning a truth value."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IF 2 2 == THEN 8 END »",
+        "note": "The comparison succeeds and THEN admits the branch that returns 8."
+      }
+    ],
+    "related": [
+      "IF",
+      "IFERR",
+      "CASE",
+      "ELSE",
+      "END"
+    ],
+    "source": "AUR 3-346"
+  },
+  {
+    "name": "ELSE",
+    "full_name": "Begin alternative branch",
+    "category": "Conditional structures",
+    "description": "Introduces the other path in an IF or IFERR structure. In IFERR this path runs after the protected clause succeeds.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "The active branch determines which objects remain."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IF 2 3 > THEN 8 ELSE 5 END »",
+        "note": "The false branch returns 5."
+      }
+    ],
+    "related": [
+      "IF",
+      "THEN",
+      "IFERR",
+      "END"
+    ],
+    "source": "AUR 3-101"
+  },
+  {
+    "name": "END",
+    "full_name": "End control structure",
+    "category": "Conditional structures",
+    "description": "Marks a branch or loop boundary. In a DO loop it consumes the test value to decide whether to repeat.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "Conditional or WHILE boundary."
+      },
+      {
+        "inputs": [
+          "test (real)"
+        ],
+        "outputs": [],
+        "note": "DO loop repeats when this value is zero."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 DO 1 + UNTIL DUP 2 == END »",
+        "note": "END consumes the comparison result. The loop leaves 2."
+      }
+    ],
+    "related": [
+      "IF",
+      "CASE",
+      "DO",
+      "WHILE"
+    ],
+    "source": "AUR 3-102"
+  },
+  {
+    "name": "IFERR",
+    "full_name": "Trap an execution error",
+    "category": "Conditional structures",
+    "description": "Runs protected code until it finishes or raises an error. On error the calculator transfers execution to the THEN handler.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "Stack consumption and results depend on the protected code and handler."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IFERR \"sample\" DOERR THEN 12 END »",
+        "note": "The explicit error selects the handler and the program leaves 12."
+      }
+    ],
+    "related": [
+      "THEN",
+      "ELSE",
+      "END",
+      "DOERR",
+      "ERRM"
+    ],
+    "source": "AUR 3-146–3-147"
+  },
+  {
+    "name": "CASE",
+    "full_name": "Begin multiway conditional",
+    "category": "Conditional structures",
+    "description": "Checks clauses in order and leaves the structure after the first successful THEN branch. Code following the last clause supplies a default.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "Each THEN consumes a real test result. Branch code supplies any outputs."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« CASE 0 THEN 2 END 1 THEN 7 END 4 END »",
+        "note": "The second clause is true, so this program returns 7."
+      }
+    ],
+    "related": [
+      "IF",
+      "THEN",
+      "END"
+    ],
+    "source": "AUR 3-42–3-43"
+  },
+  {
+    "name": "IFT",
+    "full_name": "Execute if true",
+    "category": "Conditional structures",
+    "description": "Consumes a test value and an object. Evaluates that object only when the test is nonzero.",
+    "signatures": [
+      {
+        "inputs": [
+          "test (real)",
+          "action (object)"
+        ],
+        "outputs": [
+          "action results (variable count)"
+        ],
+        "note": "True case."
+      },
+      {
+        "inputs": [
+          "test (zero real)",
+          "action (object)"
+        ],
+        "outputs": [],
+        "note": "False case."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 8 1 « 2 * » IFT »",
+        "note": "The true test runs the action on 8 and returns 16."
+      }
+    ],
+    "related": [
+      "IF",
+      "IFTE"
+    ],
+    "source": "AUR 3-148"
+  },
+  {
+    "name": "IFTE",
+    "full_name": "Choose and evaluate a branch",
+    "category": "Conditional structures",
+    "description": "Evaluates the true object or the false object according to the test value. Only the chosen object is evaluated.",
+    "signatures": [
+      {
+        "inputs": [
+          "test (real)",
+          "true action (object)",
+          "false action (object)"
+        ],
+        "outputs": [
+          "selected action results (variable count)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 « 4 » « 7 » IFTE »",
+        "note": "The false action returns 7."
+      }
+    ],
+    "related": [
+      "IF",
+      "IFT",
+      "ELSE"
+    ],
+    "source": "AUR 3-149"
+  },
+  {
+    "name": "EVAL",
+    "full_name": "Evaluate an object",
+    "category": "Programming",
+    "description": "Runs a program, evaluates an expression, or evaluates the object named by a variable. The operand type determines the result.",
+    "signatures": [
+      {
+        "inputs": [
+          "procedure (program)"
+        ],
+        "outputs": [
+          "program results (variable count)"
+        ]
+      },
+      {
+        "inputs": [
+          "expression (algebraic)"
+        ],
+        "outputs": [
+          "evaluated expression or value (object)"
+        ]
+      },
+      {
+        "inputs": [
+          "variable (name)"
+        ],
+        "outputs": [
+          "evaluation results (variable count)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 6 « 3 + » EVAL »",
+        "note": "Evaluating the nested program adds 3 to the existing 6."
+      }
+    ],
+    "related": [
+      "«",
+      "RCL"
+    ],
+    "source": "AUR 3-107–3-108"
+  },
+  {
+    "name": "HALT",
+    "full_name": "Suspend program execution",
+    "category": "Programming",
+    "description": "Suspends the current program so its stack and state can be inspected. CONT resumes the suspended execution.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 4 HALT 2 * »",
+        "note": "At the pause inspect 4, then use CONT to finish with 8."
+      }
+    ],
+    "related": [
+      "CONT",
+      "PROMPT"
+    ],
+    "source": "AUR 3-136"
+  },
+  {
+    "name": "CONT",
+    "full_name": "Continue suspended execution",
+    "category": "Programming",
+    "description": "Resumes a suspended program at its saved position. Subsequent commands can use any changes made to the stack during the pause.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "remaining program results (variable count)"
+        ],
+        "note": "Requires a suspended program."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 5 HALT 2 * »",
+        "note": "At the pause enter CONT on the calculator to complete the multiplication and obtain 10."
+      }
+    ],
+    "related": [
+      "HALT",
+      "PROMPT"
+    ],
+    "source": "AUR 3-64"
+  },
+  {
+    "name": "DOERR",
+    "full_name": "Signal an error",
+    "category": "Programming",
+    "description": "Raises a calculator error by code or supplies custom message text. An enclosing IFERR can handle it.",
+    "signatures": [
+      {
+        "inputs": [
+          "message (string)"
+        ],
+        "outputs": [],
+        "note": "Raises an error."
+      },
+      {
+        "inputs": [
+          "error code (real or binary integer)"
+        ],
+        "outputs": [],
+        "note": "Selects a system error by number."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IFERR \"Bad sample\" DOERR THEN ERRM END »",
+        "note": "The handler leaves the custom message string on the stack."
+      }
+    ],
+    "related": [
+      "IFERR",
+      "ERRM",
+      "ERRN"
+    ],
+    "source": "AUR 3-90"
+  },
+  {
+    "name": "START",
+    "full_name": "Begin counted loop",
+    "category": "Loops",
+    "description": "Takes inclusive bounds for a counted loop with an unnamed counter. Use NEXT for unit increments or STEP for another increment.",
+    "signatures": [
+      {
+        "inputs": [
+          "first (real)",
+          "last (real)"
+        ],
+        "outputs": [],
+        "note": "The loop body determines the final stack."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 1 4 START 2 + NEXT »",
+        "note": "Four iterations add 8 to the initial zero."
+      }
+    ],
+    "related": [
+      "NEXT",
+      "STEP",
+      "FOR"
+    ],
+    "source": "AUR 3-321–3-322"
+  },
+  {
+    "name": "FOR",
+    "full_name": "Begin counted loop with a named index",
+    "category": "Loops",
+    "description": "Binds the loop index to the name after FOR. The body can read the index until NEXT or STEP advances it.",
+    "signatures": [
+      {
+        "inputs": [
+          "first (real)",
+          "last (real)"
+        ],
+        "outputs": [],
+        "note": "The local counter name follows FOR in source."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 1 4 FOR k k + NEXT »",
+        "note": "The sum of the four index values is 10."
+      }
+    ],
+    "related": [
+      "NEXT",
+      "STEP",
+      "START",
+      "→"
+    ],
+    "source": "AUR 3-119–3-120"
+  },
+  {
+    "name": "NEXT",
+    "full_name": "Advance counted loop by one",
+    "category": "Loops",
+    "description": "Adds one to the counter and continues the loop while the new value is within the ending bound.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 1 3 FOR k k + NEXT »",
+        "note": "NEXT advances k through 1, 2 and 3. The sum is 6."
+      }
+    ],
+    "related": [
+      "FOR",
+      "START",
+      "STEP"
+    ],
+    "source": "AUR 3-201"
+  },
+  {
+    "name": "STEP",
+    "full_name": "Advance counted loop by a supplied step",
+    "category": "Loops",
+    "description": "Consumes the increment from the body and applies it to the loop index. The increment can also count down.",
+    "signatures": [
+      {
+        "inputs": [
+          "increment (real)"
+        ],
+        "outputs": [],
+        "note": "Used inside FOR or START."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 1 5 FOR k k + 2 STEP »",
+        "note": "The counter visits 1, 3 and 5, returning a sum of 9."
+      }
+    ],
+    "related": [
+      "START",
+      "FOR",
+      "NEXT"
+    ],
+    "source": "AUR 3-323"
+  },
+  {
+    "name": "WHILE",
+    "full_name": "Begin pre-test loop",
+    "category": "Loops",
+    "description": "Starts a loop whose test runs before its body. The body is skipped if its first test returns zero.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "The test must leave a real truth value for REPEAT."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 WHILE DUP 3 < REPEAT 1 + END »",
+        "note": "Increments from 0 to 3."
+      }
+    ],
+    "related": [
+      "REPEAT",
+      "END",
+      "DO"
+    ],
+    "source": "AUR 3-374–3-375"
+  },
+  {
+    "name": "REPEAT",
+    "full_name": "Enter the WHILE loop body",
+    "category": "Loops",
+    "description": "Consumes the WHILE test value. A nonzero value enters the body and a zero value exits the structure.",
+    "signatures": [
+      {
+        "inputs": [
+          "test (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 WHILE DUP 5 < REPEAT 1 + END »",
+        "note": "The body runs three times and leaves 5."
+      }
+    ],
+    "related": [
+      "WHILE",
+      "END"
+    ],
+    "source": "AUR 3-270"
+  },
+  {
+    "name": "DO",
+    "full_name": "Begin post-test loop",
+    "category": "Loops",
+    "description": "Starts a loop that executes its body before testing whether to stop.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "Body code follows DO and the test follows UNTIL."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1 DO 2 * UNTIL DUP 8 == END »",
+        "note": "The body doubles the value until it reaches 8."
+      }
+    ],
+    "related": [
+      "UNTIL",
+      "END",
+      "WHILE"
+    ],
+    "source": "AUR 3-89"
+  },
+  {
+    "name": "UNTIL",
+    "full_name": "Begin the post-test condition",
+    "category": "Loops",
+    "description": "Marks the test clause of a DO loop. END uses the real value left by that clause and exits when it is nonzero.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [],
+        "note": "The following test supplies a real truth value to END."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 DO 3 + UNTIL DUP 9 == END »",
+        "note": "The test succeeds on the third iteration, leaving 9."
+      }
+    ],
+    "related": [
+      "DO",
+      "END"
+    ],
+    "source": "AUR 3-362"
+  },
+  {
+    "name": "SF",
+    "full_name": "Set flag",
+    "category": "Flags",
+    "description": "Turns on the selected flag. Positive numbers select user flags and negative numbers select system flags.",
+    "signatures": [
+      {
+        "inputs": [
+          "flag number (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 6 SF 6 FS? »",
+        "note": "Sets user flag 6 and returns 1."
+      }
+    ],
+    "related": [
+      "CF",
+      "FS?"
+    ],
+    "source": "AUR 3-304"
+  },
+  {
+    "name": "CF",
+    "full_name": "Clear flag",
+    "category": "Flags",
+    "description": "Clear the flag identified by its number. This command accepts both system and user flags.",
+    "signatures": [
+      {
+        "inputs": [
+          "flag number (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 6 CF 6 FC? »",
+        "note": "Clears user flag 6 and returns 1."
+      }
+    ],
+    "related": [
+      "SF",
+      "FC?"
+    ],
+    "source": "AUR 3-45"
+  },
+  {
+    "name": "FS?",
+    "full_name": "Test for set flag",
+    "category": "Flags",
+    "description": "Supply a flag number. The test puts 1 on the stack for a set flag or 0 for a clear flag. Reading the flag leaves its value unchanged.",
+    "signatures": [
+      {
+        "inputs": [
+          "flag number (real)"
+        ],
+        "outputs": [
+          "test result (real, 0 or 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 1 FS? 1 FC? + »",
+        "note": "The complementary tests sum to 1 in either flag state."
+      }
+    ],
+    "related": [
+      "FC?",
+      "FS?C",
+      "SF"
+    ],
+    "source": "AUR 3-124"
+  },
+  {
+    "name": "FC?",
+    "full_name": "Test for clear flag",
+    "category": "Flags",
+    "description": "Returns 1 for a flag that is off and 0 for one that is on. The test preserves the flag.",
+    "signatures": [
+      {
+        "inputs": [
+          "flag number (real)"
+        ],
+        "outputs": [
+          "test result (real, 0 or 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 FC? »",
+        "note": "Returns 1 if user flag 2 is clear."
+      }
+    ],
+    "related": [
+      "FS?",
+      "FC?C",
+      "CF"
+    ],
+    "source": "AUR 3-114"
+  },
+  {
+    "name": "FS?C",
+    "full_name": "Test for set flag and clear it",
+    "category": "Flags",
+    "description": "Returns the previous on/off state as 1 or 0 and leaves the flag off.",
+    "signatures": [
+      {
+        "inputs": [
+          "flag number (real)"
+        ],
+        "outputs": [
+          "test result (real, 0 or 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 5 SF 5 FS?C »",
+        "note": "Returns 1 and clears user flag 5."
+      }
+    ],
+    "related": [
+      "FS?",
+      "FC?C",
+      "CF"
+    ],
+    "source": "AUR 3-125"
+  },
+  {
+    "name": "FC?C",
+    "full_name": "Test for clear flag and clear it",
+    "category": "Flags",
+    "description": "Returns 1 if the flag was already off, or 0 if it was on. Both outcomes leave it off.",
+    "signatures": [
+      {
+        "inputs": [
+          "flag number (real)"
+        ],
+        "outputs": [
+          "test result (real, 0 or 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 5 SF 5 FC?C »",
+        "note": "Returns 0 because user flag 5 was set, then leaves it clear."
+      }
+    ],
+    "related": [
+      "FC?",
+      "FS?C",
+      "CF"
+    ],
+    "source": "AUR 3-114–3-115"
+  },
+  {
+    "name": "RCLF",
+    "full_name": "Recall flags",
+    "category": "Flags",
+    "description": "Collects the system and user flag bits into two binary integers in that order. Select a 64-bit word size to capture all flags.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "system and user masks (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« RCLF SIZE »",
+        "note": "Returns 2, the number of masks in the list."
+      }
+    ],
+    "related": [
+      "STOF",
+      "FS?"
+    ],
+    "source": "AUR 3-262–3-263"
+  },
+  {
+    "name": "STOF",
+    "full_name": "Store flags",
+    "category": "Flags",
+    "description": "Applies one system mask or a pair of system and user masks. Bits missing from a short mask count as zero.",
+    "signatures": [
+      {
+        "inputs": [
+          "system mask (binary integer)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "system and user masks (list)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« RCLF STOF »",
+        "note": "With a 64-bit word size, reapplies the full current flag settings."
+      }
+    ],
+    "related": [
+      "RCLF",
+      "SF",
+      "CF"
+    ],
+    "source": "AUR 3-327–3-328"
+  },
+  {
+    "name": "HOME",
+    "full_name": "Select the HOME directory",
+    "category": "Directories",
+    "description": "Changes the working directory to the root of the calculator directory tree.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« HOME PATH »",
+        "note": "Makes HOME current and returns its path."
+      }
+    ],
+    "related": [
+      "PATH",
+      "UPDIR"
+    ],
+    "source": "AUR 3-142"
+  },
+  {
+    "name": "UPDIR",
+    "full_name": "Select parent directory",
+    "category": "Directories",
+    "description": "Moves the current directory one level toward HOME. At HOME the path stays the same.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« UPDIR PATH »",
+        "note": "Moves to the parent if available and returns the resulting path."
+      }
+    ],
+    "related": [
+      "HOME",
+      "PATH"
+    ],
+    "source": "AUR 3-363"
+  },
+  {
+    "name": "PATH",
+    "full_name": "Current directory path",
+    "category": "Directories",
+    "description": "Builds a list beginning with HOME and ending with the current directory. Evaluating a saved path selects that directory again.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "current path (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« PATH SIZE »",
+        "note": "Returns 1 at HOME and one more for each nested directory."
+      }
+    ],
+    "related": [
+      "HOME",
+      "UPDIR"
+    ],
+    "source": "AUR 3-219"
+  },
+  {
+    "name": "CRDIR",
+    "full_name": "Create directory",
+    "category": "Directories",
+    "description": "Creates a new, empty child of the current directory. The working directory stays where it is.",
+    "signatures": [
+      {
+        "inputs": [
+          "directory name (global name)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 'TRIAL' CRDIR »",
+        "note": "In a scratch directory with TRIAL unused, create that child directory."
+      }
+    ],
+    "related": [
+      "PGDIR",
+      "PATH"
+    ],
+    "source": "AUR 3-69"
+  },
+  {
+    "name": "PGDIR",
+    "full_name": "Purge directory",
+    "category": "Directories",
+    "description": "Removes a named subdirectory and its contents, including nested directories.",
+    "signatures": [
+      {
+        "inputs": [
+          "directory name (global name)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 'TRIAL' PGDIR »",
+        "note": "Removes TRIAL and everything in it. Use only a disposable TRIAL directory."
+      }
+    ],
+    "related": [
+      "CRDIR",
+      "PURGE"
+    ],
+    "source": "AUR 3-225"
+  },
+  {
+    "name": "VARS",
+    "full_name": "List variables",
+    "category": "Directories",
+    "description": "Returns the variable names visible in the VAR menu of the current directory in menu order.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "local directory entries (list of global names)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« VARS SIZE »",
+        "note": "Counts entries in the current directory."
+      }
+    ],
+    "related": [
+      "TVARS",
+      "ORDER"
+    ],
+    "source": "AUR 3-367–3-368"
+  },
+  {
+    "name": "TVARS",
+    "full_name": "List variables by object type",
+    "category": "Directories",
+    "description": "Filters the current directory by calculator type number. The list is empty when there are no matches.",
+    "signatures": [
+      {
+        "inputs": [
+          "type number (real)"
+        ],
+        "outputs": [
+          "matching names (list)"
+        ]
+      },
+      {
+        "inputs": [
+          "type numbers (list)"
+        ],
+        "outputs": [
+          "matching names (list)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 TVARS »",
+        "note": "Lists variables holding real numbers in the current directory."
+      }
+    ],
+    "related": [
+      "TYPE",
+      "VARS"
+    ],
+    "source": "AUR 3-357"
+  },
+  {
+    "name": "ORDER",
+    "full_name": "Order directory variables",
+    "category": "Directories",
+    "description": "Moves the named entries to the front of the current VAR menu in the supplied order. Other entries follow them.",
+    "signatures": [
+      {
+        "inputs": [
+          "ordered names (list)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { SECOND FIRST } ORDER »",
+        "note": "In a scratch directory containing SECOND and FIRST, places them in that order at the start of VAR."
+      }
+    ],
+    "related": [
+      "VARS"
+    ],
+    "source": "AUR 3-214"
+  },
+  {
+    "name": "STO",
+    "full_name": "Store object",
+    "category": "Variables",
+    "description": "Writes an object to the destination on level 1. A variable can be created or replaced. An indexed destination updates one component of an existing list or array.",
+    "signatures": [
+      {
+        "inputs": [
+          "value (object)",
+          "destination (name)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "element (object)",
+          "indexed destination (algebraic)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "picture (graphics object)",
+          "destination (PICT reference)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 8 → sample « 21 'sample' STO sample » »",
+        "note": "Updates the local variable sample and returns 21."
+      }
+    ],
+    "related": [
+      "RCL",
+      "→",
+      "PICT"
+    ],
+    "source": "AUR 3-325–3-326"
+  },
+  {
+    "name": "RCL",
+    "full_name": "Recall stored object",
+    "category": "Variables",
+    "description": "Fetches the contents of a variable without executing them. A path list can address a different directory without selecting it.",
+    "signatures": [
+      {
+        "inputs": [
+          "variable (name)"
+        ],
+        "outputs": [
+          "contents (object)"
+        ]
+      },
+      {
+        "inputs": [
+          "qualified path and name (list)"
+        ],
+        "outputs": [
+          "contents (object)"
+        ]
+      },
+      {
+        "inputs": [
+          "picture reference (PICT)"
+        ],
+        "outputs": [
+          "picture (graphics object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 7 → width « 'width' RCL » »",
+        "note": "Returns the stored local value 7."
+      }
+    ],
+    "related": [
+      "STO",
+      "EVAL",
+      "PICT"
+    ],
+    "source": "AUR 3-261"
+  },
+  {
+    "name": "PURGE",
+    "full_name": "Purge named object",
+    "category": "Variables",
+    "description": "Removes a variable or an empty directory from the current directory. A list can request several removals in order.",
+    "signatures": [
+      {
+        "inputs": [
+          "target (global name)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "targets (list of names)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 'TMPNOTE' PURGE »",
+        "note": "Deletes TMPNOTE from the current directory. Use a disposable variable."
+      }
+    ],
+    "related": [
+      "PGDIR",
+      "VARS"
+    ],
+    "source": "AUR 3-243–3-244"
+  },
+  {
+    "name": "STEQ",
+    "full_name": "Store current equation",
+    "category": "Variables",
+    "description": "Stores its argument in the current directory as EQ, the reserved equation variable.",
+    "signatures": [
+      {
+        "inputs": [
+          "equation or other value (object)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 'X+2' STEQ »",
+        "note": "Replaces EQ in the current directory. Use a scratch directory to keep existing equations."
+      }
+    ],
+    "related": [
+      "RCEQ",
+      "STO"
+    ],
+    "source": "AUR 3-324"
+  },
+  {
+    "name": "RCEQ",
+    "full_name": "Recall current equation",
+    "category": "Variables",
+    "description": "Recall EQ from the current calculator directory. Its stored contents reach the stack unevaluated.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "contents of EQ (object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« RCEQ TYPE »",
+        "note": "Reports the type code for the object that this directory holds in EQ."
+      }
+    ],
+    "related": [
+      "STEQ",
+      "RCL",
+      "TYPE"
+    ],
+    "source": "AUR 3-259"
+  },
+  {
+    "name": "INPUT",
+    "full_name": "Input from command line",
+    "category": "Input/output",
+    "description": "Opens the command line with a prompt and initial text. On acceptance the edited text is returned as a string.",
+    "signatures": [
+      {
+        "inputs": [
+          "prompt (string)",
+          "initial text (string)"
+        ],
+        "outputs": [
+          "entered text (string)"
+        ]
+      },
+      {
+        "inputs": [
+          "prompt (string)",
+          "command-line configuration (list)"
+        ],
+        "outputs": [
+          "entered text (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"Label\" \"Trial\" INPUT »",
+        "note": "Edit the suggested label and press ENTER to return it."
+      }
+    ],
+    "related": [
+      "PROMPT",
+      "CHOOSE",
+      "KEY"
+    ],
+    "source": "AUR 3-154–3-156"
+  },
+  {
+    "name": "PROMPT",
+    "full_name": "Prompt and suspend",
+    "category": "Input/output",
+    "description": "Displays a message in the status area and suspends the program. The user can work on the stack before continuing.",
+    "signatures": [
+      {
+        "inputs": [
+          "message (string)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"Enter a value, then CONT\" PROMPT 2 * »",
+        "note": "At the prompt put a number on level 1 and resume with CONT to double it."
+      }
+    ],
+    "related": [
+      "HALT",
+      "CONT",
+      "INPUT"
+    ],
+    "source": "AUR 3-238"
+  },
+  {
+    "name": "KEY",
+    "full_name": "Poll keyboard",
+    "category": "Input/output",
+    "description": "Checks for a key without waiting. A key event yields its row and column location followed by 1. A poll with no event yields only 0.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "location (real)",
+          "success (real, 1)"
+        ],
+        "note": "Key found."
+      },
+      {
+        "inputs": [],
+        "outputs": [
+          "no key (real, 0)"
+        ],
+        "note": "No key found."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IF KEY THEN ELSE 0 END »",
+        "note": "Returns a key location when available or 0 when there is no key."
+      }
+    ],
+    "related": [
+      "WAIT",
+      "INPUT"
+    ],
+    "source": "AUR 3-159–3-160"
+  },
+  {
+    "name": "DISP",
+    "full_name": "Display an object on a line",
+    "category": "Input/output",
+    "description": "Draws an object starting on the given text line of the LCD. FREEZE can keep the message visible after the program exits.",
+    "signatures": [
+      {
+        "inputs": [
+          "display value (object)",
+          "line number (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"Calculation ready\" 3 DISP 2 FREEZE »",
+        "note": "Writes the message on line 3 and holds the stack display until a keypress."
+      }
+    ],
+    "related": [
+      "FREEZE",
+      "CLLCD",
+      "MSGBOX"
+    ],
+    "source": "AUR 3-88"
+  },
+  {
+    "name": "BEEP",
+    "full_name": "Sound a tone",
+    "category": "Input/output",
+    "description": "Give the pitch in hertz followed by the length in seconds to request a tone.",
+    "signatures": [
+      {
+        "inputs": [
+          "frequency in Hz (real)",
+          "duration in seconds (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 660 .15 BEEP »",
+        "note": "Requests a short 660 Hz tone."
+      }
+    ],
+    "related": [
+      "WAIT"
+    ],
+    "source": "AUR 3-37"
+  },
+  {
+    "name": "FREEZE",
+    "full_name": "Hold parts of the LCD",
+    "category": "Input/output",
+    "description": "Hold a program’s screen output until the next keypress. For example, mask 6 holds the stack (2) and menu (4). Include bit 1 to hold the status area too.",
+    "signatures": [
+      {
+        "inputs": [
+          "area mask (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"Done\" 2 DISP 2 FREEZE »",
+        "note": "Keeps the completion message on the stack area when the program exits."
+      }
+    ],
+    "related": [
+      "DISP",
+      "CLLCD",
+      "PVIEW"
+    ],
+    "source": "AUR 3-123"
+  },
+  {
+    "name": "CHOOSE",
+    "full_name": "Show a choice list",
+    "category": "Input/output",
+    "description": "Displays choices and returns the selected result plus a success flag. A choice can pair its display label with a different result.",
+    "signatures": [
+      {
+        "inputs": [
+          "title (string)",
+          "choices (list)",
+          "initial position (real)"
+        ],
+        "outputs": [
+          "selected result (object)",
+          "success (real, 1)"
+        ],
+        "note": "Selection accepted."
+      },
+      {
+        "inputs": [
+          "title (string)",
+          "choices (list)",
+          "initial position (real)"
+        ],
+        "outputs": [
+          "cancelled (real, 0)"
+        ],
+        "note": "Selection cancelled."
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"Select scale\" { 2 4 8 } 1 CHOOSE »",
+        "note": "Pick a scale to return its value and 1, or cancel to return 0."
+      }
+    ],
+    "related": [
+      "INPUT",
+      "MSGBOX"
+    ],
+    "source": "AUR 3-46–3-47"
+  },
+  {
+    "name": "MSGBOX",
+    "full_name": "Display message box",
+    "category": "Input/output",
+    "description": "Presents a modal text message. Program execution continues when the user closes the box.",
+    "signatures": [
+      {
+        "inputs": [
+          "message (string)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"Measurement stored\" MSGBOX »",
+        "note": "Shows a message and waits for acknowledgement."
+      }
+    ],
+    "related": [
+      "CHOOSE",
+      "PROMPT",
+      "DISP"
+    ],
+    "source": "AUR 3-196"
+  },
+  {
+    "name": "CLLCD",
+    "full_name": "Clear stack display",
+    "category": "Input/output",
+    "description": "Blanks the displayed stack area while preserving stack objects and menu labels.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« CLLCD \"Ready\" 2 DISP 2 FREEZE »",
+        "note": "Starts with a blank stack display, writes a status line and holds it for a keypress."
+      }
+    ],
+    "related": [
+      "DISP",
+      "FREEZE"
+    ],
+    "source": "AUR 3-51"
+  },
+  {
+    "name": "OPENIO",
+    "full_name": "Open communication port",
+    "category": "Input/output",
+    "description": "Enable reception on the interface chosen in the GX I/O settings. Received characters wait in the port buffer.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« OPENIO BUFLEN »",
+        "note": "Opens the selected port and returns its buffered character count and reception status."
+      }
+    ],
+    "related": [
+      "CLOSEIO",
+      "BUFLEN",
+      "SRECV"
+    ],
+    "source": "AUR 3-212"
+  },
+  {
+    "name": "CLOSEIO",
+    "full_name": "Close communication ports",
+    "category": "Input/output",
+    "description": "Closes serial and infrared communication and discards buffered input and the saved Kermit error message.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« OPENIO BUFLEN CLOSEIO »",
+        "note": "Reads the buffer status and closes the ports. Use after any needed data has been read."
+      }
+    ],
+    "related": [
+      "OPENIO",
+      "BUFLEN",
+      "KERRM"
+    ],
+    "source": "AUR 3-51"
+  },
+  {
+    "name": "XMIT",
+    "full_name": "Transmit serial string",
+    "category": "Input/output",
+    "description": "Sends a raw character string. If transmission stops, the untransmitted suffix is available for inspection or retry.",
+    "signatures": [
+      {
+        "inputs": [
+          "payload (string)"
+        ],
+        "outputs": [
+          "success (real, 1)"
+        ]
+      },
+      {
+        "inputs": [
+          "payload (string)"
+        ],
+        "outputs": [
+          "unsent suffix (string)",
+          "failure (real, 0)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"READY\" XMIT »",
+        "note": "Sends five characters to a raw serial peer and leaves the transmission status on the stack."
+      }
+    ],
+    "related": [
+      "SRECV",
+      "STIME",
+      "SBRK"
+    ],
+    "source": "AUR 3-381"
+  },
+  {
+    "name": "SRECV",
+    "full_name": "Receive serial characters",
+    "category": "Input/output",
+    "description": "Requests a number of raw characters. The returned status distinguishes a complete read from a timeout or reception error.",
+    "signatures": [
+      {
+        "inputs": [
+          "requested count (real)"
+        ],
+        "outputs": [
+          "received characters (string)",
+          "read status (real, 0 or 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« OPENIO 1 STIME 4 SRECV »",
+        "note": "Reads up to four characters with a one-second serial timeout and returns them with the status."
+      }
+    ],
+    "related": [
+      "XMIT",
+      "BUFLEN",
+      "STIME"
+    ],
+    "source": "AUR 3-318–3-319"
+  },
+  {
+    "name": "BUFLEN",
+    "full_name": "Measure serial input buffer",
+    "category": "Input/output",
+    "description": "Returns the number of buffered characters and a reception status. Reading the status also clears reported framing, overrun and overflow errors.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "character count (real)",
+          "reception status (real, 0 or 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« OPENIO BUFLEN »",
+        "note": "A top value of 1 means no reported error. The count is at level 2."
+      }
+    ],
+    "related": [
+      "SRECV",
+      "OPENIO",
+      "ERRM"
+    ],
+    "source": "AUR 3-40–3-41"
+  },
+  {
+    "name": "STIME",
+    "full_name": "Set serial timeout",
+    "category": "Input/output",
+    "description": "Sets the wait limit for raw XMIT and SRECV operations to a maximum of 25.4 seconds. Zero requests an indefinite wait. Kermit uses separate timing.",
+    "signatures": [
+      {
+        "inputs": [
+          "timeout in seconds (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 2 STIME »",
+        "note": "Sets the raw serial timeout to two seconds."
+      }
+    ],
+    "related": [
+      "XMIT",
+      "SRECV"
+    ],
+    "source": "AUR 3-324–3-325"
+  },
+  {
+    "name": "SBRK",
+    "full_name": "Interrupt serial communication",
+    "category": "Input/output",
+    "description": "Issues a break to interrupt transmission or reception on the serial connection.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« SBRK »",
+        "note": "Interrupts the current serial exchange. Use only on a test connection that can be interrupted."
+      }
+    ],
+    "related": [
+      "XMIT",
+      "SRECV",
+      "STIME"
+    ],
+    "source": "AUR 3-295"
+  },
+  {
+    "name": "TRANSIO",
+    "full_name": "Set I/O character translation",
+    "category": "Input/output",
+    "description": "Selects translation mode 0 through 3 for ASCII Kermit transfers and serial printing. Mode 3 covers non-ASCII characters through code 255.",
+    "signatures": [
+      {
+        "inputs": [
+          "translation option (real, 0–3)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 TRANSIO 12 »",
+        "note": "Selects translation mode 3 and returns the literal 12."
+      }
+    ],
+    "related": [
+      "BAUD",
+      "CKSM",
+      "PARITY"
+    ],
+    "source": "AUR 3-352"
+  },
+  {
+    "name": "SEND",
+    "full_name": "Send named objects using Kermit",
+    "category": "Input/output",
+    "description": "Sends a copy of one or more stored objects to the peer. The transmit list may give a different name to use at the destination.",
+    "signatures": [
+      {
+        "inputs": [
+          "source variable (global name)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "sources or source/destination pairs (list)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 'SAMPLE' SEND »",
+        "note": "With SAMPLE already stored and a receiving peer ready, sends a copy of that object."
+      }
+    ],
+    "related": [
+      "RECV",
+      "KGET",
+      "SERVER"
+    ],
+    "source": "AUR 3-301–3-302"
+  },
+  {
+    "name": "KGET",
+    "full_name": "Get object from Kermit server",
+    "category": "Input/output",
+    "description": "Requests named files from a remote Kermit server and stores the received objects locally. The receive-overwrite flag affects name collisions.",
+    "signatures": [
+      {
+        "inputs": [
+          "remote identifier (name or string)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "requests including optional renamed destinations (list)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"SAMPLE\" KGET »",
+        "note": "Requests SAMPLE. Use a disposable directory with that destination unused."
+      }
+    ],
+    "related": [
+      "SEND",
+      "RECV",
+      "SERVER",
+      "FINISH"
+    ],
+    "source": "AUR 3-160–3-161"
+  },
+  {
+    "name": "RECV",
+    "full_name": "Receive a named Kermit object",
+    "category": "Input/output",
+    "description": "Waits for an incoming Kermit file and stores the received object using the sender’s name. The receive-overwrite flag controls collision behavior.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« RECV »",
+        "note": "In a disposable empty directory, wait for the peer to send an object."
+      }
+    ],
+    "related": [
+      "SEND",
+      "KGET",
+      "SERVER"
+    ],
+    "source": "AUR 3-269"
+  },
+  {
+    "name": "SERVER",
+    "full_name": "Enter Kermit server mode",
+    "category": "Input/output",
+    "description": "Accepts requests from a Kermit client, including directory listing, object transfer and termination of the server session.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« SERVER »",
+        "note": "Waits for requests from the link client. The client can leave server mode with FINISH."
+      }
+    ],
+    "related": [
+      "SEND",
+      "KGET",
+      "FINISH"
+    ],
+    "source": "AUR 3-303"
+  },
+  {
+    "name": "FINISH",
+    "full_name": "Finish remote Kermit server",
+    "category": "Input/output",
+    "description": "As a local Kermit client, asks the connected peer to leave server mode.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« FINISH »",
+        "note": "With an active remote Kermit server, request that the peer return to ordinary operation."
+      }
+    ],
+    "related": [
+      "SERVER",
+      "KGET"
+    ],
+    "source": "AUR 3-117"
+  },
+  {
+    "name": "BAUD",
+    "full_name": "Select serial transmission speed",
+    "category": "Input/output",
+    "description": "Sets the serial bit rate to 1200, 2400, 4800 or 9600 bits per second.",
+    "signatures": [
+      {
+        "inputs": [
+          "serial speed (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 9600 BAUD »",
+        "note": "Configures the calculator serial port for a peer using 9600 bits per second."
+      }
+    ],
+    "related": [
+      "PARITY",
+      "CKSM",
+      "TRANSIO"
+    ],
+    "source": "AUR 3-36"
+  },
+  {
+    "name": "CKSM",
+    "full_name": "Select Kermit block check",
+    "category": "Input/output",
+    "description": "Chooses the block check requested in Kermit negotiation. Options 1 and 2 use checksums and option 3 requests a cyclic redundancy check.",
+    "signatures": [
+      {
+        "inputs": [
+          "block-check type (real, 1–3)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 3 CKSM »",
+        "note": "Requests the CRC block check in subsequent Kermit negotiations."
+      }
+    ],
+    "related": [
+      "BAUD",
+      "PARITY",
+      "SEND"
+    ],
+    "source": "AUR 3-49"
+  },
+  {
+    "name": "PARITY",
+    "full_name": "Select communication parity",
+    "category": "Input/output",
+    "description": "Sets the parity option in IOPAR. Zero selects no parity, 1 odd, 2 even, 3 mark and 4 space. A negative setting disables receive-side parity checking.",
+    "signatures": [
+      {
+        "inputs": [
+          "parity option (real)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 0 PARITY »",
+        "note": "Selects serial operation with no parity."
+      }
+    ],
+    "related": [
+      "BAUD",
+      "CKSM",
+      "TRANSIO"
+    ],
+    "source": "AUR 3-217"
+  },
+  {
+    "name": "KERRM",
+    "full_name": "Recall Kermit peer error",
+    "category": "Input/output",
+    "description": "Read the message saved from the peer’s latest Kermit error packet. Use ERRM to inspect a local calculator error.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "remote error message (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« KERRM »",
+        "note": "Inspect the saved peer message after an unsuccessful exchange."
+      }
+    ],
+    "related": [
+      "ERRM",
+      "CLOSEIO",
+      "SEND"
+    ],
+    "source": "AUR 3-159"
+  },
+  {
+    "name": "VTYPE",
+    "full_name": "Type of stored object",
+    "category": "Variables",
+    "description": "Supply a variable name to obtain the numeric type code of its stored value.",
+    "signatures": [
+      {
+        "inputs": [
+          "variable (name)"
+        ],
+        "outputs": [
+          "type number (real)"
+        ]
+      },
+      {
+        "inputs": [
+          "port-tagged library number or backup name (tagged object)"
+        ],
+        "outputs": [
+          "type number (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 9 → sizeN « 'sizeN' VTYPE » »",
+        "note": "Tests the local variable containing 9, yielding the real-number type code 0."
+      }
+    ],
+    "related": [
+      "TYPE",
+      "RCL",
+      "TVARS"
+    ],
+    "source": "AUR 3-368–3-369"
+  },
+  {
+    "name": "MEM",
+    "full_name": "Available memory",
+    "category": "System commands",
+    "description": "Returns the available calculator RAM in bytes after reclaiming unused temporary objects. Recovery buffers can affect the reported value.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "available bytes (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« MEM 0 > »",
+        "note": "Tests whether the calculator reports positive free memory."
+      }
+    ],
+    "related": [
+      "BYTES"
+    ],
+    "source": "AUR 3-186"
+  },
+  {
+    "name": "BYTES",
+    "full_name": "Object checksum and storage size",
+    "category": "System commands",
+    "description": "Measures an object in calculator memory and calculates its checksum. A global name includes storage for the name and its contents in the reported size.",
+    "signatures": [
+      {
+        "inputs": [
+          "value (object)"
+        ],
+        "outputs": [
+          "checksum (binary integer)",
+          "storage size in bytes (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« \"Trial\" BYTES »",
+        "note": "Leaves the calculator checksum below the size of the sample string."
+      }
+    ],
+    "related": [
+      "MEM",
+      "SIZE"
+    ],
+    "source": "AUR 3-41"
+  },
+  {
+    "name": "TICKS",
+    "full_name": "Read system tick count",
+    "category": "System commands",
+    "description": "Read the calculator clock as a binary integer. Each increment represents 1/8192 of a second, so the difference between readings gives an elapsed interval.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "system ticks (binary integer)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« TICKS .25 WAIT TICKS SWAP - »",
+        "note": "Returns the elapsed tick count across the pause, including execution overhead."
+      }
+    ],
+    "related": [
+      "TIME",
+      "WAIT"
+    ],
+    "source": "AUR 3-346"
+  },
+  {
+    "name": "TIME",
+    "full_name": "Read system time",
+    "category": "System commands",
+    "description": "Returns 24-hour time as a real in HH.MMSSs notation, with hours before the decimal point.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "time of day (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« TIME IP »",
+        "note": "Returns the current hour as an integer from 0 to 23."
+      }
+    ],
+    "related": [
+      "DATE",
+      "TICKS"
+    ],
+    "source": "AUR 3-347"
+  },
+  {
+    "name": "DATE",
+    "full_name": "Read system date",
+    "category": "System commands",
+    "description": "Returns the date as a real using the calculator’s current month-first or day-first setting.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "encoded date (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« DATE »",
+        "note": "Returns the current date using the format selected by system flag −42."
+      }
+    ],
+    "related": [
+      "TIME"
+    ],
+    "source": "AUR 3-73"
+  },
+  {
+    "name": "VERSION",
+    "full_name": "Read firmware identification",
+    "category": "System commands",
+    "description": "Returns the calculator software version string and its copyright message.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "firmware version (string)",
+          "copyright message (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« VERSION DROP »",
+        "note": "Returns just the firmware version string."
+      }
+    ],
+    "related": [
+      "MEM"
+    ],
+    "source": "AUR 3-368"
+  },
+  {
+    "name": "WAIT",
+    "full_name": "Pause program execution",
+    "category": "System commands",
+    "description": "Waits a given number of seconds. An argument of 0 or −1 waits for an accepted key and returns its key code. The −1 form also shows the current menu.",
+    "signatures": [
+      {
+        "inputs": [
+          "delay in seconds (positive real)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "key-wait selector (real, 0 or −1)"
+        ],
+        "outputs": [
+          "key code (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« .25 WAIT 8 »",
+        "note": "Pauses for a quarter second before returning 8."
+      }
+    ],
+    "related": [
+      "KEY",
+      "TICKS"
+    ],
+    "source": "AUR 3-373–3-374"
+  },
+  {
+    "name": "ERRM",
+    "full_name": "Last error message",
+    "category": "System commands",
+    "description": "Returns the calculator’s most recent error text, including a message raised by DOERR.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "error message (string)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IFERR \"Sensor idle\" DOERR THEN ERRM END »",
+        "note": "Raises a custom error, catches it and returns its text."
+      }
+    ],
+    "related": [
+      "IFERR",
+      "DOERR",
+      "ERRN",
+      "ERR0"
+    ],
+    "source": "AUR 3-105"
+  },
+  {
+    "name": "ERRN",
+    "full_name": "Last error number",
+    "category": "System commands",
+    "description": "Returns the most recent calculator error code as a binary integer.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "error code (binary integer)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« IFERR 17 DOERR THEN ERRN END »",
+        "note": "Raises code 17, catches it and returns its binary integer representation."
+      }
+    ],
+    "related": [
+      "IFERR",
+      "DOERR",
+      "ERRM",
+      "ERR0"
+    ],
+    "source": "AUR 3-106"
+  },
+  {
+    "name": "ERR0",
+    "full_name": "Clear last error",
+    "category": "System commands",
+    "description": "Clears the calculator’s last recorded error number and last error text.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« ERR0 ERRM »",
+        "note": "Clears any previous error record and returns an empty message."
+      }
+    ],
+    "related": [
+      "ERRM",
+      "ERRN"
+    ],
+    "source": "AUR 3-106"
+  },
+  {
+    "name": "RCWS",
+    "full_name": "Recall binary word size",
+    "category": "System commands",
+    "description": "Reads the configured number of significant bits for binary integer operations.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "word size in bits (real)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« RCWS 64 == »",
+        "note": "Tests whether all 64 bits are selected, as needed for a full flag snapshot."
+      }
+    ],
+    "related": [
+      "STWS",
+      "RCLF"
+    ],
+    "source": "AUR 3-265"
+  },
+  {
+    "name": "STWS",
+    "full_name": "Set binary word size",
+    "category": "System commands",
+    "description": "Selects the binary integer word size in bits. The supported range is 1 through 64.",
+    "signatures": [
+      {
+        "inputs": [
+          "size in bits (real)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "size in bits (binary integer)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« 16 STWS RCWS »",
+        "note": "Sets the word size to 16 bits and returns 16. The setting persists."
+      }
+    ],
+    "related": [
+      "RCWS",
+      "RCLF"
+    ],
+    "source": "AUR 3-335–3-336"
+  },
+  {
+    "name": "PICT",
+    "full_name": "Current picture reference",
+    "category": "Graphics",
+    "description": "Puts the reference to the calculator picture on the stack. RCL uses it to retrieve the current graphics object.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "picture reference (PICT)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« PICT RCL »",
+        "note": "Returns the current picture as a graphics object."
+      }
+    ],
+    "related": [
+      "RCL",
+      "STO",
+      "PVIEW"
+    ],
+    "source": "AUR 3-226–3-227"
+  },
+  {
+    "name": "PICTURE",
+    "full_name": "Open picture environment",
+    "category": "Graphics",
+    "description": "Shows the graphics display, cursor and picture menu. A running program pauses until the user leaves this environment.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« PICTURE »",
+        "note": "Inspect the current picture interactively, then leave the picture environment to resume."
+      }
+    ],
+    "related": [
+      "PVIEW",
+      "PICT"
+    ],
+    "source": "AUR 3-227"
+  },
+  {
+    "name": "PIXON",
+    "full_name": "Set picture pixel",
+    "category": "Graphics",
+    "description": "Set one picture pixel at the position specified on the stack.",
+    "signatures": [
+      {
+        "inputs": [
+          "user coordinates (complex)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "pixel coordinates (list of two binary integers)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { # 4d # 5d } PIXON »",
+        "note": "Sets the picture pixel in column 4, row 5."
+      }
+    ],
+    "related": [
+      "PIXOFF",
+      "PIX?"
+    ],
+    "source": "AUR 3-229"
+  },
+  {
+    "name": "PIXOFF",
+    "full_name": "Clear picture pixel",
+    "category": "Graphics",
+    "description": "Clear one picture pixel at the position specified on the stack.",
+    "signatures": [
+      {
+        "inputs": [
+          "user coordinates (complex)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "pixel coordinates (list of two binary integers)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { # 4d # 5d } PIXOFF »",
+        "note": "Clears the picture pixel in column 4, row 5."
+      }
+    ],
+    "related": [
+      "PIXON",
+      "PIX?"
+    ],
+    "source": "AUR 3-228"
+  },
+  {
+    "name": "PIX?",
+    "full_name": "Test picture pixel",
+    "category": "Graphics",
+    "description": "Returns 1 if the addressed PICT pixel is on, or 0 if it is off.",
+    "signatures": [
+      {
+        "inputs": [
+          "user coordinates (complex)"
+        ],
+        "outputs": [
+          "test result (real, 0 or 1)"
+        ]
+      },
+      {
+        "inputs": [
+          "pixel coordinates (list of two binary integers)"
+        ],
+        "outputs": [
+          "test result (real, 0 or 1)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { # 4d # 5d } PIX? »",
+        "note": "Reads the state of the picture pixel in column 4, row 5."
+      }
+    ],
+    "related": [
+      "PIXON",
+      "PIXOFF"
+    ],
+    "source": "AUR 3-229"
+  },
+  {
+    "name": "LINE",
+    "full_name": "Draw line in picture",
+    "category": "Graphics",
+    "description": "Join the two specified positions in PICT with a straight segment. Both user coordinates and pixel coordinates are accepted.",
+    "signatures": [
+      {
+        "inputs": [
+          "first user coordinates (complex)",
+          "second user coordinates (complex)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "first pixel coordinates (list of two binary integers)",
+          "second pixel coordinates (list of two binary integers)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { # 2d # 3d } { # 14d # 9d } LINE »",
+        "note": "Adds a diagonal line to the current picture."
+      }
+    ],
+    "related": [
+      "BOX",
+      "PIXON",
+      "PVIEW"
+    ],
+    "source": "AUR 3-166"
+  },
+  {
+    "name": "BOX",
+    "full_name": "Draw rectangular outline",
+    "category": "Graphics",
+    "description": "Draws a rectangular outline in PICT given the positions of two opposite corners.",
+    "signatures": [
+      {
+        "inputs": [
+          "first user coordinates (complex)",
+          "second user coordinates (complex)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "first pixel coordinates (list of two binary integers)",
+          "second pixel coordinates (list of two binary integers)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { # 4d # 5d } { # 24d # 17d } BOX »",
+        "note": "Adds a rectangle to the current picture using pixel coordinates."
+      }
+    ],
+    "related": [
+      "LINE",
+      "PIXON",
+      "PVIEW"
+    ],
+    "source": "AUR 3-40"
+  },
+  {
+    "name": "PVIEW",
+    "full_name": "View current picture",
+    "category": "Graphics",
+    "description": "Displays PICT with a selected position at the upper left. An empty list centers PICT and enables scrolling.",
+    "signatures": [
+      {
+        "inputs": [
+          "user coordinates (complex)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "pixel coordinates (list of two binary integers)"
+        ],
+        "outputs": []
+      },
+      {
+        "inputs": [
+          "interactive selection (empty list)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« { } PVIEW »",
+        "note": "Opens the scrolling view of the current picture. Leave the picture view to continue."
+      }
+    ],
+    "related": [
+      "PICTURE",
+      "PICT",
+      "FREEZE"
+    ],
+    "source": "AUR 3-249"
+  },
+  {
+    "name": "ERASE",
+    "full_name": "Erase picture contents",
+    "category": "Graphics",
+    "description": "Clears PICT while retaining its current width and height.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« ERASE { } PVIEW »",
+        "note": "Erases all drawing in PICT and opens the blank picture. Use a disposable picture."
+      }
+    ],
+    "related": [
+      "PICT",
+      "BLANK",
+      "PVIEW"
+    ],
+    "source": "AUR 3-105"
+  },
+  {
+    "name": "BLANK",
+    "full_name": "Create blank graphics object",
+    "category": "Graphics",
+    "description": "Makes an empty graphics object with the supplied pixel dimensions. It stays on the stack until used or stored.",
+    "signatures": [
+      {
+        "inputs": [
+          "width (binary integer)",
+          "height (binary integer)"
+        ],
+        "outputs": [
+          "blank picture (graphics object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« # 12d # 8d BLANK »",
+        "note": "Builds a blank 12 by 8 pixel graphics object."
+      }
+    ],
+    "related": [
+      "PICT",
+      "→LCD"
+    ],
+    "source": "AUR 3-39"
+  },
+  {
+    "name": "LCD→",
+    "full_name": "Capture LCD",
+    "category": "Graphics",
+    "description": "Read the stack and menu regions of the LCD into a graphics object measuring 131 pixels across by 64 pixels high.",
+    "signatures": [
+      {
+        "inputs": [],
+        "outputs": [
+          "LCD image (graphics object)"
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "source": "« LCD→ »",
+        "note": "Returns a graphics object containing the current screen."
+      }
+    ],
+    "related": [
+      "→LCD",
+      "BLANK"
+    ],
+    "source": "AUR 3-163–3-164"
+  },
+  {
+    "name": "→LCD",
+    "full_name": "Display graphics object on LCD",
+    "category": "Graphics",
+    "description": "Draws a graphics object from the upper left of the LCD. Content outside the displayable area is clipped.",
+    "signatures": [
+      {
+        "inputs": [
+          "image (graphics object)"
+        ],
+        "outputs": []
+      }
+    ],
+    "examples": [
+      {
+        "source": "« # 16d # 8d BLANK →LCD 2 FREEZE »",
+        "note": "Displays a small blank image and holds the stack display for a keypress."
+      }
+    ],
+    "related": [
+      "LCD→",
+      "BLANK",
+      "FREEZE"
+    ],
+    "source": "AUR 3-164"
+  }
+]

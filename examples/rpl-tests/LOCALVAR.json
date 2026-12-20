@@ -1,0 +1,25 @@
+{
+  "format": "48link-rpl-suite",
+  "version": 1,
+  "name": "Local variables",
+  "program": "LOCALVAR.rpl",
+  "cases": [
+    {
+      "name": "Signed product",
+      "description": "Preserve the deeper operand and multiply the two arguments.",
+      "inputs": [
+        "9",
+        "-3",
+        "4"
+      ],
+      "expected": [
+        "9",
+        "-12"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": null
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "base_elf_sha256": {
+    "ld-linux-x86-64.so.2": "c0b20d6e1ced12abfe0b1ef2b5b68017950beaaea3df69eb6949d73e0ecf7b40",
+    "libc.so.6": "9941dc28e68bc5fd788d9cd024c69e68c791d63799e7538a97b6040dd9f50fb6",
+    "libgcc_s.so.1": "9d339ecb409578d6a5d587e6c537a8f9589b8a13fefba30d167433a4b5758bee"
+  },
+  "base_packages": {
+    "libc6": "2.43-2ubuntu2.7",
+    "libgcc-s1": "16-20260322-1ubuntu1"
+  },
+  "base_revision": 848,
+  "canonical_elf_build_id": "21d91df5c5bc49959ffd891394d7ff49d56cfbc9",
+  "canonical_elf_bytes": 3016024,
+  "canonical_elf_sha256": "db0285ecef357ab1101746cef7f2b6fea3a6a1c22ae24aed4dd20a1e51058e6e",
+  "canonical_map_sha256": "998b019cf3766a01a8b4456bf283ce90e6adf4999e9000429adf6169f301404e",
+  "contributing_crt_files": {
+    "Scrt1.o": {
+      "owner_version_source_sourceversion": [
+        "libc6-dev:amd64",
+        "2.43-2ubuntu2.8",
+        "glibc",
+        "2.43-2ubuntu2.8"
+      ],
+      "sha256": "75c40260f996747732aeaac415985947403f7992916bc5d35465e1f9e6c93082"
+    },
+    "crtbeginS.o": {
+      "owner_version_source_sourceversion": [
+        "libgcc-15-dev:amd64",
+        "15.2.0-16ubuntu1",
+        "gcc-15",
+        "15.2.0-16ubuntu1"
+      ],
+      "sha256": "178f90d86c9bf8c3bf0746e288bed4af492c4b65397d54caf386a9b807d8e2c5"
+    },
+    "crtendS.o": {
+      "owner_version_source_sourceversion": [
+        "libgcc-15-dev:amd64",
+        "15.2.0-16ubuntu1",
+        "gcc-15",
+        "15.2.0-16ubuntu1"
+      ],
+      "sha256": "b4b7d9001893f0baf4ebfbe12df8d5cf0dd7f69643a5caae04d956d1a443b246"
+    },
+    "crti.o": {
+      "owner_version_source_sourceversion": [
+        "libc6-dev:amd64",
+        "2.43-2ubuntu2.8",
+        "glibc",
+        "2.43-2ubuntu2.8"
+      ],
+      "sha256": "077ccb6c68db1794da3ee262c4a16a3c6f8e902845dd0829110ad4b7065e5aa3"
+    },
+    "crtn.o": {
+      "owner_version_source_sourceversion": [
+        "libc6-dev:amd64",
+        "2.43-2ubuntu2.8",
+        "glibc",
+        "2.43-2ubuntu2.8"
+      ],
+      "sha256": "a2266079f95b84ccc2162ebbf279bcd78858a748aa1882e0bdb912316c76a58f"
+    }
+  },
+  "contributing_sysroot_archives": {
+    "addr2line": {
+      "filename": "libaddr2line-160ec263d556a2d9.rlib",
+      "sha256": "e720189c5faa46d1073c99afed1858a38c9f5ca6784aa15e4deab6352947a118"
+    },
+    "adler2": {
+      "filename": "libadler2-e6e3d46fd0af7269.rlib",
+      "sha256": "e7965cab00299fd5709fcd043179749ab5328129487b952a1b4372ea165ff84d"
+    },
+    "alloc": {
+      "filename": "liballoc-e9f2d4103b6b4a3b.rlib",
+      "sha256": "e4b2af37354e9d64d1d5440222d9df2b61ca32b9ed3397f86523a318c8c5f55f"
+    },
+    "compiler_builtins": {
+      "filename": "libcompiler_builtins-f78a9aeadd18cec2.rlib",
+      "sha256": "ecb8f2a00f24f0b591f57e1b8f8abd5f62fb786ba9f9cbd1a715a47ec4893629"
+    },
+    "core": {
+      "filename": "libcore-784baf876c82419a.rlib",
+      "sha256": "bcbe20a7ea2dbd8cc263bd9ed43626b55ab334efeddaa8e51016ecd863d90f0e"
+    },
+    "gimli": {
+      "filename": "libgimli-b6a59c005de7fad9.rlib",
+      "sha256": "9040f4d76e5dd4e6ad07e8d890990d808e6e740dbd30ffd4c7eb4a92e8899757"
+    },
+    "hashbrown": {
+      "filename": "libhashbrown-4257083899941b25.rlib",
+      "sha256": "aa04141ffbac6ec5e9a65cb2829d96d63a5506c8e09f5032da05aad3aa80ac78"
+    },
+    "memchr": {
+      "filename": "libmemchr-7b7013d4378983e3.rlib",
+      "sha256": "b3d3c8c4a32d18d17b4ac2d8481bbc46ab6df306a2f5e4a61c771b88cbb6273e"
+    },
+    "miniz_oxide": {
+      "filename": "libminiz_oxide-05f248e8ea23a03e.rlib",
+      "sha256": "1d1f5823c6961215a8bd20b5a409294e3f07888549adfbedff06093d76ad0e3e"
+    },
+    "object": {
+      "filename": "libobject-5719acbbfe3f503c.rlib",
+      "sha256": "8e11e9068fd7ec380708adfd3a9eeb30f6b6e933b7f1584f36c5e571fdcac4f1"
+    },
+    "panic_unwind": {
+      "filename": "libpanic_unwind-01d16613df102460.rlib",
+      "sha256": "32e0c600b8495aee6224f218a449528dc7b6efcd7ea2dd7b12fa0984bd790dc8"
+    },
+    "rustc_demangle": {
+      "filename": "librustc_demangle-ace6c308a0714e8b.rlib",
+      "sha256": "b3eeaedb329448f7cfb8ae655c69b19033c9b720b43a974de82831874f77538c"
+    },
+    "std": {
+      "filename": "libstd-22348dba76d46f6d.rlib",
+      "sha256": "3a3bf87919462ff50e7d57f30d744efc3efee1665cc0f35f0169dfd9ccd2a964"
+    },
+    "std_detect": {
+      "filename": "libstd_detect-ae58e883f329152a.rlib",
+      "sha256": "24b30fa07762d0704e8c0d6b0618d759e42124a0c1441a7935897fb377f3bddc"
+    }
+  },
+  "nonzero_sysroot_versions": {
+    "addr2line": "0.25.1",
+    "adler2": "2.0.1",
+    "alloc": "0.0.0",
+    "compiler_builtins": "0.1.160",
+    "core": "0.0.0",
+    "gimli": "0.32.3",
+    "hashbrown": "0.16.1",
+    "memchr": "2.7.6",
+    "miniz_oxide": "0.8.9",
+    "object": "0.37.3",
+    "panic_unwind": "0.0.0",
+    "rustc_demangle": "0.1.26",
+    "std": "0.0.0",
+    "std_detect": "0.1.5"
+  },
+  "scope": "GX-only canonical release, nonzero linker output sections. Source and generated/inlined contributions can share an output section.",
+  "upstream_reduced_gx_recipient_manifest_sha256": "2b132f39c64304a532c4a25a6605c0674cf0737b8f7b87993638cfbc0fe0866f"
+}

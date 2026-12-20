@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="512" height="512" viewBox="0 0 1254 1254" role="img" aria-labelledby="title">
+  <title id="title">48Link Calculator Development Studio</title>
+  <defs>
+    <linearGradient id="frame" x2="35%" y2="100%">
+      <stop stop-color="#283640"/><stop offset="1" stop-color="#1e2b35"/>
+    </linearGradient>
+    <linearGradient id="body" x2="65%" y2="100%">
+      <stop stop-color="#1e2b35"/><stop offset="1" stop-color="#19252f"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="100%">
+      <stop stop-color="#7d8ea2"/><stop offset=".24" stop-color="#607387"/>
+      <stop offset=".75" stop-color="#506276"/><stop offset="1" stop-color="#64768a"/>
+    </linearGradient>
+    <linearGradient id="deck" x2="15%" y2="100%">
+      <stop stop-color="#2d3d4e"/><stop offset=".48" stop-color="#202d38"/>
+      <stop offset="1" stop-color="#17222b"/>
+    </linearGradient>
+    <linearGradient id="lcd" x2="100%" y2="75%">
+      <stop stop-color="#d3edc3"/><stop offset="1" stop-color="#cdeabd"/>
+    </linearGradient>
+    <!-- A lip above the face and a shadow below it remain distinct when reduced. -->
+    <g id="key">
+      <rect width="94" height="62" rx="18" fill="#141e27"/>
+      <rect width="94" height="50" rx="16"/>
+      <path d="M1 22V17C1 8 8 1 17 1h60c9 0 16 7 16 16v5C91 12 84 7 75 7H19C10 7 4 12 1 22Z"
+            fill="#fff" fill-opacity=".33"/>
+    </g>
+    <g id="lines" fill="#405160">
+      <rect width="69" height="13" rx="1.5"/>
+      <rect y="24" width="69" height="13" rx="1.5"/>
+      <rect y="48" width="69" height="13" rx="1.5"/>
+    </g>
+  </defs>
+
+  <!-- White enamel inset and twin diagonal blue stripes, enclosed by the dark frame. -->
+  <rect x="130" y="133" width="994" height="996" rx="190" fill="#f5f5f6"/>
+  <path d="M153 812l176-116v64L153 875z M153 902l176-115v64L153 967z
+           M928 422l172-113v63L928 485z M928 511l172-113v64L928 575z" fill="#0b86c4"/>
+  <rect x="130" y="134" width="993" height="995" rx="188"
+        fill="none" stroke="url(#frame)" stroke-width="55"/>
+  <rect x="103.5" y="107" width="1046" height="1049" rx="212" fill="none"
+        stroke="#40505b" stroke-width="2"/>
+
+  <!-- Rounded shell, recessed keyboard and raised display bezel. -->
+  <rect x="317" y="227" width="620" height="828" rx="77" fill="url(#body)"
+        stroke="#12202a" stroke-width="2"/>
+  <rect x="349" y="260" width="555" height="762" rx="49" fill="url(#rim)"/>
+  <rect x="365" y="276" width="523" height="728" rx="33" fill="url(#deck)"/>
+  <rect x="349" y="274" width="555" height="381" rx="47" fill="#354557"/>
+  <rect x="349" y="261" width="555" height="380" rx="46" fill="url(#rim)"/>
+  <rect x="365" y="276" width="523" height="350" rx="32" fill="#2c3b4b"/>
+  <rect x="365" y="322" width="523" height="304" rx="32" fill="#152029"/>
+  <rect x="391" y="358" width="472" height="238" rx="17" fill="url(#lcd)"/>
+
+  <!-- Two folded sheets and the opposing file-transfer arrows on the LCD. -->
+  <g fill="#19252e" fill-rule="evenodd">
+    <path d="M466 400h79q2 0 2 2v152q0 2-2 2H423q-2 0-2-2V444q0-2 2-2h12v-10l5-5h9v-11q0-2 2-2h13v-12q0-2 2-2z
+             M435 455v87h98V413h-55v40q0 2-2 2z M450 441h14v-14h-5v6h-9z"/>
+    <path d="M720 400h84q2 0 2 2v11h11l3 3v11h7l2 2v7h3l3 3v115q0 2-2 2H720q-2 0-2-2V402q0-2 2-2z
+             M731 413v129h90v-92h-28q-2 0-2-2v-35z"/>
+    <path d="M567 429h83v-25q0-2 2-2h9q2 0 2 2v7l4 3h5v4l7 4v5l7 4v4l10 8q3 2 0 5l-10 8-1 4-6 3-2 5-6 3v4l-7 3v4q0 2-2 2h-10q-2 0-2-2v-25h-83q-2 0-2-2v-24q0-2 2-2z"/>
+    <path d="M697 503h-87v-24q0-2-2-2h-9q-2 0-2 2v9h-6l-5 4v4l-6 3v4l-7 3-1 4-8 5q-3 2 0 5l8 8 2 3 6 2v5l6 3v4l7 4v3h4v3q0 2 2 2h9q2 0 2-2v-24h87q2 0 2-2v-24q0-2-2-2z"/>
+  </g>
+  <use xlink:href="#lines" x="449" y="464"/>
+  <g transform="translate(746 464) scale(.87 1)"><use xlink:href="#lines"/></g>
+
+  <!-- Four function keys, then a three-row keypad. -->
+  <g fill="#a7b3c2">
+    <use xlink:href="#key" x="398" y="677"/><use xlink:href="#key" x="520" y="677"/>
+    <use xlink:href="#key" x="641" y="677"/><use xlink:href="#key" x="761" y="677"/>
+  </g>
+  <g fill="#607182">
+    <use xlink:href="#key" x="393" y="764"/><use xlink:href="#key" x="519" y="764"/>
+    <use xlink:href="#key" x="643" y="764"/><use xlink:href="#key" x="768" y="764"/>
+    <use xlink:href="#key" x="393" y="843" fill="#8966c8"/>
+    <use xlink:href="#key" x="519" y="843"/><use xlink:href="#key" x="643" y="843"/>
+    <use xlink:href="#key" x="768" y="843"/>
+    <use xlink:href="#key" x="393" y="922" fill="#82da71"/>
+    <use xlink:href="#key" x="519" y="922"/><use xlink:href="#key" x="643" y="922"/>
+    <use xlink:href="#key" x="768" y="922"/>
+  </g>
+</svg>

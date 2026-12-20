@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to User RPL | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>10 · Introduction to User RPL</h1>
+<p>User RPL is the HP48GX programming language you can type on the calculator or write in the editor. Its programs work with the same stack you use at the keyboard. You can learn the stack before writing a line of code.</p>
+<h2 id="stack">Read the stack from the bottom of the LCD</h2>
+<p>A stack is an ordered collection of objects. A number, a string and a program are all objects. Level 1, near the bottom of the display, holds the most recent object. Adding a number pushes the earlier one up to level 2. Most arithmetic commands take their inputs from these lowest-numbered levels and put their answer back at level 1.</p>
+<h2 id="rpn">Try an RPN calculation</h2>
+<p>Reverse Polish notation (RPN) puts the operation after its operands. To add 2 and 4, start at the idle stack, press <kbd>2</kbd>, <kbd>ENTER</kbd>, <kbd>4</kbd>, then <kbd>+</kbd>. ENTER finishes the first number. The plus key finishes the second and adds them. The display shows 6 at level 1. Any older objects stay beneath the result in stack order.</p>
+<table><thead><tr><th scope="col">Action</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td>Type <code>2</code> and press ENTER</td><td>2 is now on the stack.</td></tr>
+<tr><td>Type <code>4</code> and press +</td><td>The calculator consumes 2 and 4 and pushes 6.</td></tr>
+<tr><td>Type <code>2</code> and press ÷</td><td>The calculator divides the older 6 by the newer 2. The result is 3.</td></tr>
+</tbody></table>
+<p>For a command with two operands, this manual lists the deeper input first. The stack diagram <code>[a, b] → [a ÷ b]</code> places <code>b</code> at level 1 on entry. The brackets here describe stack levels. You do not type the brackets when entering the two real numbers.</p>
+<h2 id="program">Make the keystrokes into a program</h2>
+<pre>« + 2 / »</pre>
+<p>The guillemets enclose a program. When it runs, <code>+</code> consumes two numbers already on the stack. The literal <code>2</code> pushes a new number, and <code>/</code> divides the sum by it. With 2 then 4 as input, that leaves 3. Running it with too few inputs can raise a calculator error.</p>
+<p>Open the RPL editor and choose <strong>Templates → Arithmetic calculation</strong> to get this example. The <a href="14-running-programs.html">interactive run instructions</a> show how to try it on the emulator. To experiment with an independent, fresh stack for each run, use the <a href="15-automated-testing.html">Test Manager</a>.</p>
+<h2 id="objects">Work with objects and names</h2>
+<p><code>DUP</code> copies level 1, <code>SWAP</code> exchanges levels 1 and 2, and <code>DROP</code> removes level 1. You can store a program as a named object in a calculator directory and run it again by its name. A local name, such as <code>width</code> after <code>→</code>, can hold an input for the body of one program. A quoted name such as <code>'width'</code> lets a program refer to a name itself. Preserve capitalization when typing commands and names.</p>
+<p>The editor can show native symbols such as <code>«</code> and <code>√</code>. A transfer file can spell these using HP ASCII escapes. See <a href="12-highlighting.html#transfer">reading transfer spellings</a> and the <a href="16-examples.html">worked examples</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="09-backup-restore.html">Previous · Backup and restoration</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="11-editor.html">Next · RPL editor</a></p></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+[package]
+name = "saturnus-drive"
+version.workspace = true
+description = "Drives a Saturnus machine from a native host: key scripts, idle waits, scripted boot and server start, ROM loading, screen images, and the native hosts' machine thread"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/saturnus-drive"
+keywords = ["emulator", "calculator", "hp48", "saturn", "automation"]
+categories = ["emulators"]
+include = ["/src/**", "/README.md", "/LICENSE"]
+
+[dependencies]
+saturnus-core.workspace = true
+anyhow = "1"
+# The protocol's host-side pieces (Emulator, KeyQueue) for the machine
+# thread (runner).
+saturnus-host.workspace = true
+serde = "1"
+serde_json = "1"
+
+[features]
+# Test helpers of `loopback::token` (a token of given digits, a temporary
+# directory) for the tests of the crates that serve on loopback.
+testing = []
+
+[lints]
+workspace = true

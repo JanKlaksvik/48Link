@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using the virtual calculator | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>07 · Using the virtual calculator</h1>
+<p>Start the interactive engine, then choose <strong>Emulator → Show Calculator</strong>. The green display shows the actual revision R firmware. The six keys beneath the LCD take their current meanings from the menu labels along the bottom of the LCD.</p>
+<figure><img src="../assets/calculator-light.png" width="600" alt="The stopped emulator with a blank green display and the 48Link virtual keyboard docked beside the file lists"><figcaption>The dock beside the file lists is shown before startup, with an empty LCD. Close and reopen it to make room for editing.</figcaption></figure>
+<h2 id="stack">Try a calculation on the stack</h2>
+<p>On the normal stack screen, press <strong>2</strong>, <strong>ENTER</strong>, <strong>4</strong>, then <strong>+</strong>. The firmware shows <strong>6</strong> at level 1, the top of the stack. The operands go in before the operation. Press <strong>ENTER</strong> again to duplicate the result. With no pending entry, press <strong>Backspace</strong> once to drop the duplicate. Older objects further down the stack stay in place during this example.</p>
+<h2 id="keys">Mouse, keyboard and shifts</h2>
+<p>Click the calculator keys with the mouse, or click the LCD to give the panel keyboard focus. The editor uses different shortcuts when it has focus. Press and release virtual keys as you would on the calculator.</p>
+<table><thead><tr><th scope="col">Computer keyboard</th><th scope="col">Calculator operation</th></tr></thead><tbody>
+<tr><td>0–9, +, −, *, /</td><td>Enter digits or apply an arithmetic operation. Use the minus key on the computer for subtraction.</td></tr>
+<tr><td>Enter, Backspace, arrows</td><td>Press the matching calculator keys. Their effect depends on whether you are entering a value, using the stack or navigating a menu.</td></tr>
+<tr><td>Escape</td><td>Press the calculator’s ON key, which can cancel a pending entry.</td></tr>
+<tr><td>F1–F6</td><td>Press soft keys A–F, from left to right.</td></tr>
+<tr><td>F7 or ALPHA, then a letter</td><td>Use the alphabetic function of its key. A–Z on the computer select the corresponding physical key positions. Check the alpha indicator on the LCD.</td></tr>
+<tr><td>F8, F9</td><td>Press the purple left shift or green right shift, then the desired calculator key. Check the shift indicator before the next operation.</td></tr>
+</tbody></table>
+<h2 id="dock">Adjust the panel</h2>
+<p>Use <strong>LCD scale</strong> to select <strong>2×</strong>, <strong>3×</strong>, <strong>4×</strong> or <strong>Auto fit</strong>. Each display pixel stays square at an integer multiple of the native 131 × 64 resolution. Drag the dock’s edge to resize it. Use its title bar to detach it into a separate window or dock it again. Closing the panel leaves the calculator running. <strong>Calculator Panel</strong> reopens it.</p>
+<h2 id="transfer-mode">Switch to file transfers and back</h2>
+<ol>
+<li>Finish the current entry and return to the normal stack with shift and alpha modes off. Choose <strong>ASCII (ASC)</strong> or <strong>Binary (BIN)</strong> in the main window, then <strong>Connect</strong>.</li>
+<li>Wait for the connected state. Calculator input is locked while 48Link prepares or uses the Kermit server. Use the <a href="08-transfers.html">transfer controls</a> in the main window.</li>
+<li>Wait for any active transfer to finish. Choose <strong>Disconnect</strong> or <strong>Return to calculator</strong>. The Kermit FINISH command returns the interactive engine to the same calculator stack and memory. If the state is uncertain, inspect the LCD before using the recovery control.</li>
+</ol>
+<p><strong>Stop Emulator</strong> saves the profile. To execute a draft from the editor, choose <strong>Run in Emulator</strong> in the editor and follow <a href="14-running-programs.html">Running programs in the emulator</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="06-emulator-setup.html">Previous · Emulator setup</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="08-transfers.html">Next · Sending and receiving objects</a></p></nav>
+</main>
+</body>
+</html>

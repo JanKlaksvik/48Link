@@ -1,0 +1,106 @@
+{
+  "regular-file": {
+    "exit_code": 1,
+    "error": "Error: expected an inherited Unix socket\n\nCaused by:\n    ENOTSOCK: Socket operation on non-socket"
+  },
+  "pipe": {
+    "exit_code": 1,
+    "error": "Error: expected an inherited Unix socket\n\nCaused by:\n    ENOTSOCK: Socket operation on non-socket"
+  },
+  "unconnected-stream": {
+    "exit_code": 1,
+    "error": "Error: expected a connected Unix socket pair\n\nCaused by:\n    ENOTCONN: Transport endpoint is not connected"
+  },
+  "inet-fd": {
+    "exit_code": 1,
+    "error": "Error: expected an inherited Unix socket\n\nCaused by:\n    EINVAL: Invalid argument"
+  },
+  "connected-datagram": {
+    "exit_code": 1,
+    "error": "Error: control fd must be an unnamed AF_UNIX stream socket pair"
+  },
+  "stdio-fd": {
+    "exit_code": 1,
+    "error": "Error: control fd must be separate from stdin/stdout/stderr"
+  },
+  "closed-fd": {
+    "exit_code": 1,
+    "error": "Error: expected an inherited Unix socket\n\nCaused by:\n    EBADF: Bad file number"
+  },
+  "serve": {
+    "exit_code": 2,
+    "error": "error: the argument '--control-fd <FD>' cannot be used with '--serve'\n\nUsage: saturnus run --rom <ROM> --model <MODEL> --control-fd <FD>\n\nFor more information, try '--help'."
+  },
+  "control-port": {
+    "exit_code": 2,
+    "error": "error: the argument '--control-fd <FD>' cannot be used with '--control <ADDR>'\n\nUsage: saturnus run --rom <ROM> --model <MODEL> --control-fd <FD>\n\nFor more information, try '--help'."
+  },
+  "tcp-serial": {
+    "exit_code": 1,
+    "error": "Error: --control-fd supports only --serial stdio or no serial bridge"
+  },
+  "no-control": {
+    "exit_code": 2,
+    "error": "error: the argument '--control-fd <FD>' cannot be used with '--no-control'\n\nUsage: saturnus run --rom <ROM> --model <MODEL> --control-fd <FD>\n\nFor more information, try '--help'."
+  },
+  "no-serial": {
+    "exit_code": 2,
+    "error": "error: the argument '--control-fd <FD>' cannot be used with '--no-serial'\n\nUsage: saturnus run --rom <ROM> --model <MODEL> --control-fd <FD>\n\nFor more information, try '--help'."
+  },
+  "token": {
+    "exit_code": 2,
+    "error": "error: the argument '--control-fd <FD>' cannot be used with '--token-file <TOKEN_FILE>'\n\nUsage: saturnus run --rom <ROM> --model <MODEL> --control-fd <FD>\n\nFor more information, try '--help'."
+  },
+  "serial-remote": {
+    "exit_code": 2,
+    "error": "error: the argument '--control-fd <FD>' cannot be used with '--serial-remote'\n\nUsage: saturnus run --rom <ROM> --model <MODEL> --control-fd <FD>\n\nFor more information, try '--help'."
+  },
+  "private-pair-with-pty": {
+    "exit_code": 0,
+    "screen": [
+      131,
+      64
+    ],
+    "status": {
+      "control": "socketpair",
+      "cycles": 0,
+      "displayOn": false,
+      "halted": null,
+      "host": "socketpair",
+      "loop": "frame",
+      "model": "48gx",
+      "protocol": 1,
+      "romName": "gxrom-r",
+      "romRevision": "48GX R",
+      "romSha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+      "running": true,
+      "serial": "stdio",
+      "speed": "1"
+    },
+    "checkpoint_bytes": 131477
+  },
+  "control-loss-held-key": {
+    "exit_code": 0,
+    "screen": [
+      131,
+      64
+    ],
+    "status": {
+      "control": "socketpair",
+      "cycles": 0,
+      "displayOn": false,
+      "halted": null,
+      "host": "socketpair",
+      "loop": "frame",
+      "model": "48gx",
+      "protocol": 1,
+      "romName": "gxrom-r",
+      "romRevision": "48GX R",
+      "romSha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+      "running": true,
+      "serial": "stdio",
+      "speed": "1"
+    },
+    "checkpoint_bytes": 131477
+  }
+}

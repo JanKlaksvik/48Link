@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User interface overview | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>04 · User interface overview</h1>
+<p>Read the main window from left to right. The left pane lists files on your PC. The right pane lists objects in the calculator’s current directory. Selecting a file or object activates the operations available for it.</p>
+<p>Choose <strong>Settings → Appearance</strong> to use <strong>Dark</strong> (the default), <strong>Light</strong> or <strong>System</strong>. System follows your desktop’s colour preference. 48Link applies the choice to open windows and remembers it across restarts.</p>
+<h2 id="connection">Connection and status</h2>
+<p>The <strong>Connection</strong> selector chooses the target. For a physical calculator, the list updates as serial adapters are plugged in or removed. <strong>Scan</strong> updates it immediately. Choose the port and select <strong>Connect</strong> to read the current calculator directory. For an emulator, <strong>Start Emulator</strong> boots the calculator and <strong>Connect</strong> starts communication with its Kermit server. A running calculator can accept key presses while disconnected from Kermit. Offline Demo is ready to use on startup.</p>
+<p>The status indicator and message above the panes describe the current state. <strong>Refresh</strong> updates the listings. If directory rows are unreadable, <strong>Details</strong> shows them. 48Link disables Send and Backup until it can identify the destination safely.</p>
+<h2 id="panes">Files, objects and directories</h2>
+<ul>
+<li><strong>This PC.</strong> The path identifies where 48Link reads and saves files. <strong>Choose Directory</strong> selects a different folder and remembers it for future sessions. <strong>New User RPL</strong> opens the editor with a new draft. <strong>Edit</strong> opens the selected source file.</li>
+<li><strong>Send to Calculator</strong> uploads the selected PC file. <strong>Receive to PC</strong> saves the selected calculator object. Check the directory shown above each list before choosing a direction.</li>
+<li><strong>HP 48GX.</strong> The path identifies the active calculator directory. <strong>Backup</strong> reads the objects listed there. On a physical target, <strong>Install Library…</strong> opens instructions for installing a transferred library on the calculator.</li>
+</ul>
+<h2 id="menus">Menus and activity</h2>
+<p><strong>Emulator</strong> contains setup, start, stop, <strong>Show Calculator</strong> and <strong>Run Program</strong>. <strong>Transfers</strong> contains upload verification, archive verification, restoration and interrupted-operation recovery. <strong>Help → User Manual</strong> opens this guide. In the <a href="11-editor.html">editor</a>, <strong>Reference</strong> opens the <a href="13-command-reference.html">command browser</a> and <strong>Tests</strong> opens the <a href="15-automated-testing.html">Test Manager</a>.</p>
+<p>The <strong>Activity Log</strong> records the target’s replies, completed operations and errors. During a file operation, <strong>Cancel</strong> requests a stop. If a Send is interrupted, read the log before trying again. <strong>Open PC Directory</strong> opens the selected location in the desktop file manager. After an editor run, <strong>Return to Editor</strong> reopens the current draft. See <a href="08-transfers.html">Sending and receiving objects</a> for an interrupted upload.</p>
+<h2 id="support">Voluntary development support</h2>
+<p>48Link is free to use, with every feature available without payment. <strong>Help → Support Development</strong> explains how voluntary donations support continued development, maintenance, testing and documentation. You can read the dialog offline and choose <strong>Close</strong> to return to your work.</p>
+<p><strong>Open Donation Page</strong> is disabled until a maintainer configures a valid donation address. When available, this button opens the page in your default web browser. Any payment details go directly to the external provider. <strong>Help → About 48Link</strong> identifies the application version, publisher and license. See <a href="20-licenses.html#project">Software licenses and acknowledgements</a> for the scope of the license.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="03-getting-started.html">Previous · Getting started</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="05-physical-calculator.html">Next · Connecting a physical HP48GX</a></p></nav>
+</main>
+</body>
+</html>

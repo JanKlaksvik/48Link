@@ -1,0 +1,94 @@
+{
+  "provenance": "48L-017. Kermit binary GET from separate cold HP48GX revision R runs with the verified 48Link private Saturnus 0.12.1 build. The hex strings contain the complete returned list objects.",
+  "sources": {
+    "values": "« 0 -12.345 1E-499 1E499 1 3 / »",
+    "error": "« DROP »",
+    "interrupted": "« DO UNTIL 0 END »"
+  },
+  "receipts": {
+    "values": {
+      "token": "33A0919FE723F3D04D73",
+      "hex": "4850485034382d52742ac0a20231003033130493139363547423336334430443437433f3b444a702b4a2329302010000000045239133291050000000000010309302990400000000000133299099333333333333b012032b3100",
+      "actual": [
+        "0",
+        "-12.345",
+        "1E-499",
+        "1E+499",
+        "0.333333333333"
+      ],
+      "error": null,
+      "sha256": "e0cd9a1a709556c757839e189cad16dc6ee024c7b5379a8ee4f48ea6e2b52da5",
+      "execution_window_seconds": 2.6604958520001674
+    },
+    "error": {
+      "token": "D936A9DCBDD471911B2E",
+      "hex": "4850485034382d52742ac0a20233004094336313944334244444447313931313232453542425c5a202270040f5f6066254760712247756d756e64637b71203",
+      "actual": null,
+      "error": "Too Few Arguments",
+      "sha256": "ea6837d44967919ee33db36aabaf5a16b980e4d8facb70f233b9193581488fc5",
+      "execution_window_seconds": 2.6144929510010115
+    }
+  },
+  "interrupted": {
+    "cancelled": true,
+    "duration": 0.9866773840003589
+  },
+  "remaining_test_work_paths": [],
+  "display_and_repeatability": {
+    "rand1": {
+      "source": "« RAND RAND RAND »",
+      "actual": [
+        "0.731362440213",
+        "0.77207218067",
+        "0.989727311859"
+      ],
+      "error": null,
+      "duration": 8.020125029001065,
+      "sha256": "72aa2a43464f4289c4561cb2bb371a7c986e0930fb9407382b0badff92da4a93"
+    },
+    "rand2": {
+      "source": "« RAND RAND RAND »",
+      "actual": [
+        "0.731362440213",
+        "0.77207218067",
+        "0.989727311859"
+      ],
+      "error": null,
+      "duration": 2.571321823001199,
+      "sha256": "651bd8faa6e255b93a4774aba56d679f338337a410d51d75a2ffabca11593e85"
+    },
+    "engineering": {
+      "source": "« 3 ENG -51 SF 1 3 / »",
+      "actual": [
+        "0.333333333333"
+      ],
+      "error": null,
+      "duration": 7.959338351000042,
+      "sha256": "e887e7412838d6cedeb33880d4e5e85ef06b67ec01a717628b6625b03b9dfcfe"
+    },
+    "scientific": {
+      "source": "« 0 SCI -12.345 »",
+      "actual": [
+        "-12.345"
+      ],
+      "error": null,
+      "duration": 7.937927528000728,
+      "sha256": "005bf90f1f8c3f258c52dd146ee0993dc55694feeb85e0e89273780f1b865d34"
+    },
+    "reserved collision": {
+      "source": "« 16 'LTESTOUT' STO 4 »",
+      "unverified": "The GX did not confirm LTESTOUT as a List in the expected directory.",
+      "duration": 2.5781030350008223
+    }
+  },
+  "long_execution": {
+    "source": "« 35 WAIT 42 »",
+    "timeout": 80,
+    "actual": [
+      "42"
+    ],
+    "error": null,
+    "duration": 41.13305135100018,
+    "sha256": "714994dac81fd5892f7d6974d4153cfc0b287bdcf55bc2ef3acd732c69599462"
+  }
+}

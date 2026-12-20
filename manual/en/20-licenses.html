@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Software licenses and acknowledgements | 48Link</title><link rel="stylesheet" href="../manual.css"></head>
+<body><main>
+<h1>20 · Software licenses and acknowledgements</h1>
+<p>48Link is not affiliated with or endorsed by HP.</p>
+<h2 id="project">48Link and the HP48GX</h2>
+<p>48Link is a private project owned by Jan Olsen. He distributes 48Link free of charge. All features are available without payment. Donations are entirely voluntary. The publisher has yet to select a donation provider, so <strong>Open Donation Page</strong> is disabled.</p>
+<p>Jan Olsen licenses the project contributions he controls under the GNU General Public License, version 3 only (<code>GPL-3.0-only</code>). You may run, study, modify and share the covered material under those terms. Each third-party component retains its own terms.</p>
+<p>Read <code>LICENSE</code> for the license text, <code>COPYRIGHT.md</code> for its scope and <code>THIRD-PARTY-NOTICES.md</code> for component notices. The source archive includes these files at its root. The Debian package installs them under <code>/usr/share/doc/48link/</code>, alongside <code>CORRESPONDING-SOURCE.md</code>. In a local Snap, open <code>/snap/48link/current/usr/share/doc/48link/</code> for the same application notices. The staged Ubuntu runtime packages have their own copyright files.</p>
+<p>The calculator firmware is supplied separately by the user. Select only an image you have permission to obtain and use. Ownership of an emulator executable does not grant rights to the HP firmware. The package excludes the ROM and HP manuals.</p>
+<h2 id="components">Components and notices</h2>
+<ul>
+<li><strong>Saturnus v0.12.1</strong> emulates the calculator. Its upstream MIT license names James Bergamin (2026). The source distribution includes the original <code>LICENSE</code> and <code>AI_NOTICE</code> under <code>notices/saturnus/</code>, also installed in the Debian documentation directory. The private-control patch and rebuild notes are documented in <code>SATURNUS-PRIVATE-CONTROL.md</code>. The amd64 Snap includes a GX-specific engine and its Rust and runtime notices under <code>notices/saturnus-gx/</code>. Workspace and Debian users select a separate engine.</li>
+<li><strong>C-Kermit</strong> handles the Kermit protocol. The Ubuntu <code>ckermit</code> package records the contributing copyright holders and the BSD three-clause terms in <code>/usr/share/doc/ckermit/copyright</code>.</li>
+<li><strong>Python, Qt and PyQt5</strong> provide the application runtime, desktop widgets and offline reader. Riverbank distributes PyQt under GPL v3 and commercial licenses. Consult the license for the build you use. Ubuntu provides component-specific notices under <code>/usr/share/doc/</code>, including <code>python3-pyqt5/copyright</code>.</li>
+</ul>
+<h2 id="sources">Programming reference and illustrations</h2>
+<p>Jan Olsen directed the creation of the application icon in ChatGPT. The approved image served as the reference for a scalable SVG drawing and PNG exports at six sizes. The project makes no claim of exclusive copyright in AI-generated material.</p>
+<p>The editor’s command entries point to Hewlett-Packard’s <em>HP 48G Series Advanced User’s Reference Manual</em>. The Command Browser gives a page reference for each entry. The descriptions in this guide are written for 48Link. The worked examples identify which results came from firmware, and the illustrations show the running 48Link application.</p>
+<p>For the local record of source versions, acknowledgements and verification, read <code>COMMAND-REFERENCE.md</code>, <code>AUTOMATED-RPL-TESTS.md</code> and <code>USER-MANUAL.md</code> in the source workspace or Debian documentation directory. To explore the examples, return to <a href="16-examples.html">Practical programming examples</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="19-limitations.html">← Known limitations</a> · <a href="index.html">Contents</a></p></nav>
+</main></body></html>

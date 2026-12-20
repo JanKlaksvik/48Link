@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command reference and autocomplete | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>13 · Command reference and autocomplete</h1>
+<p>When you encounter an unfamiliar command, look up its stack diagram before trying it. <strong>Reference → Command Browser…</strong> in the RPL editor opens the offline catalog. You can use it with the emulator stopped.</p>
+<h2 id="find">Find an entry</h2>
+<p>Enter a name, spelling or descriptive word in <strong>Search commands</strong>, or narrow the list by category. For example, search for <code>DUP</code> and select its entry. Read the full name and explanation, then follow the stack diagram from inputs to outputs. Operands are listed deepest first, with level 1 last. A diagram that consumes one object and returns two copies explains why DUP grows the stack by one. Some commands have several signatures. Choose the row for the types of objects you have.</p>
+<figure><img src="../assets/command-browser.png" alt="Command Browser displaying the determinant entry, stack signatures and an example"><figcaption>The browser lists matching entries on the left. Selecting one reveals its stack effects and example on the right.</figcaption></figure>
+<p>Entries show alternative spellings, compatibility, related commands and a printed page locator in the HP 48G Series Advanced User’s Reference Manual. Read the example's operating notes for prerequisites such as angle mode or a particular kind of input.</p>
+<h2 id="help">Look up the command under the cursor</h2>
+<p>Click within a complete command in the source, or select the whole token, and press <kbd>F1</kbd>. For instance, click in <code>SWAP</code> in the Pythagoras example. The editor uses the token's context and active HP ASCII mode. Quoted names, string contents, comments and declared local names keep their own meaning. To look up letters inside such text, open the browser and search manually.</p>
+<h2 id="completion">Complete or insert a spelling</h2>
+<ol><li>In an editor tab, type <code>DU</code> and leave the cursor immediately after the prefix.</li>
+<li>Press <kbd>Ctrl+Space</kbd>. You can continue typing to narrow the matches. Select <code>DUP</code> with the arrow keys, then press <kbd>Enter</kbd> or <kbd>Tab</kbd>. Escape dismisses the suggestions so you can finish a user-defined name. Completion respects case.</li>
+<li>In the browser, choose <strong>Insert command</strong> for a single token or <strong>Insert example</strong> for an entire sample. Check the active editor tab, cursor and selection before inserting. The insertion is one undoable change.</li></ol>
+<p><strong>Match editor notation</strong> follows the draft. Choose <strong>Native symbols</strong> or <strong>HP ASCII notation</strong> for an explicit spelling. Keep the transfer header intact. For T(3) source the command <code>√</code> can appear as <code>\v/</code>.</p>
+<h2 id="evidence">Interpret the verification labels</h2>
+<p>The 0.2.0-beta.3 catalog contains 212 documented commands and syntax elements in 18 categories, 337 representative stack signatures and 212 examples. <strong>Documented</strong> identifies a reference-backed entry. <strong>Firmware tested on HP48GX revision R</strong> applies to execution of the specific example shown. Fifteen examples carry that evidence. The other 197 are labeled <strong>Unverified example</strong>. Library commands and other User RPL vocabulary can exist outside this collection.</p>
+<p>The editor uses the same catalog for coloring, lookup and insertion. User names remain available regardless of catalog coverage. See <a href="16-examples.html">Practical programming examples</a> for measured results and <a href="20-licenses.html">Software licenses and acknowledgements</a> for the reference provenance.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="12-highlighting.html">Previous · Syntax highlighting</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="14-running-programs.html">Next · Running programs in the emulator</a></p></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "format": "48link-rpl-suite",
+  "version": 1,
+  "name": "Hypotenuse",
+  "program": "PYTHAG.rpl",
+  "cases": [
+    {
+      "name": "Three four five",
+      "description": "A negative component yields a positive length.",
+      "inputs": [
+        "-3",
+        "4"
+      ],
+      "expected": [
+        "5"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": null
+    }
+  ]
+}

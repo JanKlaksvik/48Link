@@ -1,0 +1,248 @@
+{
+  "task": "48L-011C",
+  "version": "0.2.0-dev",
+  "os": "Ubuntu 26.04.1 LTS x86_64",
+  "desktop": "X11/XWayland, Qt xcb",
+  "rom_model": "HP48GX R",
+  "rom_sha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+  "oracle": "Unmodified Saturnus v0.12.1, independent numeric key entry, stack rows 15 through 54.",
+  "gui_trial": {
+    "result": "passed",
+    "qt_platform": "xcb",
+    "program_runs": 3,
+    "firmware_errors": [
+      "Calculator error: Bad Argument Type"
+    ],
+    "engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+    "native_lcd_matches": {
+      "cold-start": {
+        "stack_in_entry_order": [],
+        "native_stack_sha256": "66d812169a86a3fd951aa5f24fc505fba58e71a2c3cc84baff71a5b15bdf35e7"
+      },
+      "unrelated-stack-value": {
+        "stack_in_entry_order": [
+          77
+        ],
+        "native_stack_sha256": "a03a7905f3b7a40d0dbb41cc0448851432d478c35abdd33990d26f7daf13f020"
+      },
+      "average": {
+        "stack_in_entry_order": [
+          77,
+          3
+        ],
+        "native_stack_sha256": "583cecfd1751daaf998cc274d499efcbdbf01804a5efc12b8e6db9df2b59faaa"
+      },
+      "existing-input": {
+        "stack_in_entry_order": [
+          77,
+          3,
+          5
+        ],
+        "native_stack_sha256": "380e783db0e2c8523b8fe0361a1c7c4388512b08418572911f4cd51be48ebd34"
+      },
+      "double": {
+        "stack_in_entry_order": [
+          77,
+          3,
+          10
+        ],
+        "native_stack_sha256": "d42b9c2b0c0271189047d8fad0512587d28785a835cb8c57c4ff7ce953efb3ff"
+      },
+      "pythagoras": {
+        "stack_in_entry_order": [
+          77,
+          3,
+          10,
+          5
+        ],
+        "native_stack_sha256": "841e9f1bbd9cd8bd9c8558c02604b64a5a739989cce80fc1bb5490c3227c8ad6"
+      },
+      "after-final-finish": {
+        "stack_in_entry_order": [
+          77,
+          3,
+          10,
+          5
+        ],
+        "native_stack_sha256": "841e9f1bbd9cd8bd9c8558c02604b64a5a739989cce80fc1bb5490c3227c8ad6"
+      }
+    },
+    "unrelated_binary_bytes": 269,
+    "unrelated_binary_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06",
+    "original_editor_file_sha256": "8c37f23396492a425e26644591e2dae7293f7cce9a46a2660157bf765b46cfe8",
+    "unsaved_draft_preserved": true,
+    "final_directory_objects": [
+      "IOPAR",
+      "KEEPDATA"
+    ]
+  },
+  "readiness_trial": {
+    "declined_first_confirmation": "unchanged stack [77]",
+    "incomplete_source": "rejected before transfer",
+    "saved_file": "unchanged"
+  },
+  "firmware_negative_checks": {
+    "malformed": {
+      "case": "malformed",
+      "directory_before": [
+        [
+          "KEEP",
+          "Program"
+        ],
+        [
+          "IOPAR",
+          "List"
+        ]
+      ],
+      "flags_before": {
+        "alert": false,
+        "alpha": false,
+        "battery": false,
+        "busy": false,
+        "g": false,
+        "leftshift": false,
+        "rad": false,
+        "rightshift": false,
+        "suspended": false,
+        "transmit": false,
+        "updown": false
+      },
+      "source_accepted": true,
+      "error": "C-Kermit did not complete the operation. Check the emulator state and reconnect to its Kermit server.\nC-Kermit 10.0.416 Beta.12, 2025/03/22, for Linux+SSL (64-bit)\n Copyright (C) 1985, 2025,\n  Trustees of Columbia University in the City of New York.\n  Open Source 3-clause BSD license since 2011.\nCommand file terminated by error.\nInspect these temporary names before retrying: LRLWKUEK, LRIWRAQP, LRDXQEGB.",
+      "terminal_state": "uncertain",
+      "progress": [
+        "Starting the calculator’s Kermit server.",
+        "Sending LRLWKUEK and verifying the firmware object type."
+      ],
+      "flags_after": {
+        "alert": false,
+        "alpha": false,
+        "battery": false,
+        "busy": true,
+        "g": false,
+        "leftshift": false,
+        "rad": false,
+        "rightshift": false,
+        "suspended": false,
+        "transmit": false,
+        "updown": false
+      },
+      "successful_runs": 0,
+      "states": [
+        "starting",
+        "running",
+        "preparing",
+        "running",
+        "connected",
+        "disconnected",
+        "executing",
+        "uncertain"
+      ],
+      "directory_after": [
+        [
+          "KEEP",
+          "Program"
+        ],
+        [
+          "IOPAR",
+          "List"
+        ]
+      ],
+      "keep_sha256_before": "4ac0a462acfa6f46b819a5266f085d482f8a74a15894f693f1695eb8241f6595",
+      "keep_sha256_after": "4ac0a462acfa6f46b819a5266f085d482f8a74a15894f693f1695eb8241f6595",
+      "sentinel_77_preserved": true,
+      "matched_stack_sha256": "a03a7905f3b7a40d0dbb41cc0448851432d478c35abdd33990d26f7daf13f020",
+      "shutdown": "stopped"
+    },
+    "shifted": {
+      "case": "shifted",
+      "directory_before": [
+        [
+          "KEEP",
+          "Program"
+        ],
+        [
+          "IOPAR",
+          "List"
+        ]
+      ],
+      "flags_before": {
+        "alert": false,
+        "alpha": false,
+        "battery": false,
+        "busy": false,
+        "g": false,
+        "leftshift": true,
+        "rad": false,
+        "rightshift": false,
+        "suspended": false,
+        "transmit": false,
+        "updown": false
+      },
+      "source_accepted": true,
+      "error": "The LCD, keyboard or activity indicators do not confirm an idle calculator. Inspect the display and return to the normal stack.",
+      "terminal_state": "disconnected",
+      "progress": [],
+      "flags_after": {
+        "alert": false,
+        "alpha": false,
+        "battery": false,
+        "busy": false,
+        "g": false,
+        "leftshift": true,
+        "rad": false,
+        "rightshift": false,
+        "suspended": false,
+        "transmit": false,
+        "updown": false
+      },
+      "successful_runs": 0,
+      "states": [
+        "starting",
+        "running",
+        "preparing",
+        "running",
+        "connected",
+        "disconnected",
+        "executing",
+        "disconnected"
+      ],
+      "directory_after": [
+        [
+          "KEEP",
+          "Program"
+        ],
+        [
+          "IOPAR",
+          "List"
+        ]
+      ],
+      "keep_sha256_before": "4ac0a462acfa6f46b819a5266f085d482f8a74a15894f693f1695eb8241f6595",
+      "keep_sha256_after": "4ac0a462acfa6f46b819a5266f085d482f8a74a15894f693f1695eb8241f6595",
+      "sentinel_77_preserved": true,
+      "matched_stack_sha256": "a03a7905f3b7a40d0dbb41cc0448851432d478c35abdd33990d26f7daf13f020",
+      "shutdown": "stopped"
+    }
+  },
+  "nonterminating_program": {
+    "source": "<< DO UNTIL 0 END >>",
+    "elapsed_seconds_including_upload": 64.4,
+    "success_signals": 0,
+    "failure_signals": 1,
+    "state": "uncertain",
+    "same_emulator_pid": true,
+    "orderly_stop": true
+  },
+  "syscalls_in_gui_trial": {
+    "bind": 0,
+    "listen": 0
+  },
+  "automated_tests": {
+    "baseline_passed": 86,
+    "added_passed": 31,
+    "total_passed": 117,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  }
+}

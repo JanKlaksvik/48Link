@@ -1,0 +1,63 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+set -eu
+
+# Keep settings revision-aware and keep programs and backups across revisions.
+: "${SNAP:?}" "${SNAP_USER_DATA:?}" "${SNAP_USER_COMMON:?}"
+export XDG_CONFIG_HOME="$SNAP_USER_DATA/.config"
+export XDG_DATA_HOME="$SNAP_USER_COMMON/.local/share"
+export XDG_CACHE_HOME="$SNAP_USER_COMMON/.cache"
+(umask 077; mkdir -p "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_CACHE_HOME")
+
+lib="$SNAP/usr/lib/x86_64-linux-gnu"
+export PATH="$SNAP/usr/bin:/usr/bin:/bin"
+export LD_LIBRARY_PATH="$lib:$SNAP/usr/lib"
+export PYTHONHOME="$SNAP/usr"
+export PYTHONPATH="$SNAP/usr/lib/python3/dist-packages"
+export PYTHONNOUSERSITE=1
+export QT_PLUGIN_PATH="$lib/qt5/plugins"
+# Qt's MIME definitions and application resources are staged in this image.
+export XDG_DATA_DIRS="$SNAP/usr/share"
+export FONTCONFIG_FILE="$SNAP/etc/48link/fonts.conf"
+if [ -d "$SNAP/usr/share/X11/xkb" ]; then
+    export XKB_CONFIG_ROOT="$SNAP/usr/share/X11/xkb"
+fi
+
+# On the desktop snapd gives this app a private runtime subdirectory.
+# Modern libwayland accepts the absolute path of the compositor's socket.
+case ${WAYLAND_DISPLAY:-} in
+    ""|/*|*/*) ;;
+    *) if [ -n "${XDG_RUNTIME_DIR:-}" ] && [ -S "$XDG_RUNTIME_DIR/../$WAYLAND_DISPLAY" ]; then
+           WAYLAND_DISPLAY="$XDG_RUNTIME_DIR/../$WAYLAND_DISPLAY"
+           export WAYLAND_DISPLAY
+       fi ;;
+esac
+if [ -z "${QT_QPA_PLATFORM:-}" ] && [ "${XDG_SESSION_TYPE:-}" = wayland ]; then
+    export QT_QPA_PLATFORM='wayland;xcb'
+fi
+
+# Qt 5 needs a working EGL integration to draw its native Wayland window frame,
+# even for raster widgets. The strict Snap ships Mesa and has no GPU interface.
+case ${QT_QPA_PLATFORM:-} in
+    wayland*)
+        # A confined Qt 5 client reaches the desktop's IBus through its portal.
+        # Keep caller-supplied bus settings and any private direct-bus setup.
+        if [ "${QT_IM_MODULE:-}" = ibus ] && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] &&
+           [ -z "${IBUS_USE_PORTAL+x}${IBUS_ADDRESS+x}${IBUS_ADDRESS_FILE+x}" ] &&
+           [ ! -d "$XDG_CONFIG_HOME/ibus/bus" ]; then
+            export IBUS_USE_PORTAL=1
+        fi
+        # Qt falls back to libxkbcommon Compose when an input method is unavailable.
+        export XLOCALEDIR="${XLOCALEDIR-$SNAP/usr/share/X11/locale}"
+        if [ -z "${__EGL_VENDOR_LIBRARY_DIRS+x}" ] && [ -z "${__EGL_VENDOR_LIBRARY_FILENAMES+x}" ]; then
+            export __EGL_VENDOR_LIBRARY_DIRS="$SNAP/usr/share/glvnd/egl_vendor.d:/usr/share/glvnd/egl_vendor.d"
+            export LIBGL_ALWAYS_SOFTWARE="${LIBGL_ALWAYS_SOFTWARE-1}"
+        fi ;;
+esac
+
+export LINK48_SNAP_RUNTIME=1
+case ${1:-} in
+    --check|--sjekk) shift; entry=diagnose.py ;;
+    *) entry=link48.py ;;
+esac
+exec "$SNAP/usr/bin/python3" -B "$SNAP/usr/share/48link/$entry" "$@"

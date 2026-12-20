@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation and system requirements | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>02 · Installation and system requirements</h1>
+<p>48Link 0.2.0-beta.3 is a local beta candidate for Ubuntu 24.04 LTS and 26.04 LTS on amd64. The Snap includes Python, Qt, C-Kermit and a GX emulator. You can try Offline Demo without any calculator equipment or firmware.</p>
+<h2 id="requirements">What you need</h2>
+<table><thead><tr><th scope="col">Activity</th><th scope="col">Requirements</th></tr></thead><tbody>
+<tr><td>Editor, manual and Offline Demo</td><td>A graphical desktop. Outside the Snap, install Python 3.10 or later and PyQt5. The workspace launcher uses <code>/usr/bin/python3</code>.</td></tr>
+<tr><td>Physical transfers</td><td>C-Kermit, an HP48GX serial cable, a compatible RS-232 port or USB-to-RS-232 adapter, and permission to use its serial device.</td></tr>
+<tr><td>Interactive emulator or firmware tests</td><td>C-Kermit, the local 48Link build of Saturnus v0.12.1, a compatible user-supplied ROM and writable space for profiles. The stock engine supports transfers only.</td></tr>
+</tbody></table>
+<h2 id="workspace">Launch the development workspace</h2>
+<p>From a terminal, run the launcher as your desktop user. The English interface opens in Offline Demo.</p>
+<pre><code>cd ~/48Link
+./48link</code></pre>
+<h2 id="package">Install a local Debian package</h2>
+<p>If someone has supplied the local 48Link package, open a terminal in the directory containing it and run the following commands. Ubuntu’s Universe repository supplies the required packages on systems configured to use it. After installation, you can also choose 48Link in the desktop applications menu.</p>
+<pre><code>sudo apt install ./48link_0.2.0~beta.3_all.deb
+48link</code></pre>
+<p>Supply Saturnus and your own firmware separately when you need the emulator. No Snap Store installation is available for this development version.</p>
+<h2 id="snap">Local development Snap</h2>
+<p>For a locally supplied strict Snap, use <code>snap run 48link</code> to launch it and <code>snap run 48link --check</code> for the virtual-port diagnostic. The Snap keeps its own data and includes the Qt runtime and C-Kermit. Physical transfers require a connected serial-port slot. The amd64 Snap includes the GX emulator. Select your own revision R ROM in Emulator Setup.</p>
+<h2 id="diagnostic">Check the local Kermit configuration</h2>
+<p>From the workspace run <code>./48link --check</code>. With the Debian package installed use <code>48link --check</code>. The diagnostic opens a virtual serial port and checks whether C-Kermit accepts the configured settings. A successful result covers the local software configuration. The physical cable and calculator require a separate transfer trial.</p>
+<p>If you only want to explore the interface, start the <a href="03-getting-started.html">Offline Demo</a>. If you want to configure a live target, follow <a href="05-physical-calculator.html">Connecting a physical HP48GX</a> or <a href="06-emulator-setup.html">Emulator setup</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="01-introduction.html">Previous · Introduction to 48Link</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="03-getting-started.html">Next · Getting started</a></p></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data storage and privacy | 48Link</title><link rel="stylesheet" href="../manual.css"></head>
+<body><main>
+<h1>18 · Data storage and privacy</h1>
+<p>48Link works with three distinct copies of your work. An editor tab holds a draft, the PC directory holds files, and the calculator has its own objects and stack. <strong>Save</strong> writes the draft to the PC. <strong>Send</strong> creates an object in the current calculator directory. A backup captures the objects eligible for that backup at the time you make it.</p>
+<h2 id="locations">Where your data lives</h2>
+<table><thead><tr><th>Data</th><th>Location and lifetime</th></tr></thead><tbody>
+<tr><td>PC programs</td><td>Initially <code>~/.local/share/48link/programs</code> (or <code>$XDG_DATA_HOME/48link/programs</code>). Choose Directory changes the PC pane. It leaves existing files where they are.</td></tr>
+<tr><td>Demo objects</td><td>Held in the application’s memory and reset on exit. Received files and backup ZIPs remain on disk.</td></tr>
+<tr><td>Preferences</td><td>Qt settings for 48Link record choices such as the PC directory, emulator paths and upload verification preference. The normal Linux settings location is under the user’s configuration directory.</td></tr>
+<tr><td>Emulator memory</td><td>The profile chosen in Emulator Setup stores the committed checkpoint, associated metadata and any editor-run recovery journal. The default profile is <code>48link/emulators/saturnus/profiles/default</code> below the user’s data directory. One running engine can write to a given profile.</td></tr>
+<tr><td>Backup ZIPs</td><td>Demo (<code>DEMO_</code>) and physical (<code>GX_</code>) archives use the selected PC directory. Emulator (<code>EMU_</code>) archives use its <code>emulator-backups/</code> subdirectory and a profile-specific folder.</td></tr>
+<tr><td>Test suites and reports</td><td>You choose the save location. Suites contain expectations. Exported JSON and CSV reports include measured values, errors, case descriptions and a source hash. The test runner creates a new temporary calculator for each case.</td></tr>
+</tbody></table>
+<h2 id="channels">Two private connections inside the PC</h2>
+<p>A pseudo-terminal (PTY) is a pair of linked endpoints supplied by Linux. Kermit sees a serial-style port at one end. Saturnus reads and writes at the other end, so the transfer can follow the same calculator protocol without a cable.</p>
+<p>The interactive engine uses a second pair for keys and the LCD. 48Link creates both ends of a Unix socket pair and hands one directly to the child process at startup. There is no address to connect to, no listening port and no pairing step for the user. Keeping these messages separate prevents display refreshes from appearing in an object transfer.</p>
+<h2 id="sharing">Before copying or sharing files</h2>
+<p>Use an orderly emulator stop before copying a profile. Its checkpoint can contain the stack and stored programs. Backup ZIPs are unencrypted and include readable object names and a manifest. A SHA-256 digest helps detect changes in content. Anyone with access to the ZIP can read it. Inspect activity logs, screenshots and exported reports for filenames, inputs and results before sharing them.</p>
+<p>Keep the user-supplied ROM in a separate private location and choose it by path in Setup. A backup of calculator objects is separate from the firmware image. For interrupted uploads, the comparison snapshot is held by the current application window. For interrupted editor runs, the profile keeps recovery records across restarts. See <a href="17-troubleshooting.html#interrupted">recovery after interruption</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="17-troubleshooting.html">← Troubleshooting</a> · <a href="index.html">Contents</a> · <a rel="next" href="19-limitations.html">Known limitations →</a></p></nav>
+</main></body></html>

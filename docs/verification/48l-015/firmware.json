@@ -1,0 +1,184 @@
+{
+  "result": "passed",
+  "engine": "Saturnus v0.12.1 private control",
+  "engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+  "stock_reference_sha256": "29d932785acfbed7388e8eb979619fe965658a1a0d050e76ccbc831260115ebb",
+  "rom": "HP48GX revision R",
+  "rom_sha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+  "qt_platform": "offscreen",
+  "programs": {
+    "SLOC": {
+      "categories": [
+        "comment",
+        "control",
+        "header",
+        "local",
+        "math",
+        "number",
+        "operator",
+        "program"
+      ],
+      "formatted_transfer_escapes": false,
+      "source": "%%HP: T(3)A(D)F(.);\n«\n  @ Test the square of a local value @\n  3 → edge\n  «\n    IF edge SQ 8 > THEN\n      edge SQ\n    ELSE\n      0\n    END\n  »\n»\n",
+      "transfer_sha256": "3e3af479a2bbfc331e5b72fd1a8f680ee87c51ca97c93b7973f63b865019dd2a",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 3 \\-> edge\r\n  \\<<\r\n    IF edge SQ 8 >\r\n    THEN edge SQ\r\n    ELSE 0\r\n    END\r\n  \\>>\r\n\\>>\r\n",
+      "readback_comparison": "verified",
+      "matched_stack": [
+        77,
+        9
+      ],
+      "stack_sha256": "469d59b1c656856b4855f6d6466d119025dd262bbd86fdf7bb9b86cf6a787ac5"
+    },
+    "SLOOP": {
+      "categories": [
+        "comment",
+        "header",
+        "local",
+        "loop",
+        "number",
+        "object",
+        "operator",
+        "program",
+        "quoted",
+        "stack",
+        "string"
+      ],
+      "formatted_transfer_escapes": false,
+      "source": "%%HP: T(3)A(D)F(.);\n«\n  0  1 4 FOR i\n    i +   @ Add the next value\n  NEXT\n  \"DUP IF\" SIZE +\n  'DUPPER' DROP\n»\n",
+      "transfer_sha256": "e8d3bf87b2f53fd6ab9d95e7c5ca943540e53d568eeaa7f6a1ceaf39952bed08",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 0 1 4\r\n  FOR i i +\r\n  NEXT \"DUP IF\"\r\nSIZE + 'DUPPER'\r\nDROP\r\n\\>>\r\n",
+      "readback_comparison": "verified",
+      "matched_stack": [
+        77,
+        16
+      ],
+      "stack_sha256": "7e1f8ebc92564f557c9ba96efe4524a3b0b641e4cc87096692a7689450a1e0fa"
+    },
+    "SFLAG": {
+      "categories": [
+        "directory",
+        "flag",
+        "header",
+        "io",
+        "number",
+        "object",
+        "operator",
+        "program"
+      ],
+      "formatted_transfer_escapes": false,
+      "source": "%%HP: T(3)A(D)F(.);\n« 3 TRANSIO 1 FS? 1 FC? + PATH SIZE + »\n",
+      "transfer_sha256": "619fa53b0019bc19d011bb913d97dd2a65a85dd3871581c47cda145994c74dd6",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 3 TRANSIO 1 FS? 1\r\nFC? + PATH SIZE +\r\n\\>>\r\n",
+      "readback_comparison": "unavailable",
+      "matched_stack": [
+        77,
+        2
+      ],
+      "stack_sha256": "086634659e11c07566d6e6d30df614f4f5e423e27897cd8630dec7596f9b05fd"
+    },
+    "SESC": {
+      "categories": [
+        "control",
+        "header",
+        "math",
+        "number",
+        "operator",
+        "program"
+      ],
+      "formatted_transfer_escapes": true,
+      "source": "%%HP: T(3)A(D)F(.);\n\\<< \\171 9 \\131 \\187 EVAL 3 \\>= \\>>\n",
+      "transfer_sha256": "46a0d5a5db79cf409e6b41a1061831507ffed62f183d4d29709bee79e4a29c44",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<<\r\n  \\<< 9 \\v/\r\n  \\>> EVAL 3 \\>=\r\n\\>>\r\n",
+      "readback_comparison": "verified",
+      "matched_stack": [
+        77,
+        1
+      ],
+      "stack_sha256": "7b7785d6ebefd7ab94a278bdb7ab01fd8e339713d21a9d1b6b634267bf83e612"
+    },
+    "SCASE": {
+      "categories": [
+        "header",
+        "local",
+        "math",
+        "number",
+        "operator",
+        "program",
+        "stack"
+      ],
+      "formatted_transfer_escapes": false,
+      "source": "%%HP: T(3)A(D)F(.);\n« 4 → dup « dup DUP SQ + » »\n",
+      "transfer_sha256": "f6d7730e69a8d8a7632946cbe99b73dab2628d455698b2fb3f4ad23f1ec18bd4",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 4 \\-> dup\r\n  \\<< dup DUP SQ +\r\n  \\>>\r\n\\>>\r\n",
+      "readback_comparison": "verified",
+      "matched_stack": [
+        77,
+        20
+      ],
+      "stack_sha256": "158cad24a5bf905f9678918d0a66d3afaa7fefc80054d5b0e7fe4458ad69a340"
+    },
+    "SQUOTE": {
+      "categories": [
+        "header",
+        "object",
+        "operator",
+        "program",
+        "string"
+      ],
+      "formatted_transfer_escapes": true,
+      "source": "%%HP: T(3)A(D)F(.);\n\\<< \"A\\\\\" SIZE \"DUP@IF\" SIZE + \\>>\n",
+      "transfer_sha256": "5cab4222684992cfe6201201698b6687e4fab04d8d75753327777fceb825b64f",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< \"A\\\\\" SIZE\r\n\"DUP@IF\" SIZE +\r\n\\>>\r\n",
+      "readback_comparison": "unavailable",
+      "matched_stack": [
+        77,
+        8
+      ],
+      "stack_sha256": "1036c8b28c2a950a2badae9cd03d41c811ded2e344beeefffff7e6704b0de713"
+    },
+    "SNUM": {
+      "categories": [
+        "header",
+        "math",
+        "number",
+        "operator",
+        "program"
+      ],
+      "formatted_transfer_escapes": true,
+      "source": "%%HP: T(3)A(D)F(.);\n\\<< # Ah B\\->R (3,4) ABS + -1E1 + \\>>\n",
+      "transfer_sha256": "f09e263d7bab99900a2a0425b966d1f88ca09a78dc66a4677cdc0819d019ad30",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< # 10d B\\->R (3,4)\r\nABS + -10 +\r\n\\>>\r\n",
+      "readback_comparison": "unavailable",
+      "matched_stack": [
+        77,
+        5
+      ],
+      "stack_sha256": "7517eace097498fc0afd05c13cd059279cc316a5601caa87ba8dbfe0b9c9c35f"
+    },
+    "SBOUND": {
+      "categories": [
+        "header",
+        "local",
+        "number",
+        "object",
+        "operator",
+        "program",
+        "tag"
+      ],
+      "formatted_transfer_escapes": false,
+      "source": "%%HP: T(3)A(D)F(.);\n« 9 → e2 « 1e2 + » :DUP:123 DTAG + »\n",
+      "transfer_sha256": "682e00f565246d0682db93599a67f41d8500d84118e231d8c5b0110945ecb2e4",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 9 \\-> e2\r\n  \\<< 1 e2 +\r\n  \\>> :DUP: 123 DTAG\r\n+\r\n\\>>\r\n",
+      "readback_comparison": "unavailable",
+      "matched_stack": [
+        77,
+        133
+      ],
+      "stack_sha256": "3046571c3498a931ba0b99ecb815f61b9d79c552dabf29664e85f85f6d8536e5"
+    }
+  },
+  "traced_calls": {
+    "bind": 0,
+    "listen": 0
+  }
+}

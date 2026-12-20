@@ -1,0 +1,9 @@
+{
+  "sha256": "db0285ecef357ab1101746cef7f2b6fea3a6a1c22ae24aed4dd20a1e51058e6e",
+  "bytes": 3016024,
+  "source_containers": 31,
+  "text_goldens": 52,
+  "binary_object_fixtures": 30,
+  "matches": [],
+  "dynamic_listener_or_connect_symbols": []
+}

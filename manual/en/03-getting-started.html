@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>03 · Getting started</h1>
+<p>Use Offline Demo for a first round trip. You will copy the sample average program to the demo calculator, bring a copy back, and save a backup. The files on your PC persist when you quit.</p>
+<h2 id="locate-samples">Find the example files</h2>
+<p>Launch 48Link and select <strong>Offline Demo</strong>. The left pane, <strong>This PC</strong>, shows supported files in the selected directory. On first launch the default folder contains <code>DOBBEL.rpl</code>, <code>MIDDEL.rpl</code> and <code>PYTAG.rpl</code>. If you previously chose a different directory, use <strong>Choose Directory</strong> to open <code>~/.local/share/48link/programs</code>. If you set <code>XDG_DATA_HOME</code>, open <code>48link/programs</code> under that location instead.</p>
+<figure><img src="../assets/offline-demo.png" width="600" alt="Offline Demo main window with the local files, simulated calculator objects and transfer controls"><figcaption>The two panes show the PC files and the current calculator directory.</figcaption></figure>
+<h2 id="round-trip">Copy the program in both directions</h2>
+<ol>
+<li>Select <code>MIDDEL.rpl</code> in <strong>This PC</strong>. Choose <strong>Send to Calculator</strong>. Review the proposed object name <code>MIDDEL</code> and confirm. If the name is already in use, choose a fresh name such as <code>AVG2</code>.</li>
+<li>Find the new object in the right pane. Select it and choose <strong>Receive to PC</strong>. Check the <strong>Activity Log</strong> for the saved filename. If the original file already exists, 48Link gives the copy a numbered filename.</li>
+<li>Select the received file on the left and choose <strong>Edit</strong> to inspect the User RPL program. Use <strong>File → Save As</strong> in the editor if you want to keep an edited copy separately.</li>
+<li>Back in the main window, choose <strong>Backup</strong> and confirm. Choose <strong>Open PC Directory</strong> to find the <code>DEMO_…zip</code> archive. <a href="09-backup-restore.html">Backup and restoration</a> explains how to check the archive.</li>
+</ol>
+<p>The demo keeps its calculator objects in memory for the current 48Link session. Quit and reopen 48Link to start again with the original demo objects. To run <code>MIDDEL</code> and see a numerical result on the LCD, continue to <a href="06-emulator-setup.html">Emulator setup</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="02-installation.html">Previous · Installation and system requirements</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="04-interface.html">Next · User interface overview</a></p></nav>
+</main>
+</body>
+</html>

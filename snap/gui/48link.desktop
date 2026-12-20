@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=48Link
+GenericName=Calculator Development Studio
+Comment=Edit User RPL programs, transfer objects and back up an HP 48GX directory
+Exec=48link
+Icon=${SNAP}/meta/gui/icon.png
+Terminal=false
+Categories=Utility;FileTransfer;
+StartupWMClass=48Link

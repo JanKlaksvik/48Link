@@ -1,0 +1,38 @@
+{
+  "format": "48link-rpl-suite",
+  "version": 1,
+  "name": "Arithmetic mean",
+  "program": "AVERAGE.rpl",
+  "cases": [
+    {
+      "name": "Mean of two values",
+      "description": "Use the editor average program with two stack inputs.",
+      "inputs": [
+        "2",
+        "4"
+      ],
+      "expected": [
+        "3"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": null
+    },
+    {
+      "name": "Centered at zero",
+      "description": "Opposite signed inputs give an exact zero.",
+      "inputs": [
+        "-7",
+        "7"
+      ],
+      "expected": [
+        "0"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": null
+    }
+  ]
+}

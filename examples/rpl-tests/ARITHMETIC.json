@@ -1,0 +1,33 @@
+{
+  "format": "48link-rpl-suite",
+  "version": 1,
+  "name": "Division",
+  "program": "ARITHMETIC.rpl",
+  "cases": [
+    {
+      "name": "Third to twelve digits",
+      "description": "Accept the rounded GX real against a longer reference.",
+      "inputs": [
+        "1",
+        "3"
+      ],
+      "expected": [
+        "0.333333333333333333"
+      ],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0.00000000001",
+      "timeout": 30,
+      "expected_error": null
+    },
+    {
+      "name": "Missing operands",
+      "description": "Trap the firmware error on an empty stack.",
+      "inputs": [],
+      "expected": [],
+      "abs_tolerance": "0",
+      "rel_tolerance": "0",
+      "timeout": 30,
+      "expected_error": "Too Few Arguments"
+    }
+  ]
+}

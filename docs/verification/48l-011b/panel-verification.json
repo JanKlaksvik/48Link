@@ -1,0 +1,175 @@
+{
+  "version": "0.2.0-dev",
+  "os": "Ubuntu 26.04.1 LTS x86-64",
+  "method": "Qt mouse and keyboard events on the real application with a disposable profile per run",
+  "runs": {
+    "light": {
+      "result": "passed",
+      "theme": "Yaru",
+      "palette": "#efefef",
+      "qt_platform": "xcb",
+      "keys": 49,
+      "states": [
+        "starting",
+        "running",
+        "preparing",
+        "running",
+        "connected",
+        "disconnected",
+        "preparing",
+        "running",
+        "connected",
+        "disconnected",
+        "stopping",
+        "stopped",
+        "starting",
+        "running",
+        "stopping",
+        "stopped"
+      ],
+      "lcd_scales": {
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "auto": 4
+      },
+      "engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+      "same_pid_through_finish": true,
+      "stack_region_sha256": {
+        "empty": "66d812169a86a3fd951aa5f24fc505fba58e71a2c3cc84baff71a5b15bdf35e7",
+        "arithmetic": "34abea1fae0fc82c13e369c739633a417aab8b61cd62722574ceea6b52bb280a",
+        "duplicate": "9f7a6624b236eeaea8269f2e030a2b16a4cb89ead65b58a8485786ff7d4b8f69",
+        "drop": "34abea1fae0fc82c13e369c739633a417aab8b61cd62722574ceea6b52bb280a",
+        "square": "dae71cdbc6d83ebbade0da185d4083eaa4f105ac80c87b8f5f9aa164ccabdcbc",
+        "root": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "before-finish": "e5dbb0bef2a6fa23d5e55febe8cc300f65237ff62ba136b81efc16efd91fa47f",
+        "after-finish": "e5dbb0bef2a6fa23d5e55febe8cc300f65237ff62ba136b81efc16efd91fa47f",
+        "middel": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "reopened": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "floating": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "redocked": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "binary-finish": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "restart": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc"
+      },
+      "ascii_bytes": [
+        34,
+        37
+      ],
+      "binary_bytes": 269,
+      "binary_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06",
+      "trace_syscalls": {
+        "bind": 0,
+        "listen": 0
+      },
+      "trace_sha256": "3413b58b8667f48da047f1d94c6989a4a26e1cf5f7d81df5b4b127bea3d9303c"
+    },
+    "dark": {
+      "result": "passed",
+      "theme": "Yaru-dark",
+      "palette": "#24333e",
+      "qt_platform": "xcb",
+      "keys": 49,
+      "states": [
+        "starting",
+        "running",
+        "preparing",
+        "running",
+        "connected",
+        "disconnected",
+        "preparing",
+        "running",
+        "connected",
+        "disconnected",
+        "stopping",
+        "stopped",
+        "starting",
+        "running",
+        "stopping",
+        "stopped"
+      ],
+      "lcd_scales": {
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "auto": 4
+      },
+      "engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+      "same_pid_through_finish": true,
+      "stack_region_sha256": {
+        "empty": "66d812169a86a3fd951aa5f24fc505fba58e71a2c3cc84baff71a5b15bdf35e7",
+        "arithmetic": "34abea1fae0fc82c13e369c739633a417aab8b61cd62722574ceea6b52bb280a",
+        "duplicate": "9f7a6624b236eeaea8269f2e030a2b16a4cb89ead65b58a8485786ff7d4b8f69",
+        "drop": "34abea1fae0fc82c13e369c739633a417aab8b61cd62722574ceea6b52bb280a",
+        "square": "dae71cdbc6d83ebbade0da185d4083eaa4f105ac80c87b8f5f9aa164ccabdcbc",
+        "root": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "before-finish": "e5dbb0bef2a6fa23d5e55febe8cc300f65237ff62ba136b81efc16efd91fa47f",
+        "after-finish": "e5dbb0bef2a6fa23d5e55febe8cc300f65237ff62ba136b81efc16efd91fa47f",
+        "middel": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "reopened": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "floating": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "redocked": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "binary-finish": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc",
+        "restart": "9463ce87abc2a7028fcf435b6dc49b1e0c86533f27de8cd96ee63b154db706bc"
+      },
+      "ascii_bytes": [
+        34,
+        37
+      ],
+      "binary_bytes": 269,
+      "binary_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06",
+      "trace_syscalls": {
+        "bind": 0,
+        "listen": 0
+      },
+      "trace_sha256": "01958200a20cc88e8aefdf79f6220a0e8853ccc8767ddf95701dcf6f720da200"
+    },
+    "stock": {
+      "result": "passed",
+      "qt_platform": "offscreen",
+      "ascii_bytes": [
+        34,
+        37
+      ],
+      "binary_bytes": 269,
+      "binary_sha256": "31dfc46feb66696cde4e47b3a6eeef7516af4cfaf9a98199de7b817b9f747d06",
+      "backup": "data/48link/programs/emulator-backups/profile-eaa194ff8ea46a70/EMU_20261213_172422.zip",
+      "restart_objects": [
+        "BYTECOPY",
+        "IOPAR",
+        "MIDDEL"
+      ],
+      "saturnus_socket_descriptors": 0,
+      "states": [
+        "starting",
+        "running",
+        "connected",
+        "disconnected",
+        "stopping",
+        "starting",
+        "running",
+        "connected",
+        "stopping",
+        "stopped",
+        "starting",
+        "running",
+        "connected",
+        "disconnected",
+        "stopping",
+        "stopped"
+      ],
+      "trace_syscalls": {
+        "bind": 0,
+        "listen": 0
+      },
+      "trace_sha256": "190ccd221d57f7b4ea50b918e72e5b76652d9cfa50b1825adc27788cf262cba3"
+    }
+  },
+  "recovery": {
+    "missing_mode_metadata_locked_keyboard": true,
+    "confirmed_return_reenabled_keys": true,
+    "killed_owned_engine_preserved_checkpoint": true,
+    "lost_control_preserved_checkpoint": true,
+    "uncommitted_recovery_snapshots": 1,
+    "pending_snapshot_blocks_start": true
+  }
+}

@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Project contributions are licensed as described in COPYRIGHT.md.
+set -eu
+
+# The system Qt and GTK need the host's modules and GSettings schemas.
+case "${GTK_PATH:-}" in
+    /snap/code/*) unset GTK_PATH ;;
+esac
+case "${GTK_EXE_PREFIX:-}" in
+    /snap/code/*) unset GTK_EXE_PREFIX ;;
+esac
+case "${GSETTINGS_SCHEMA_DIR:-}" in
+    */snap/code/*) unset GSETTINGS_SCHEMA_DIR ;;
+esac
+case ":${XDG_DATA_DIRS:-}:" in
+    *:/snap/code/*)
+        if [ "${XDG_DATA_DIRS_VSCODE_SNAP_ORIG+x}" = x ]; then
+            export XDG_DATA_DIRS="$XDG_DATA_DIRS_VSCODE_SNAP_ORIG"
+        fi ;;
+esac
+
+app_dir=$(dirname -- "$(readlink -f -- "$0")")
+if [ ! -f "$app_dir/link48.py" ]; then
+    app_dir="$app_dir/../share/48link"
+fi
+
+case "${1:-}" in
+    --check|--sjekk) shift; exec /usr/bin/python3 -B "$app_dir/diagnose.py" "$@" ;;
+    *) exec /usr/bin/python3 -B "$app_dir/link48.py" "$@" ;;
+esac

@@ -1,0 +1,844 @@
+{
+  "task": "48L-017",
+  "version": "0.2.0-dev",
+  "date": "2026-12-13",
+  "platform": "Ubuntu 26.04.1 LTS",
+  "model": "HP48GX",
+  "firmware_revision": "R",
+  "rom_sha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+  "engine": "Saturnus v0.12.1 private control",
+  "engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+  "python": "3.14.4",
+  "qt": "5.15.18",
+  "pyqt": "5.15.11",
+  "ckermit": "C-Kermit 10.0.416 Beta.12, 2025/03/22, for Linux+SSL (64-bit)",
+  "summary": {
+    "example_suites": 6,
+    "example_cases_passed": 9,
+    "edge_verdicts_matched": 9,
+    "gui_verdicts": [
+      "PASS",
+      "PASS",
+      "FAIL"
+    ]
+  },
+  "example_suites": {
+    "ARITHMETIC": {
+      "format": "48link-rpl-report",
+      "version": 1,
+      "suite": "Division",
+      "program": "ARITHMETIC.rpl",
+      "source_sha256": "f7f63909dbed2cf8852550f5295df3c4ca8fea8a755280f76c9bdabcf59cf0e4",
+      "results": [
+        {
+          "name": "Third to twelve digits",
+          "description": "Accept the rounded GX real against a longer reference.",
+          "inputs": [
+            "1",
+            "3"
+          ],
+          "expected": [
+            "0.333333333333333333"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0.00000000001",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "0.333333333333"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "3.33333E-13"
+          ],
+          "relative_deviation": [
+            "9.99999000000000000999999000000E-13"
+          ],
+          "duration": 7.817673844001547,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "da8904946f76c90729ebbb2bf5be0c9f12130d0a234fb5eaff006ab7f5b55a23"
+        },
+        {
+          "name": "Missing operands",
+          "description": "Trap the firmware error on an empty stack.",
+          "inputs": [],
+          "expected": [],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": "Too Few Arguments",
+          "status": "PASS",
+          "actual": null,
+          "calculator_error": "Too Few Arguments",
+          "absolute_deviation": [],
+          "relative_deviation": [],
+          "duration": 2.5565432399998826,
+          "detail": "The calculator reported the expected error.",
+          "receipt_sha256": "85d01adf5e8f65e9c4543e7531c9d38da6ec8f5ae8b5c8aab0f8f749622c1445"
+        }
+      ]
+    },
+    "LOCALVAR": {
+      "format": "48link-rpl-report",
+      "version": 1,
+      "suite": "Local variables",
+      "program": "LOCALVAR.rpl",
+      "source_sha256": "9f78de5448d12b1bbb92ac5c8c6c177b7e1665d793083dffd389d02208e7c6ab",
+      "results": [
+        {
+          "name": "Signed product",
+          "description": "Preserve the deeper operand and multiply the two arguments.",
+          "inputs": [
+            "9",
+            "-3",
+            "4"
+          ],
+          "expected": [
+            "9",
+            "-12"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "9",
+            "-12"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0",
+            "0"
+          ],
+          "relative_deviation": [
+            "0",
+            "0"
+          ],
+          "duration": 8.266485009000462,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "103130dd9613bf7715d7705f50abea8b2dd6f57839f3c9a690a1d9329ef77f35"
+        }
+      ]
+    },
+    "BRANCH": {
+      "format": "48link-rpl-report",
+      "version": 1,
+      "suite": "Conditional branches",
+      "program": "BRANCH.rpl",
+      "source_sha256": "7e730b72d0af1cb302c20ef2d3c80015f2e6fffb6e9ead938fd574c3123002bc",
+      "results": [
+        {
+          "name": "Negative branch",
+          "description": "Negate a negative argument.",
+          "inputs": [
+            "-8"
+          ],
+          "expected": [
+            "8"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "8"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0"
+          ],
+          "relative_deviation": [
+            "0"
+          ],
+          "duration": 2.5793713079983718,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "e828f1ee66c4ed7d3139e349cbb729dade71487492c14209d48a541963bc188e"
+        },
+        {
+          "name": "Positive branch",
+          "description": "Double a nonnegative argument.",
+          "inputs": [
+            "6"
+          ],
+          "expected": [
+            "12"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "12"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0"
+          ],
+          "relative_deviation": [
+            "0"
+          ],
+          "duration": 7.863877512001636,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "a43b9e947e72b3d8a4f76deb90cc8080b5e7d027d4ff24b4e4c9792888d4b163"
+        }
+      ]
+    },
+    "PYTHAG": {
+      "format": "48link-rpl-report",
+      "version": 1,
+      "suite": "Hypotenuse",
+      "program": "PYTHAG.rpl",
+      "source_sha256": "18de1af624b8f175b53b9e399951b752bb3c1745a2b3899e5656b02716e83d37",
+      "results": [
+        {
+          "name": "Three four five",
+          "description": "A negative component yields a positive length.",
+          "inputs": [
+            "-3",
+            "4"
+          ],
+          "expected": [
+            "5"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "5"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0"
+          ],
+          "relative_deviation": [
+            "0"
+          ],
+          "duration": 2.5714371409994783,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "cdf97291b682da2a5b119ae328ed4a508a9daa7169f7ebc8c1eafca5c250f153"
+        }
+      ]
+    },
+    "FORLOOP": {
+      "format": "48link-rpl-report",
+      "version": 1,
+      "suite": "Counted loop",
+      "program": "FORLOOP.rpl",
+      "source_sha256": "f3c418e2ab1f9407ae9921b6343b42e867ac5fc2602f8ed5242e9471e729c6f7",
+      "results": [
+        {
+          "name": "Sum to four",
+          "description": "Start with an empty stack and accumulate four iterations.",
+          "inputs": [],
+          "expected": [
+            "10"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "10"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0"
+          ],
+          "relative_deviation": [
+            "0"
+          ],
+          "duration": 2.5730304190001334,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "dccf39368be33efb1d5cc0d02b63b8fa93af56a8ccef254dcdd3a455c368fc86"
+        }
+      ]
+    },
+    "AVERAGE": {
+      "format": "48link-rpl-report",
+      "version": 1,
+      "suite": "Arithmetic mean",
+      "program": "AVERAGE.rpl",
+      "source_sha256": "97af40030ef06d5cfdeeee1e413c7f37ca8f22025a6bd289d80a6c21ba18fead",
+      "results": [
+        {
+          "name": "Mean of two values",
+          "description": "Use the editor average program with two stack inputs.",
+          "inputs": [
+            "2",
+            "4"
+          ],
+          "expected": [
+            "3"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "3"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0"
+          ],
+          "relative_deviation": [
+            "0"
+          ],
+          "duration": 7.9408800339988375,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "0585e6ab1c0fd8dfe68b6b938ad24f62d2036c147983e48737ebb5b12a343e55"
+        },
+        {
+          "name": "Centered at zero",
+          "description": "Opposite signed inputs give an exact zero.",
+          "inputs": [
+            "-7",
+            "7"
+          ],
+          "expected": [
+            "0"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "0"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0"
+          ],
+          "relative_deviation": [
+            "0"
+          ],
+          "duration": 2.63201457499963,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "a72b24c2149aaaf63061194caac8fad45b9622774fbdd9794a5a2029b6c68e0d"
+        }
+      ]
+    }
+  },
+  "edge_cases": [
+    {
+      "required_status": "FAIL",
+      "source": "« + 2 / »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Intentional mismatch",
+        "program": "PROBE.rpl",
+        "source_sha256": "97af40030ef06d5cfdeeee1e413c7f37ca8f22025a6bd289d80a6c21ba18fead",
+        "results": [
+          {
+            "name": "Intentional mismatch",
+            "description": "",
+            "inputs": [
+              "2",
+              "4"
+            ],
+            "expected": [
+              "4"
+            ],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": null,
+            "status": "FAIL",
+            "actual": [
+              "3"
+            ],
+            "calculator_error": null,
+            "absolute_deviation": [
+              "1"
+            ],
+            "relative_deviation": [
+              "0.25"
+            ],
+            "duration": 2.700462057997356,
+            "detail": "At least one stack level exceeds tolerance.",
+            "receipt_sha256": "548414b468cef5326a21265a018582e91932a40657ce2b3cf17c8325f36ddb31"
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "ERROR",
+      "source": "« + »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Unexpected firmware error",
+        "program": "PROBE.rpl",
+        "source_sha256": "836d998b6605c760c568e61f43515f0a401a847b29b272986339a2fa1f6ea4c2",
+        "results": [
+          {
+            "name": "Unexpected firmware error",
+            "description": "",
+            "inputs": [],
+            "expected": [],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": null,
+            "status": "ERROR",
+            "actual": null,
+            "calculator_error": "Too Few Arguments",
+            "absolute_deviation": [],
+            "relative_deviation": [],
+            "duration": 8.043528697999136,
+            "detail": "The calculator raised an unexpected error.",
+            "receipt_sha256": "0f7770f58f5c578090279814bfcfcdc3956b7a74dcd0d56dcb3cba438947cf47"
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "FAIL",
+      "source": "« + »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Different expected error",
+        "program": "PROBE.rpl",
+        "source_sha256": "836d998b6605c760c568e61f43515f0a401a847b29b272986339a2fa1f6ea4c2",
+        "results": [
+          {
+            "name": "Different expected error",
+            "description": "",
+            "inputs": [],
+            "expected": [],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": "Bad Argument Type",
+            "status": "FAIL",
+            "actual": null,
+            "calculator_error": "Too Few Arguments",
+            "absolute_deviation": [],
+            "relative_deviation": [],
+            "duration": 7.971896019000269,
+            "detail": "The calculator error differs from the expected error.",
+            "receipt_sha256": "832199591324c4f2af3c73c03d27675bb839706ba20d0ecf6d6d7e0920442bee"
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "UNVERIFIED",
+      "source": "« \"3\" »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "String that looks numeric",
+        "program": "PROBE.rpl",
+        "source_sha256": "0cc9bd8597d372c0ca6872ef892b517094a6a5601572128da135bf6a7665887e",
+        "results": [
+          {
+            "name": "String that looks numeric",
+            "description": "",
+            "inputs": [],
+            "expected": [
+              "3"
+            ],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": null,
+            "status": "UNVERIFIED",
+            "actual": null,
+            "calculator_error": null,
+            "absolute_deviation": [],
+            "relative_deviation": [],
+            "duration": 7.948036322002736,
+            "detail": "The returned stack contains a non-real or unsupported object.",
+            "receipt_sha256": null
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "PASS",
+      "source": "« DROP »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Genuine empty result",
+        "program": "PROBE.rpl",
+        "source_sha256": "75f340e97feb595b6451d9d35b4774d015fadd805e5f32247850597c2e421b52",
+        "results": [
+          {
+            "name": "Genuine empty result",
+            "description": "",
+            "inputs": [
+              "7"
+            ],
+            "expected": [],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": null,
+            "status": "PASS",
+            "actual": [],
+            "calculator_error": null,
+            "absolute_deviation": [],
+            "relative_deviation": [],
+            "duration": 2.6981759059999604,
+            "detail": "All stack levels are within tolerance.",
+            "receipt_sha256": "cbc3ee20a1784492271c53d92eb852751a0c135439e1003eb5cbe76b3a22fc29"
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "PASS",
+      "source": "« 0 FIX 1 3 / »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Fixed display retains all digits",
+        "program": "PROBE.rpl",
+        "source_sha256": "66d3abb2662c4871c6f169f9d35650145e460af42658c2ff720e5085647bb2b2",
+        "results": [
+          {
+            "name": "Fixed display retains all digits",
+            "description": "",
+            "inputs": [],
+            "expected": [
+              "0.333333333333"
+            ],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": null,
+            "status": "PASS",
+            "actual": [
+              "0.333333333333"
+            ],
+            "calculator_error": null,
+            "absolute_deviation": [
+              "0"
+            ],
+            "relative_deviation": [
+              "0"
+            ],
+            "duration": 7.778899536002427,
+            "detail": "All stack levels are within tolerance.",
+            "receipt_sha256": "2d889bbbab09ab3624fd6e132f51674ecb046f2911a6f188c57bdd03c074d34d"
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "PASS",
+      "source": "« 9 'SIDE' STO 1 SF 42 »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Set a temporary flag and variable",
+        "program": "PROBE.rpl",
+        "source_sha256": "2f65b80cef08461fb369ee386e8faa8215471cbed78b20a4ab793fb9476a16fd",
+        "results": [
+          {
+            "name": "Set a temporary flag and variable",
+            "description": "",
+            "inputs": [],
+            "expected": [
+              "42"
+            ],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": null,
+            "status": "PASS",
+            "actual": [
+              "42"
+            ],
+            "calculator_error": null,
+            "absolute_deviation": [
+              "0"
+            ],
+            "relative_deviation": [
+              "0"
+            ],
+            "duration": 8.072584989000461,
+            "detail": "All stack levels are within tolerance.",
+            "receipt_sha256": "a1445ac87c21ecb9f8fc5cd09acaea01cda4227784051340e6cdc5a34a0d7020"
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "PASS",
+      "source": "« VARS 'SIDE' POS 1 FC? »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Next cold start",
+        "program": "PROBE.rpl",
+        "source_sha256": "d6f7d1a6f5888c49585d6f41b75ab7a4b7a2cef8a537440324a244147730a511",
+        "results": [
+          {
+            "name": "Next cold start",
+            "description": "",
+            "inputs": [],
+            "expected": [
+              "0",
+              "1"
+            ],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 30.0,
+            "expected_error": null,
+            "status": "PASS",
+            "actual": [
+              "0",
+              "1"
+            ],
+            "calculator_error": null,
+            "absolute_deviation": [
+              "0",
+              "0"
+            ],
+            "relative_deviation": [
+              "0",
+              "0"
+            ],
+            "duration": 2.580347334001999,
+            "detail": "All stack levels are within tolerance.",
+            "receipt_sha256": "8007df066f6381c159a73f59ad7a41bbc1ecc1720c1c7fcf6e89d813786b8ecb"
+          }
+        ]
+      }
+    },
+    {
+      "required_status": "ERROR",
+      "source": "« DO UNTIL 0 END »",
+      "report": {
+        "format": "48link-rpl-report",
+        "version": 1,
+        "suite": "Execution deadline",
+        "program": "PROBE.rpl",
+        "source_sha256": "c1f09d519331263f6fc415a561893557f25d6413c97db94b5212551b8080a393",
+        "results": [
+          {
+            "name": "Execution deadline",
+            "description": "",
+            "inputs": [],
+            "expected": [],
+            "abs_tolerance": "0",
+            "rel_tolerance": "0",
+            "timeout": 2.0,
+            "expected_error": null,
+            "status": "ERROR",
+            "actual": null,
+            "calculator_error": null,
+            "absolute_deviation": [],
+            "relative_deviation": [],
+            "duration": 2.642732429998432,
+            "detail": "The execution deadline expired before the calculator confirmed completion.",
+            "receipt_sha256": null
+          }
+        ]
+      }
+    }
+  ],
+  "desktop_run": {
+    "format": "48link-rpl-report",
+    "version": 1,
+    "suite": "Arithmetic mean",
+    "program": "AVERAGE.rpl",
+    "source_sha256": "97af40030ef06d5cfdeeee1e413c7f37ca8f22025a6bd289d80a6c21ba18fead",
+    "results": [
+      {
+        "name": "Mean of two values",
+        "description": "Use the editor average program with two stack inputs.",
+        "inputs": [
+          "2",
+          "4"
+        ],
+        "expected": [
+          "3"
+        ],
+        "abs_tolerance": "0",
+        "rel_tolerance": "0",
+        "timeout": 30.0,
+        "expected_error": null,
+        "status": "PASS",
+        "actual": [
+          "3"
+        ],
+        "calculator_error": null,
+        "absolute_deviation": [
+          "0"
+        ],
+        "relative_deviation": [
+          "0"
+        ],
+        "duration": 7.864152699999977,
+        "detail": "All stack levels are within tolerance.",
+        "receipt_sha256": "3049454cd20a46395cbda58b559f325ae0e6a7d6dd1c68357b78ba3879696d60"
+      },
+      {
+        "name": "Centered at zero",
+        "description": "Opposite signed inputs give an exact zero.",
+        "inputs": [
+          "-7",
+          "7"
+        ],
+        "expected": [
+          "0"
+        ],
+        "abs_tolerance": "0",
+        "rel_tolerance": "0",
+        "timeout": 30.0,
+        "expected_error": null,
+        "status": "PASS",
+        "actual": [
+          "0"
+        ],
+        "calculator_error": null,
+        "absolute_deviation": [
+          "0"
+        ],
+        "relative_deviation": [
+          "0"
+        ],
+        "duration": 2.622619763998955,
+        "detail": "All stack levels are within tolerance.",
+        "receipt_sha256": "4d8c43522c843648bd5381dd9cceb86d5d44934eccf3c8fdc2e5bba9d80f9393"
+      },
+      {
+        "name": "Intentional mismatch",
+        "description": "The expected mean is deliberately set to 4.",
+        "inputs": [
+          "2",
+          "4"
+        ],
+        "expected": [
+          "4"
+        ],
+        "abs_tolerance": "0",
+        "rel_tolerance": "0",
+        "timeout": 30.0,
+        "expected_error": null,
+        "status": "FAIL",
+        "actual": [
+          "3"
+        ],
+        "calculator_error": null,
+        "absolute_deviation": [
+          "1"
+        ],
+        "relative_deviation": [
+          "0.25"
+        ],
+        "duration": 7.943696635000379,
+        "detail": "At least one stack level exceeds tolerance.",
+        "receipt_sha256": "ee394742c9a2b778ab41054ce0945fa9cb539904c4a7202c88d20724ab179825"
+      }
+    ]
+  },
+  "concurrent_profile_isolation": {
+    "cancelled_status": "UNVERIFIED",
+    "detail": "The test was canceled.",
+    "active_pid_survived": true,
+    "unchanged_checkpoint_sha256": "d3b5e8251d7d692794cd4f2a83c042abb0ff9e70c57585d2bae7bc929f4fbc65",
+    "unchanged_program_sha256": "d969ef37dab61d63a25597fe6c8d7d1f387dc414bf867207dc6813ad815340e2",
+    "active_stack_and_flag_12": "{ 77 1 }",
+    "active_stack_pixels_intact": true
+  },
+  "cold_start_random_sequence": {
+    "source": "« RAND RAND RAND »",
+    "report": {
+      "format": "48link-rpl-report",
+      "version": 1,
+      "suite": "Cold-start random sequence",
+      "program": "RANDCHECK.rpl",
+      "source_sha256": "e5d6e349b1dfdec1abb0fb32c072d6deeb8a05b23bf650cf85fb24c8a5bbc564",
+      "results": [
+        {
+          "name": "First cold boot",
+          "description": "",
+          "inputs": [],
+          "expected": [
+            "0.731362440213",
+            "0.77207218067",
+            "0.989727311859"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "0.731362440213",
+            "0.77207218067",
+            "0.989727311859"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0",
+            "0",
+            "0"
+          ],
+          "relative_deviation": [
+            "0",
+            "0",
+            "0"
+          ],
+          "duration": 2.6572435079979186,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "79cf5b07ba76cef49b33344bf337d0f2519a4e4516d14f7a90841a09780b85df"
+        },
+        {
+          "name": "Second cold boot",
+          "description": "",
+          "inputs": [],
+          "expected": [
+            "0.731362440213",
+            "0.77207218067",
+            "0.989727311859"
+          ],
+          "abs_tolerance": "0",
+          "rel_tolerance": "0",
+          "timeout": 30.0,
+          "expected_error": null,
+          "status": "PASS",
+          "actual": [
+            "0.731362440213",
+            "0.77207218067",
+            "0.989727311859"
+          ],
+          "calculator_error": null,
+          "absolute_deviation": [
+            "0",
+            "0",
+            "0"
+          ],
+          "relative_deviation": [
+            "0",
+            "0",
+            "0"
+          ],
+          "duration": 2.5717832690024807,
+          "detail": "All stack levels are within tolerance.",
+          "receipt_sha256": "65709fa25c966027c1e22ba01c7d6ac11f118a6b60305f22a6eb57091401eb85"
+        }
+      ]
+    }
+  },
+  "edge_process_tree_syscalls": {
+    "bind": 0,
+    "listen": 0
+  }
+}

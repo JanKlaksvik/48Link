@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPL editor | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>11 · RPL editor</h1>
+<p>Choose <strong>New User RPL</strong> in the main window, or select a local program and choose <strong>Edit</strong>. Each editor tab has its own program, cursor, selection, undo history and save state. The tab you select is the source for Send, Run and Test Manager.</p>
+<h2 id="files">Create, open and save a program</h2>
+<ol><li>Choose <strong>File → New</strong> for a draft or choose an item from <strong>Templates</strong>. Each template opens in its own tab. Try <strong>Arithmetic calculation</strong> for an average. Other templates cover an empty program, local variables, IF, FOR, WHILE and DO.</li>
+<li>Type or paste the program. The <strong>Object name</strong> field suggests a calculator name and the first filename for a new program. Choose <strong>File → Save</strong> to save it in the tab's PC directory, or <strong>Save As…</strong> to choose a location.</li>
+<li>Use <strong>File → Open…</strong> to open another program. Opening a file that already has a tab brings that tab to the front. Use <strong>File → Close Tab</strong> or the tab's close button when finished.</li></ol>
+<p>An edited tab offers <strong>Save</strong>, <strong>Discard</strong> or <strong>Cancel</strong> when you close it or quit. If a previously saved file has since changed on disk, use Save As to preserve your draft under another name. Replacing an existing Save As destination requires confirmation. A save error keeps your edits available.</p>
+<figure><img src="../assets/rpl-editor-light.png" alt="48Link User RPL editor in its light theme with line numbers, the symbol toolbar and program tabs"><figcaption>The symbol toolbar sits above the active program. The object name and action buttons are below the source.</figcaption></figure>
+<h2 id="editing">Edit and find text</h2>
+<p>Line numbers follow the visible text. ENTER continues indentation, adding two spaces inside structural blocks. Put the cursor on a complete delimiter or control keyword to see its matching group. The toolbar inserts <code>« » → √ ≤ ≥ ≠ π</code> at the cursor. Choose a monospaced font size between 8 and 32 points. The default is 12 points.</p>
+<p><strong>Edit → Find…</strong> and <strong>Replace…</strong> work on literal text in the active tab. Select the case option when capitalization matters. Search forward or backward through the document. At an end, the search wraps to the other end. <strong>Replace All</strong> is one undoable edit. When the search, replacement or object-name field has focus, clipboard actions act on that field.</p>
+<p>The status bar gives line and column starting at 1, the character count, encoded HP ASCII size, and save state. The size includes the transfer header and final newline. One symbol may take several bytes. A symbol the encoder cannot represent can make this size unavailable. <a href="12-highlighting.html#transfer">Transfer spellings</a> explains alternatives.</p>
+<h2 id="shortcuts">Linux keyboard shortcut reference</h2>
+<p>These are the editor actions and common Qt 5 Linux bindings. Desktop keyboard schemes can select different standard bindings. The active menu shows its preferred shortcut. Click in the source before using command help or completion.</p>
+<table><thead><tr><th scope="col">Action</th><th scope="col">Keys</th></tr></thead><tbody>
+<tr><td>New, Open, Save, Save As</td><td>Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Shift+S</td></tr>
+<tr><td>Close the current tab</td><td>Ctrl+W or Ctrl+F4</td></tr>
+<tr><td>Next or previous tab</td><td>Ctrl+Page Down or Ctrl+Page Up</td></tr>
+<tr><td>Undo</td><td>Ctrl+Z or Alt+Backspace</td></tr>
+<tr><td>Redo</td><td>Ctrl+Shift+Z, Ctrl+Y or Alt+Shift+Backspace</td></tr>
+<tr><td>Cut, Copy, Paste</td><td>Ctrl+X, Ctrl+C, Ctrl+V. Alternatives are Shift+Delete, Ctrl+Insert, Shift+Insert.</td></tr>
+<tr><td>Select all</td><td>Ctrl+A</td></tr>
+<tr><td>Find or Replace</td><td>Ctrl+F or Ctrl+H</td></tr>
+<tr><td>Find next or previous</td><td>F3 or Ctrl+G for next. Shift+F3 or Ctrl+Shift+G for previous. Enter in the search field finds the next match.</td></tr>
+<tr><td>Replace one match</td><td>Enter in the replacement field</td></tr>
+<tr><td>Close the find bar</td><td>Escape</td></tr>
+<tr><td>Increase, decrease or reset font size</td><td>Ctrl+Plus, Ctrl+Minus, Ctrl+0</td></tr>
+<tr><td>New indented line</td><td>Enter or Return in the source</td></tr>
+<tr><td>Help for command at cursor</td><td>F1 in the source</td></tr>
+<tr><td>Command completion</td><td>Ctrl+Space. Use the arrow keys to select, Enter or Tab to insert, Escape to dismiss.</td></tr>
+</tbody></table>
+<p>Focus changes the meaning of several keys. F1 opens command help in the editor and presses calculator softkey A in the focused <a href="07-virtual-calculator.html">calculator panel</a>. Enter inserts a line in source, accepts an open completion or operates ENTER on the calculator. In the calculator panel, F1–F6 are the six softkeys, F7 is Alpha, F8 is left shift and F9 is right shift. Escape operates ON there. Desktop input methods can reserve Ctrl+Space. The editor's <strong>Reference → Complete Command</strong> menu action also opens completion.</p>
+<p>In the User Manual window, Ctrl+F focuses Search, and Enter in that field opens the first result. Alt+Left and Alt+Right follow reading history. Ctrl+Plus, Ctrl+Minus and Ctrl+0 adjust or reset the manual's text size independently of the editor. The <a href="07-virtual-calculator.html">virtual calculator chapter</a> describes the separate calculator keyboard mappings.</p>
+<h2 id="actions">Send, run or test the active draft</h2>
+<p><strong>Send to Calculator</strong> uses the connected target, asks for a destination and applies the usual directory, collision and upload checks. <strong>Run in Emulator</strong> runs the draft on the interactive emulator with two readiness confirmations. <strong>Tests → Test Manager…</strong> runs independent test cases on disposable calculators. All three use a snapshot of the draft, including unsaved edits. Save the document separately to keep those edits as a PC file. See <a href="14-running-programs.html">Running programs</a> and <a href="15-automated-testing.html">Automated program testing</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="10-user-rpl.html">Previous · Introduction to User RPL</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="12-highlighting.html">Next · Syntax highlighting</a></p></nav>
+</main>
+</body>
+</html>

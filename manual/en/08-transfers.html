@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending and receiving objects | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>08 · Sending and receiving objects</h1>
+<p>Choose the PC directory and calculator target first. The PC file, the calculator object and the calculator directory are separate choices. For example, you can send <code>MIDDEL.rpl</code> as <code>AVG2</code> to the current directory and later receive it as <code>AVG2.rpl</code>.</p>
+<h2 id="formats">Choose ASCII or binary</h2>
+<table><thead><tr><th scope="col">Mode</th><th scope="col">Use it for</th><th scope="col">What to select</th></tr></thead><tbody>
+<tr><td>ASCII (ASC)</td><td>Editable User RPL source.</td><td>A regular ASCII transfer file with a valid <code>%%HP:</code> header, such as a sample <code>.rpl</code> file. The editor encodes its supported HP symbols for transfer.</td></tr>
+<tr><td>Binary (BIN)</td><td>Exact object copies, libraries and calculator backups.</td><td>A valid HP48 binary object with an <code>HPHP48-</code> header. The contents determine the format. Renaming a file does not convert it.</td></tr>
+</tbody></table>
+<p>48Link accepts up to 256 KiB per object. Extract a downloaded library archive on the PC before selecting the HP48 file. On a physical calculator set <strong>FMT</strong> on the GX itself. On the emulator choose the matching <strong>Transfer mode</strong> before connecting. Disconnect and reconnect to change formats.</p>
+<h2 id="send">Send a PC file</h2>
+<ol>
+<li>Connect to the intended calculator or choose Offline Demo. Inspect the displayed directory. For physical hardware keep <strong>OVRW</strong> off and use a single operator. Ensure nobody changes the calculator directory or creates objects during the transfer.</li>
+<li>If you want an independent check, enable <strong>Transfers → Verify uploads by read-back</strong> before sending. This preference starts off.</li>
+<li>Select the PC file and choose <strong>Send to Calculator</strong>. To send an unsaved program, use the same action in its editor tab. Review the file, mode and destination name in the prompt.</li>
+<li>Choose an unused name of 1–31 characters. Start with an ASCII letter, then use ASCII letters, digits or underscores. Reserved names such as <code>HOME</code> and <code>IOPAR</code> are blocked. A change of letter case does not bypass a collision. If any row is unreadable, use <strong>Details</strong> to inspect it before another attempt.</li>
+<li>Confirm and wait for the Activity Log. Check that the exact new name appears in the destination directory.</li>
+</ol>
+<h2 id="verification">Read the upload outcome</h2>
+<ul>
+<li><strong>Transfer completed.</strong> Kermit acknowledged the upload and 48Link found the name. Read-back was off.</li>
+<li><strong>Transfer verified.</strong> A separate receive matched the original. Binary verification compares size, SHA-256 and every byte. For supported User RPL, the comparator permits firmware line wrapping, removed comments and equivalent number formatting. Identifier case and text inside strings matter.</li>
+<li><strong>Verification failed.</strong> A complete listing lacked the expected name or the retrieved content differed. Inspect the directory and retain the original PC file.</li>
+<li><strong>Verification unavailable.</strong> The connection, directory or returned data did not permit a reliable comparison. Some valid RPL forms exceed the ASCII comparator’s coverage. See <a href="19-limitations.html">Known limitations</a> before interpreting this result.</li>
+</ul>
+<h2 id="receive">Receive an object to the PC</h2>
+<p>Select an object in the right pane and choose <strong>Receive to PC</strong>. 48Link checks the selection and directory, recognises the returned format and saves a fresh <code>.rpl</code> or <code>.hp</code> file in the selected PC directory. An existing filename gets a numbered sibling. Choose <strong>Open PC Directory</strong> to find the copy.</p>
+<h2 id="interruption">Inspect an interrupted upload</h2>
+<p>Use <strong>Cancel</strong> in the Activity Log when needed. If a timeout or cancellation interrupts an upload, the calculator may have accepted it before the acknowledgement was lost. Keep this 48Link window open so it retains the original upload bytes. Reconnect to the same calculator, directory and transfer mode. For a physical connection, verify which calculator is attached to the adapter.</p>
+<p>Choose <strong>Transfers → Inspect a previous upload…</strong>. The check reads back the object without sending it again. If it is missing or different, decide whether to use a new name after inspecting the listing. For temporary objects created by editor execution, use <strong>Transfers → Review temporary run objects…</strong> on the original interactive emulator profile. Review the matches and explicit cleanup prompts before approving any removal.</p>
+<h2 id="libraries">Transfer a library to a physical calculator</h2>
+<p>Open <strong>Install Library…</strong> for the port 0 installation guide. Back up important data, check free memory and select the HP48G/GX build specified by the library’s own instructions. In BIN mode, transfer the library under an unused name, disconnect, then recall it on the calculator. Confirm that level 1 shows a Library object with the expected number. Stop if that number is already installed or the type is unexpected. Follow the supplied library instructions for storage and activation. 48Link’s Send operation ends with the file transfer.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="07-virtual-calculator.html">Previous · Using the virtual calculator</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="09-backup-restore.html">Next · Backup and restoration</a></p></nav>
+</main>
+</body>
+</html>

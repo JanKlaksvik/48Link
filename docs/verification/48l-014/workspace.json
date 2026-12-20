@@ -1,0 +1,27 @@
+{
+  "result": "passed",
+  "qt_platform": "xcb",
+  "open_tabs": 2,
+  "uploaded_object": "TABDEMO",
+  "readback": "verified",
+  "duplicate_refused": true,
+  "draft_transfer_sha256": "592546f8a62bdfc10e2ac140fc160b9ff6225f30799b6b0978feedd5f2026ae0",
+  "retrieved_transfer_sha256": "5dee7a6d60899797cebebe5cf1cc6c2de2d3bf1e9965c913ee3e47686bd54974",
+  "source_file_preserved": true,
+  "dirty_tab_preserved": true,
+  "firmware_stack": [
+    7
+  ],
+  "native_stack_sha256": "6a25ceb902429bf00721303681134a8daf97bd7a8db79d0db5d6dabc26b5a5ee",
+  "draft_text": "%%HP: T(3)A(D)F(.);\n<<\n  3 4 +\n>>\n",
+  "traces": {
+    "desktop": {
+      "bind": 0,
+      "listen": 0
+    },
+    "templates": {
+      "bind": 0,
+      "listen": 0
+    }
+  }
+}

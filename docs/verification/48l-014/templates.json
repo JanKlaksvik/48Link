@@ -1,0 +1,156 @@
+{
+  "rom": "HP48GX revision R",
+  "rom_sha256": "de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33",
+  "saturnus": "v0.12.1",
+  "engine_sha256": "f440f992370cb419a268ffd069f053fe5847f5ad026b5d926f87841a634294e9",
+  "stock_reference_sha256": "29d932785acfbed7388e8eb979619fe965658a1a0d050e76ccbc831260115ebb",
+  "stack_sentinel": 77,
+  "cases": {
+    "empty": {
+      "remote_name": "TAEMP",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<<\n  \n\\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<<\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [],
+          "matched_stack": [
+            77
+          ],
+          "native_stack_sha256": "a03a7905f3b7a40d0dbb41cc0448851432d478c35abdd33990d26f7daf13f020"
+        }
+      ]
+    },
+    "arithmetic": {
+      "remote_name": "TAARITH",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<<\n  + 2 /\n\\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< + 2 /\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [
+            2,
+            4
+          ],
+          "matched_stack": [
+            77,
+            3
+          ],
+          "native_stack_sha256": "583cecfd1751daaf998cc274d499efcbdbf01804a5efc12b8e6db9df2b59faaa"
+        }
+      ]
+    },
+    "locals": {
+      "remote_name": "TALOC",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<<\n  \\-> width height\n  \\<<\n    width height *\n  \\>>\n\\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< \\-> width height\r\n  \\<< width height *\r\n  \\>>\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [
+            3,
+            4
+          ],
+          "matched_stack": [
+            77,
+            12
+          ],
+          "native_stack_sha256": "8a1daa1072ae2ff40a091e2f3a60650cefeed3e72f8fa5f5b2f34bb55670e97a"
+        }
+      ]
+    },
+    "if": {
+      "remote_name": "TAIF",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<<\n  IF 0 \\>= THEN\n    1\n  ELSE\n    0\n  END\n\\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<<\r\n  IF 0 \\>=\r\n  THEN 1\r\n  ELSE 0\r\n  END\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [
+            7
+          ],
+          "matched_stack": [
+            77,
+            1
+          ],
+          "native_stack_sha256": "7b7785d6ebefd7ab94a278bdb7ab01fd8e339713d21a9d1b6b634267bf83e612"
+        },
+        {
+          "inputs": [
+            -1
+          ],
+          "matched_stack": [
+            77,
+            0
+          ],
+          "native_stack_sha256": "6bf1c279d61d33746ee74a2d51f49458d773ee6c8900014bcbfb13b26cc8d525"
+        }
+      ]
+    },
+    "for": {
+      "remote_name": "TAFOR",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<<\n  0\n  1 5 FOR i\n    i +\n  NEXT\n\\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 0 1 5\r\n  FOR i i +\r\n  NEXT\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [],
+          "matched_stack": [
+            77,
+            15
+          ],
+          "native_stack_sha256": "adb88a92d5065da33a8273d8058d0581ab7937bd1df61cc76a960454c3aad422"
+        }
+      ]
+    },
+    "while": {
+      "remote_name": "TAWHILE",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<<\n  0\n  WHILE DUP 3 < REPEAT\n    1 +\n  END\n\\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 0\r\n  WHILE DUP 3 <\r\n  REPEAT 1 +\r\n  END\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [],
+          "matched_stack": [
+            77,
+            3
+          ],
+          "native_stack_sha256": "583cecfd1751daaf998cc274d499efcbdbf01804a5efc12b8e6db9df2b59faaa"
+        }
+      ]
+    },
+    "do": {
+      "remote_name": "TADO",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<<\n  0\n  DO\n    2 +\n  UNTIL DUP 6 \\>=\n  END\n\\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 0\r\n  DO 2 +\r\n  UNTIL DUP 6 \\>=\r\n  END\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [],
+          "matched_stack": [
+            77,
+            6
+          ],
+          "native_stack_sha256": "aa1cd36a43b3471e1625b25e43ca195afa76080b30cb5f6698e878c2ffce7c14"
+        }
+      ]
+    },
+    "toolbar-symbols": {
+      "remote_name": "TAICONS",
+      "readback_verification": "verified",
+      "uploaded_t3": "%%HP: T(3)A(D)F(.);\n\\<< 4 \\v/ 2 \\<= 4 3 \\>= 2 1 \\=/ \\pi \\->NUM 3 > + + + \\>>\n",
+      "readback_t3": "%%HP: T(3)A(D)F(.);\r\n\\<< 4 \\v/ 2 \\<= 4 3 \\>= 2 1\r\n\\=/ \\pi \\->NUM 3 > + + +\r\n\\>>\r\n",
+      "executions": [
+        {
+          "inputs": [],
+          "matched_stack": [
+            77,
+            4
+          ],
+          "native_stack_sha256": "e0d47b171e5398849590fdd4b4470da19c6f00f95d789ee737af613a0f8446bb"
+        }
+      ]
+    }
+  },
+  "result": "passed"
+}

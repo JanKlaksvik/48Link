@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Known limitations | 48Link</title><link rel="stylesheet" href="../manual.css"></head>
+<body><main>
+<h1>19 · Known limitations</h1>
+<p>This chapter describes 48Link 0.2.0-beta.3. Which target you choose determines what a successful test establishes.</p>
+<h2 id="platform">Physical hardware and Ubuntu</h2>
+<p>An earlier build completed a physical HP48GX binary round trip with an FT232R adapter on Ubuntu under strict Snap confinement. Other adapter and cable combinations require their own check. The <code>--check</code> diagnostic uses a virtual port. Emulator trials exercised revision R firmware and Kermit on Ubuntu 26.04.1 LTS. Ubuntu 24.04 LTS desktop behavior and physical adapters require separate checks.</p>
+<p>If the calculator beeps during a directory read, see <a href="05-physical-calculator.html#refresh-warning">Occasional warning during Refresh</a>.</p>
+<h2 id="engine">Emulator and readiness</h2>
+<p>Supply your own lawfully obtained, matching revision R ROM. The amd64 Snap supplies its GX engine. Workspace and Debian installations also require a local Saturnus executable. The stock v0.12.1 fallback supports transfers. The integrated LCD, keyboard and editor execution use the private control build. The integrated runner requires manual calculator readiness confirmation because it cannot reliably detect every open edit line, dialog, shift or ALPHA state. Inspect the live display at both prompts. Automatic tests start a separate calculator for each case.</p>
+<h2 id="numeric">What the Test Manager can verify</h2>
+<p>Automatic stack comparison currently supports real numbers and empty stacks. When other stack object types appear, the result is <strong>UNVERIFIED</strong>. A string containing “3” and a real number 3 are different objects. Measuring a string as if it were the number could give a false pass. An expected calculator error is a separate outcome that can be compared with the firmware error record. See <a href="15-automated-testing.html">Automated program testing</a>.</p>
+<h2 id="reference">Examples and language assistance</h2>
+<p>The Command Browser contains 212 documented entries. Fifteen exact command-reference examples have revision R execution evidence. The other <strong>197 command-reference examples remain firmware-untested</strong>. A firmware badge applies to the tested example and its inputs. Syntax colours, completion and the command list help identify tokens. Programs can define additional names, and the calculator still determines how a program runs.</p>
+<h2 id="readback">When an upload cannot be verified</h2>
+<p>Upload verification defaults to off. A completed Send and a verified read-back are different outcomes. Turn on <strong>Transfers → Verify uploads by read-back</strong> before sending when you want the extra check.</p>
+<p>The ASCII comparator recognizes a conservative subset of User RPL. Four recorded cases returned <strong>Verification unavailable</strong>: flag predicates such as <code>FS?</code>, a string ending with an escaped backslash, a based-integer/complex-number example, and ambiguous boundaries such as <code>1e2</code> and adjacent tags. Line wraps or ordinary decimal formatting can compare successfully. An unavailable comparison supplies insufficient evidence of equality. For an exact object copy, transfer and read it back in BIN. See <a href="08-transfers.html">Sending and receiving objects</a>.</p>
+<h2 id="backup-scope">Object and backup scope</h2>
+<p>48Link imposes a 256 KiB limit per transfer file and a restricted ASCII naming policy. Unknown directory rows block operations such as Send and Backup. A backup covers the current listing. It does not recursively traverse directories or capture separate port memory. Keep an independently verified backup of valuable calculator data.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="18-data-privacy.html">← Data storage and privacy</a> · <a href="index.html">Contents</a> · <a rel="next" href="20-licenses.html">Software licenses and acknowledgements →</a></p></nav>
+</main></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running programs in the emulator | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>14 · Running programs in the emulator</h1>
+<p>Use <strong>Run in Emulator</strong> when you want to see your current draft work with the stack on the integrated calculator. The command can change stored data and the stack in the selected profile, just as a program entered at the keyboard can. Choose a disposable profile for an unfamiliar program, or use <a href="15-automated-testing.html">Test Manager</a> for isolated runs.</p>
+<h2 id="prepare">Prepare the interactive calculator</h2>
+<ol><li>Select the <strong>HP48GX Emulator</strong> target. In <strong>Emulator → Emulator Setup</strong>, select the private 48Link build of Saturnus and your own revision R ROM. The upstream transfer-only engine lacks interactive run control.</li>
+<li>Choose <strong>Emulator → Start Emulator</strong> and <strong>Show Calculator</strong>. Wait until the calculator is running. Finish any active file transfer and use <strong>Return to calculator</strong> if Kermit server mode is active.</li>
+<li>Bring the calculator to the normal idle stack. Release all keys. Finish or cancel any unfinished command line or calculator editor. Check that USER mode and shift or Alpha modes are off and standard keys are active. If you cannot establish that state from the display, cancel the run and restore an idle stack first.</li></ol>
+<h2 id="average">Run the average with two inputs</h2>
+<ol><li>In the RPL editor choose <strong>Templates → Arithmetic calculation</strong>. Its body is <code>« + 2 / »</code>. Choose <strong>Run in Emulator</strong>. You can also use <strong>Emulator → Run Program</strong> in the main window. The active tab supplies the source, including unsaved edits.</li>
+<li>Choose <strong>Push numeric inputs onto the existing stack</strong>. Type <code>2</code> on the first line and <code>4</code> on the second. Older objects stay beneath those two inputs when the run starts. If your operands are already on the stack, choose <strong>Use the existing calculator stack</strong> instead.</li>
+<li>Inspect the live LCD in the dialog, check the idle-stack confirmation and choose <strong>Transfer Program</strong>. 48Link checks the ROM, display and keyboard indicators, then transfers a private snapshot and helper under unused names. Kermit must report Program objects before execution can proceed.</li>
+<li>When the calculator returns from Kermit server mode, review the live stack again. Check <strong>I approve execution and removal of unchanged run objects</strong> and choose <strong>Execute Program</strong>. Keyboard and transfer controls are locked while the run is active.</li>
+<li>Read level 1 on the calculator LCD. It should show <strong>3</strong>. The firmware returns a completion receipt and the helper cleans up its unchanged run objects. You can continue at the calculator or return to the same editor tab.</li></ol>
+<figure><img src="../assets/editor-run-options.png" alt="Run in Emulator dialog with inputs 2 and 4, a blank LCD and the readiness control disabled"><figcaption>The input options are shown before a live frame arrives. Confirm readiness once you can inspect the live stack. A second confirmation authorizes execution.</figcaption></figure>
+<h2 id="source">What can run</h2>
+<p>Enter one program enclosed in <code>« »</code>, equivalent HP ASCII delimiters, or standalone <code>&lt;&lt; &gt;&gt;</code>. Use the symbol toolbar for square root. Lowercase <code>sqrt</code> can refer to a user name. Numeric input accepts decimal and scientific notation with a point and up to twelve significant digits. The editor checks source boundaries, size and transfer encoding. The firmware compiles and executes the program with its normal permissions. A command in the draft such as <code>CLEAR</code> or <code>PURGE</code> can alter existing data.</p>
+<h2 id="interruption">Recover after an incomplete run</h2>
+<p>The transfer selects ASCII translation mode 3 on the GX and can update <code>IOPAR</code>. A compile error, calculator error, interrupted transfer, declined second confirmation or expired wait can leave temporary objects. A long-running program may continue on the calculator after the host's 30-second Kermit completion wait expires. Check the LCD and the activity log before running it again.</p>
+<p>When the stack is ready, use <strong>Transfers → Review temporary run objects…</strong> to inspect recorded objects. Approve only the identified removal after checking the listing and the live prompts. See <a href="17-troubleshooting.html">Troubleshooting</a> for interrupted uploads and profile recovery. For expected errors and repeatable numeric checks, use <a href="15-automated-testing.html">Automated program testing</a>.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="13-command-reference.html">Previous · Command reference and autocomplete</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="15-automated-testing.html">Next · Automated program testing</a></p></nav>
+</main>
+</body>
+</html>

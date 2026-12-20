@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical programming examples | 48Link User Manual</title>
+<link rel="stylesheet" href="../manual.css">
+</head>
+<body>
+<main>
+<h1>16 · Practical programming examples</h1>
+<p>Each program below ran on HP48GX revision R firmware in Saturnus v0.12.1. The first six have matching <code>.rpl</code> and <code>.json</code> files in <code>examples/rpl-tests/</code>. Open the RPL file, then load the JSON from its <a href="15-automated-testing.html#first-suite">Test Manager</a>. Each program body below uses native symbols for typing in the editor. Its bundled transfer file uses the T(3) header and equivalent HP ASCII spellings. Stack lists read from the deepest level to level 1.</p>
+<h2 id="arithmetic">Arithmetic · divide two numbers</h2>
+<pre>« / »</pre>
+<p><code>ARITHMETIC.rpl</code> takes the first input divided by the second. Inputs <code>[1, 3]</code> produced <code>[0.333333333333]</code>. The suite compares this with the longer decimal approximation <code>0.333333333333333333</code>, allowing relative tolerance <code>0.00000000001</code>. A second case started with an empty stack and received the expected calculator error <code>Too Few Arguments</code>.</p>
+<h2 id="average">Average · add first, then divide</h2>
+<pre>« + 2 / »</pre>
+<p><code>AVERAGE.rpl</code> consumes both inputs and leaves their arithmetic mean. Inputs <code>[2, 4]</code> produced <code>[3]</code>. Inputs <code>[-7, 7]</code> produced <code>[0]</code>. In both runs the result occupied one stack level.</p>
+<h2 id="pythagoras">Pythagoras · combine two perpendicular components</h2>
+<pre>« SQ SWAP SQ + √ »</pre>
+<p><code>PYTHAG.rpl</code> squared the top input 4, used <code>SWAP</code> to bring the other input to level 1, squared it, added the two squares, then took the square root. Inputs <code>[-3, 4]</code> produced <code>[5]</code>. The symbol toolbar supplies <code>√</code>. In the T(3) file the same command is spelled <code>\v/</code>.</p>
+<h2 id="locals">Local variables · name two operands</h2>
+<pre>« → width height « width height * » »</pre>
+<p><code>LOCALVAR.rpl</code> binds the last two inputs to <code>width</code> and <code>height</code>. Its inner program multiplies them. Inputs <code>[9, -3, 4]</code> produced <code>[9, -12]</code>. The 9 started below the two operands and remained there, which the full-stack comparison checked.</p>
+<h2 id="conditional">Conditional · select a branch</h2>
+<pre>« IF DUP 0 &lt; THEN NEG ELSE 2 * END »</pre>
+<p><code>BRANCH.rpl</code> duplicates the input for the comparison with zero. When the input is negative, <code>NEG</code> changes its sign. Otherwise the program doubles it. Input <code>[-8]</code> produced <code>[8]</code>, and input <code>[6]</code> produced <code>[12]</code>.</p>
+<h2 id="loop">Counted loop · sum 1 through 4</h2>
+<pre>« 0 1 4 FOR i i + NEXT »</pre>
+<p><code>FORLOOP.rpl</code> starts with 0 for the running total. The loop gives <code>i</code> the values 1, 2, 3 and 4 in turn and adds each value to the total. The recorded test started with an empty stack <code>[]</code> and finished with <code>[10]</code>.</p>
+<h2 id="flags">Flags · read two complementary conditions</h2>
+<pre>« 1 FS? 1 FC? + »</pre>
+<p>Find <code>FS?</code> in the <a href="13-command-reference.html">Command Browser</a> to insert this example. <code>1 FS?</code> asks whether user flag 1 is set. <code>1 FC?</code> asks whether it is clear. One answer is true (1) and the other false (0), so their sum is 1. Both commands inspect the flag without changing it.</p>
+<p>The recorded flag trial began with <code>[77]</code> and finished with <code>[77, 1]</code>. The program takes no input operand. The 77 below the answer served as a check that a pre-existing stack value survived.</p>
+<h2 id="evidence">How the results were checked</h2>
+<p>For the first six examples, the Test Manager retrieved a tagged binary object from each fresh revision R calculator and checked the entire resulting stack or exact expected error. All nine cases passed. The source workspace records the measured values in <code>docs/verification/48l-017/results.json</code> under <code>example_suites</code>.</p>
+<p>The flag example used a separate method. Its calculator LCD stack pixels matched an independently keyed stack of 77 then 1 on the stock engine running the same firmware. Dropping the result restored the original one-value display. The record in <code>reference/firmware.json</code> identifies the exact example under <code>FS?</code>. ASCII read-back verification for this example was <strong>unavailable</strong> because the comparator could not establish token equivalence. The execution check used the measured LCD result.</p>
+<nav aria-label="Chapter navigation"><p><a rel="prev" href="15-automated-testing.html">Previous · Automated program testing</a> &nbsp; <a href="index.html">Contents</a> &nbsp; <a rel="next" href="17-troubleshooting.html">Next · Troubleshooting</a></p></nav>
+</main>
+</body>
+</html>
