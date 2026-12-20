@@ -1,6 +1,6 @@
 name: 48link
 title: 48Link
-version: '0.2.0-beta.3'
+version: '0.2.0-beta.4'
 summary: Calculator Development Studio for the HP 48GX
 description: |
   Edit and test User RPL programs with the included GX-specific Saturnus
@@ -19,7 +19,8 @@ apps:
   48link:
     command: bin/48link-launch
     desktop: usr/share/applications/48link.desktop
-    plugs: [desktop, x11, wayland, home, serial-port]
+    # Qt 5's XCB backend connects to the AT-SPI bus advertised by the desktop.
+    plugs: [desktop, desktop-legacy, x11, wayland, home, serial-port]
 
 parts:
   runtime:

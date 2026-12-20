@@ -1,6 +1,6 @@
 # 48L-018 · Offline user manual verification
 
-48Link · Calculator Development Studio · 0.2.0-beta.3
+48Link · Calculator Development Studio · 0.2.0-beta.4
 
 Choose **Help → User Manual** in the main window. The [English contents](manual/en/index.html) also open directly from disk in a browser. Start with [Getting started](manual/en/03-getting-started.html) for a round trip in Offline Demo or [Introduction to User RPL](manual/en/10-user-rpl.html) for a first stack calculation.
 

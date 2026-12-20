@@ -2,20 +2,20 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "48Link 0.2.0-beta.3 | 48L-021N amd64 beta candidate",
-  "documentNamespace": "urn:uuid:1fb48729-6d66-5d47-b9a3-f220a28941f5",
+  "name": "48Link 0.2.0-beta.4 | 48L-023 local amd64 beta candidate",
+  "documentNamespace": "urn:uuid:2854f88f-57ae-4796-836f-a968c5314563",
   "creationInfo": {
-    "created": "2026-12-20T10:20:00Z",
+    "created": "2026-12-20T18:07:35Z",
     "creators": [
       "Tool: 48Link component inventory"
     ]
   },
-  "comment": "Follow the 021N Snap relationships for this candidate. The host records, historical images, excluded engine resources and other unselected inputs are retained as provenance. Component checksums identify inputs. The release manifest records the binary and source identities separately.",
+  "comment": "The 023 Snap uses the same dependency inputs as 021N. The host records, historical images, excluded engine resources and other unselected inputs are retained as provenance. Component checksums identify inputs. The release manifest records the binary and source identities separately.",
   "packages": [
     {
       "SPDXID": "SPDXRef-48Link",
       "name": "48Link – Calculator Development Studio",
-      "versionInfo": "0.2.0-beta.3",
+      "versionInfo": "0.2.0-beta.4",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseDeclared": "GPL-3.0-only",
@@ -7357,9 +7357,9 @@
       ]
     },
     {
-      "SPDXID": "SPDXRef-48Link-Snap-021N",
+      "SPDXID": "SPDXRef-48Link-Snap-023",
       "name": "48link strict amd64 Snap",
-      "versionInfo": "0.2.0-beta.3",
+      "versionInfo": "0.2.0-beta.4",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "licenseDeclared": "GPL-3.0-only",
@@ -7368,7 +7368,7 @@
       "comment": "48Link is a private project owned by Jan Olsen. GPL-3.0-only applies to project contributions he controls. Third-party notices and terms remain separate.",
       "primaryPackagePurpose": "APPLICATION",
       "supplier": "Person: Jan Olsen",
-      "packageFileName": "48link_0.2.0-beta.3_amd64.snap"
+      "packageFileName": "48link_0.2.0-beta.4_amd64.snap"
     },
     {
       "SPDXID": "SPDXRef-021N-Ubuntu-libavahi-client3",
@@ -12324,575 +12324,575 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-48Link-Snap-021N"
+      "relatedSpdxElement": "SPDXRef-48Link-Snap-023"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-48Link"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "CONTAINS",
       "relatedSpdxElement": "SPDXRef-021B-SaturnusGX"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "DEPENDS_ON",
       "relatedSpdxElement": "SPDXRef-021B-Core26"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-1"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-2"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-3"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-4"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-5"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-6"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-7"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021N-Ubuntu-libavahi-client3"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021N-Ubuntu-libavahi-common-data"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021N-Ubuntu-libavahi-common3"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-11"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-12"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-13"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-14"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-15"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-16"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-17"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-18"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-19"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-20"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-21"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-22"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-23"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-24"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-25"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-26"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-27"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-28"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-29"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-30"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-31"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-32"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-33"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-34"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-35"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-36"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-37"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-38"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-39"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-40"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-41"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-42"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-43"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-44"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-45"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-46"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-47"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-48"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-49"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-50"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-51"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-52"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-53"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-54"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-55"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-56"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-57"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-58"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-59"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-60"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-61"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-62"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-63"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-64"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-65"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-66"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-67"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-68"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-69"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-70"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-71"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-72"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-73"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-74"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-75"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-76"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-77"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-78"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-79"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-80"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-81"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-82"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-83"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-84"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-85"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-86"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-87"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-88"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-89"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-90"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-91"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-92"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-93"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-94"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-95"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-96"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-97"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-98"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-99"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-100"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-101"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-102"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-103"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-104"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-105"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-106"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-107"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-108"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-109"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021B-Ubuntu-110"
     },
     {
-      "spdxElementId": "SPDXRef-48Link-Snap-021N",
+      "spdxElementId": "SPDXRef-48Link-Snap-023",
       "relationshipType": "GENERATED_FROM",
       "relatedSpdxElement": "SPDXRef-021K-Ubuntu-libx11-data"
     }

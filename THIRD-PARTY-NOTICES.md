@@ -1,6 +1,6 @@
 # 48Link third-party notices
 
-48Link – Calculator Development Studio 0.2.0-beta.3 is a private project owned by Jan Olsen. The project grant and its scope appear in the [copyright schedule](COPYRIGHT.md). This notice identifies third-party material in the source and Debian packages and the software used to run them.
+48Link – Calculator Development Studio 0.2.0-beta.4 is a private project owned by Jan Olsen. The project grant and its scope appear in the [copyright schedule](COPYRIGHT.md). This notice identifies third-party material in the source and Debian packages and the software used to run them.
 
 ## Material included in the packages
 

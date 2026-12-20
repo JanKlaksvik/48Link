@@ -98,7 +98,21 @@ class SnapWaylandLauncherTests(unittest.TestCase):
             with self.subTest(options=options):
                 values = self.launch(**options)
                 self.assertEqual(values.pop("QT_QPA_PLATFORM"), expected_qpa)
+                expected_locale = "unset" if expected_qpa == "offscreen" else str(self.image / "usr/share/X11/locale")
+                self.assertEqual(values.pop("XLOCALEDIR"), expected_locale)
                 self.assertEqual(set(values.values()), {"unset"})
+
+    def test_native_x11_and_xwayland_input_defaults_preserve_explicit_choices(self):
+        for session in (dict(XDG_SESSION_TYPE="x11"), dict(QT_QPA_PLATFORM="xcb")):
+            opts = dict(session, QT_IM_MODULE="ibus", DBUS_SESSION_BUS_ADDRESS="unix:path=/dummy")
+            with self.subTest(session=session):
+                self.assertEqual(self.launch(**opts)["IBUS_USE_PORTAL"], "1")
+                for key in ("IBUS_ADDRESS", "IBUS_ADDRESS_FILE"):
+                    self.assertEqual(self.launch(**opts, **{key: "/caller"})["IBUS_USE_PORTAL"], "unset")
+                for portal, locale in (("", ""), ("0", "/caller/locale")):
+                    result = self.launch(**opts, IBUS_USE_PORTAL=portal, XLOCALEDIR=locale)
+                    self.assertEqual((result["IBUS_USE_PORTAL"], result["XLOCALEDIR"]), (portal, locale))
+                self.assertEqual(self.launch(**(opts | {"QT_IM_MODULE": "compose"}))["IBUS_USE_PORTAL"], "unset")
 
     def test_selected_ibus_uses_desktop_portal_and_packaged_wayland_compose_tables(self):
         opts = dict(QT_IM_MODULE="ibus", DBUS_SESSION_BUS_ADDRESS="unix:path=/dummy")
@@ -106,7 +120,7 @@ class SnapWaylandLauncherTests(unittest.TestCase):
         self.assertEqual(values["IBUS_USE_PORTAL"], "1")
         self.assertEqual(values["XLOCALEDIR"], str(self.image / "usr/share/X11/locale"))
         for overrides in ({"QT_IM_MODULE": "compose"}, {"DBUS_SESSION_BUS_ADDRESS": ""},
-                          {"QT_QPA_PLATFORM": "xcb"}, {"QT_QPA_PLATFORM": "offscreen"},
+                          {"QT_QPA_PLATFORM": "offscreen"},
                           {"IBUS_ADDRESS_FILE": "/caller/bus-file"}, {"IBUS_ADDRESS": "unix:path=/caller"}):
             with self.subTest(overrides=overrides):
                 self.assertEqual(self.launch(**(opts | overrides))["IBUS_USE_PORTAL"], "unset")

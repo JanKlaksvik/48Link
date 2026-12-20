@@ -1,6 +1,6 @@
-# Source for 48Link 0.2.0-beta.3
+# Source for 48Link 0.2.0-beta.4
 
-The local amd64 Snap candidate `48link_0.2.0-beta.3_amd64.snap` pairs with `48Link-0.2.0-beta.3-source.zip`. Check their SHA-256 values together in the release directory. The ZIP contains editable application and reduced GX sources, build and installation scripts, the Snap recipe, upstream patch inputs, the Cargo lockfile, dependency digests, tests, Qt translation sources, manual, artwork, examples, notices and the component inventory. The ROM and saved calculator state stay outside the distribution. Ubuntu package sources and third-party build inputs are inventoried separately. There is no public source endpoint in this local build.
+The local amd64 Snap candidate `48link_0.2.0-beta.4_amd64.snap` pairs with `48Link-0.2.0-beta.4-source.zip`. Check their SHA-256 values together in the release directory. The ZIP contains editable application and reduced GX sources, build and installation scripts, the Snap recipe, upstream patch inputs, the Cargo lockfile, dependency digests, tests, Qt translation sources, manual, artwork, examples, notices and the component inventory. The ROM and saved calculator state stay outside the distribution. Ubuntu package sources and third-party build inputs are inventoried separately. There is no public source endpoint in this local build.
 
 ## Rebuild and modify
 

@@ -36,10 +36,8 @@ if [ -z "${QT_QPA_PLATFORM:-}" ] && [ "${XDG_SESSION_TYPE:-}" = wayland ]; then
     export QT_QPA_PLATFORM='wayland;xcb'
 fi
 
-# Qt 5 needs a working EGL integration to draw its native Wayland window frame,
-# even for raster widgets. The strict Snap ships Mesa and has no GPU interface.
-case ${QT_QPA_PLATFORM:-} in
-    wayland*)
+case ${QT_QPA_PLATFORM:-${XDG_SESSION_TYPE:-}} in
+    wayland*|x11|xcb|xcb:*|xcb\;*)
         # A confined Qt 5 client reaches the desktop's IBus through its portal.
         # Keep caller-supplied bus settings and any private direct-bus setup.
         if [ "${QT_IM_MODULE:-}" = ibus ] && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] &&
@@ -48,7 +46,13 @@ case ${QT_QPA_PLATFORM:-} in
             export IBUS_USE_PORTAL=1
         fi
         # Qt falls back to libxkbcommon Compose when an input method is unavailable.
-        export XLOCALEDIR="${XLOCALEDIR-$SNAP/usr/share/X11/locale}"
+        export XLOCALEDIR="${XLOCALEDIR-$SNAP/usr/share/X11/locale}" ;;
+esac
+
+# Qt 5 needs a working EGL integration to draw its native Wayland window frame,
+# even for raster widgets. The strict Snap ships Mesa and has no GPU interface.
+case ${QT_QPA_PLATFORM:-} in
+    wayland*)
         if [ -z "${__EGL_VENDOR_LIBRARY_DIRS+x}" ] && [ -z "${__EGL_VENDOR_LIBRARY_FILENAMES+x}" ]; then
             export __EGL_VENDOR_LIBRARY_DIRS="$SNAP/usr/share/glvnd/egl_vendor.d:/usr/share/glvnd/egl_vendor.d"
             export LIBGL_ALWAYS_SOFTWARE="${LIBGL_ALWAYS_SOFTWARE-1}"

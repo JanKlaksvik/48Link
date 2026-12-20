@@ -1,6 +1,6 @@
 # Local 48Link Snap
 
-The local 48L-021N candidate is named `48link`, version `0.2.0-beta.3`, for the intended `latest/beta` channel. It is a strict, development-grade amd64 package for Ubuntu 24.04 and 26.04 with snapd and the core26 base. It carries no public revision or Store assertion. [Beta release notes](CHANGELOG.md)
+The local 48L-023 candidate is named `48link`, version `0.2.0-beta.4`, for the intended `latest/beta` channel. It is a strict, development-grade amd64 package for Ubuntu 24.04 and 26.04 with snapd and the core26 base. It carries no public revision or Store assertion. [Beta release notes](CHANGELOG.md)
 
 ## Build
 
@@ -16,16 +16,26 @@ The build accepts the reviewed engine only. It embeds it at `$SNAP/usr/libexec/4
 
 ## Test a supplied candidate
 
+This candidate keeps strict confinement and adds the [desktop-legacy interface](https://snapcraft.io/docs/reference/interfaces/desktop-legacy-interface/). It gives Qt access to desktop accessibility and input services, including the AT-SPI bus advertised by X11. The interface also grants access to other legacy desktop methods. Check the connection in the output below. Disconnecting it can bring back the X11 startup failure.
+
 Use an isolated Ubuntu test system. Sideloading a second local file with the same name updates that installation. Keep working installations separate. Compare the file's SHA-256 with its release record first. The local installation flag allows an unsigned file and retains the declared strict confinement.
 
 ```sh
-sudo snap install --dangerous ./48link_0.2.0-beta.3_amd64.snap
+sudo snap install --dangerous ./48link_0.2.0-beta.4_amd64.snap
 snap connections 48link
 snap run 48link --check
 snap run 48link
 ```
 
 The diagnostic uses a virtual port. The application stores preferences under revision-specific `SNAP_USER_DATA` and programs, backups and profiles in `SNAP_USER_COMMON`. The Offline Demo needs no calculator or ROM. For physical use, check the adapter's slot with `snap interface serial-port`. Follow the [physical connection guide](manual/en/05-physical-calculator.html#snap) for this instance and the [occasional Refresh warning](manual/en/05-physical-calculator.html#refresh-warning).
+
+### Check the installed X11 window
+
+On a disposable English desktop at 100% scaling, install the test tool `xdotool` in the guest. Close any existing 48Link window. Run the following as the desktop user from the matching source directory. On a Wayland desktop add `--xcb` to test XWayland separately. The test opens Help, dismisses it and checks for a clean process exit.
+
+```sh
+python3 tests/installed_snap_x11.py --revision "$(readlink /snap/48link/current)"
+```
 
 ## Start the emulator
 

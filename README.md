@@ -1,6 +1,6 @@
 # 48Link · Calculator Development Studio
 
-**0.2.0-beta.3** is a local desktop application for transferring HP 48GX objects
+**0.2.0-beta.4** is a local desktop application for transferring HP 48GX objects
 and editing User RPL on Ubuntu 24.04 LTS and Ubuntu 26.04 LTS. It starts in
 Offline Demo with an English interface. The [test plan](PLAN.md) lists the
 hardware checks, and the [changelog](CHANGELOG.md) records release history.
@@ -48,7 +48,7 @@ See the [beta release notes](CHANGELOG.md) and [HP 48GX Refresh guidance](manual
 Install the locally built package from the directory that contains it.
 
 ```sh
-sudo apt install ./48link_0.2.0~beta.3_all.deb
+sudo apt install ./48link_0.2.0~beta.4_all.deb
 48link
 ```
 

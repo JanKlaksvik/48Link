@@ -1,6 +1,6 @@
 # 48Link · Calculator Development Studio
 
-Development plan for **0.2.0-beta.3**, 20 December 2026.
+Development plan for **0.2.0-beta.4**, 20 December 2026.
 
 ## Desktop checks
 

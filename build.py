@@ -190,7 +190,8 @@ def build(source_dir=None):
                 "tests/fixtures/saturnus/48gx-dir.txt", "tests/fixtures/saturnus/48gx-dir-sub.txt",
                 "tests/fixtures/saturnus/PROVENANCE.md"]
     snap_sources = ["snap/snapcraft.yaml", "snap/local/launch", "snap/local/fonts.conf",
-                    "snap/gui/48link.desktop", "test_snap_runtime.py", "test_snap_bundled.py", "test_saturnus_packaging.py"]
+                    "snap/gui/48link.desktop", "test_snap_runtime.py", "test_snap_bundled.py", "test_saturnus_packaging.py",
+                    "tests/installed_snap_x11.py"]
     engine_sources = [Path("engine/saturnus-gx.sha256"),
                       *verified_files(Path("engine/saturnus-gx"), "engine/saturnus-gx.sha256"),
                       Path("engine/saturnus-gx-build/SHA256SUMS"),

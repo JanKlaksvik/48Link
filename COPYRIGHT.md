@@ -2,7 +2,7 @@
 
 48Link is a private project owned and published by Jan Olsen.
 
-**Application:** 48Link – Calculator Development Studio, 0.2.0-beta.3  
+**Application:** 48Link – Calculator Development Studio, 0.2.0-beta.4  
 **Application license:** GNU General Public License, version 3 only (`GPL-3.0-only`).
 
 Jan Olsen licenses the project contributions he controls under version 3 only of the GNU General Public License. Recipients may use, modify and redistribute that material under those terms. The program comes without warranty to the extent permitted by law. The full terms, including the warranty disclaimer, accompany this copy. [License](LICENSE)

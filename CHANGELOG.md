@@ -1,5 +1,9 @@
 # 48Link changelog
 
+## 0.2.0-beta.4 · Local Snap candidate
+
+The Snap requests `desktop-legacy` so Qt can use the accessibility bus on X11 and XWayland. The X11 launcher now also uses the packaged Compose tables and the IBus portal when appropriate. The default Wayland platform selection and transfer settings are unchanged.
+
 ## 0.2.0-beta.3 · 20 December 2026 · Ubuntu public beta candidate
 
 48Link is Jan Olsen’s private project. The About dialog, manual and package metadata now reflect that ownership.
