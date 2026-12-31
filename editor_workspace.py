@@ -5,7 +5,8 @@ import os
 import re
 from pathlib import Path
 
-from PyQt5.QtCore import QEvent, QIODevice, QSaveFile, QStringListModel, QTimer, Qt, pyqtSignal
+from PyQt5.QtCore import QEvent, QIODevice, QObject, QSaveFile, QStringListModel, QTimer, Qt, pyqtSignal, pyqtSlot
+from PyQt5.QtDBus import QDBusConnection, QDBusMessage, QDBusVariant
 from PyQt5.QtGui import QKeySequence, QTextCursor, QTextDocument
 from PyQt5.QtWidgets import (
     QAction, QApplication, QCheckBox, QCompleter, QDialog, QFileDialog, QHBoxLayout,
@@ -115,7 +116,12 @@ class Editor(QDialog):
         self.preferences = getattr(parent, "preferences", None)
         self.setWindowTitle(translate("Editor", "48Link · User RPL Editor"))
         self.setWindowFlags(self.windowFlags() | Qt.WindowMinMaxButtonsHint)
-        self.resize(900, 610)
+        # Wayland can center a transient over a tiled parent, clipping the
+        # side that touches the screen edge. Limit only the initial width.
+        width = 900
+        if QApplication.platformName() == "wayland" and parent is not None and parent.isVisible():
+            width = min(width, parent.width())
+        self.resize(width, 610)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(12, 6, 12, 8)
         layout.setSpacing(6)
@@ -335,6 +341,12 @@ class Editor(QDialog):
     def _flags(self):
         return QTextDocument.FindFlags(QTextDocument.FindCaseSensitively if self.match_case.isChecked() else 0)
 
+    def _announce_find(self, text):
+        target = QApplication.focusWidget()
+        bus = QDBusConnection("a11y")
+        if bus.isConnected() and target is not None and self.isAncestorOf(target):
+            _FindNotice(bus, target, text)
+
     def find_next(self, backwards=False):
         if not self.query.text():
             self.show_find(self.replace_row.isVisible())
@@ -348,11 +360,23 @@ class Editor(QDialog):
             start = doc.characterCount() - 1 if backwards else 0
             cursor = doc.find(self.query.text(), start, flags)
         if cursor.isNull():
-            self.find_info.setText(translate("Editor", "No matches"))
+            cursor = self.editor.textCursor()
+            cursor.clearSelection()
+            self.editor.setTextCursor(cursor)
+            message = translate("Editor", "No matches")
+            self.find_info.setText(message)
+            self._announce_find(message)
             return False
         self.editor.setTextCursor(cursor)
         self.editor.ensureCursorVisible()
         self.find_info.clear()
+        cursor.setPosition(cursor.selectionStart())
+        column = self._column(cursor)
+        line = cursor.block().text()
+        start = column - 1
+        context = line[max(0, start - 20):start + 40]
+        self._announce_find(translate("Editor", "Match, line {line}, column {column}. {context}").format(
+            line=cursor.blockNumber() + 1, column=column, context=" ".join(context.split())))
         return True
 
     def replace_one(self):
@@ -605,14 +629,17 @@ class Editor(QDialog):
         self._text_changed(page)
         self._update_title(page)
 
+    @staticmethod
+    def _column(cursor):
+        # Qt character offsets are UTF-16, while the status reports user text.
+        line = cursor.block().text().encode("utf-16-le")
+        return len(line[:2 * cursor.positionInBlock()].decode("utf-16-le", "ignore")) + 1
+
     def _cursor_moved(self, page):
         if page is self.editor:
             cursor = page.textCursor()
-            # Qt character offsets are UTF-16, while the status reports user text.
-            line = cursor.block().text().encode("utf-16-le")
-            column = len(line[:2 * cursor.positionInBlock()].decode("utf-16-le", "ignore")) + 1
             self.position.setText(translate("Editor", "Ln {line}, Col {column}").format(
-                line=cursor.blockNumber() + 1, column=column))
+                line=cursor.blockNumber() + 1, column=self._column(cursor)))
 
     def _text_changed(self, page):
         if page is self.editor:
@@ -775,3 +802,42 @@ class Editor(QDialog):
             if manager:
                 manager.done(QDialog.Rejected)
         super().reject()
+
+
+class _FindNotice(QObject):
+    """Give Orca the text of a transient description on the focused control."""
+
+    interface = "org.a11y.atspi.Event.Object"
+
+    def __init__(self, bus, target, text):
+        super().__init__(target)
+        self.bus = bus
+        self.text = text
+        # Qt 5 sends an object reference for DescriptionChanged. Listen only
+        # for our own legacy signal to obtain the control's AT-SPI path.
+        QTimer.singleShot(500, self.deleteLater)
+        if bus.connect(bus.baseService(), "", self.interface, "PropertyChange",
+                       ["accessible-description"], "siiv(so)", self._send):
+            previous = target.accessibleDescription()
+            target.setAccessibleDescription(text)
+            target.setAccessibleDescription(previous)
+
+    @pyqtSlot(QDBusMessage)
+    def _send(self, event):
+        text, self.text = self.text, None
+        if not text or not self.parent().hasFocus():
+            return
+        self.path = event.path()
+        self._change(text)
+        # Orca 50 coalesces adjacent property events and filters similar
+        # descriptions. End the notice separately so repeats are audible.
+        QTimer.singleShot(175, self._clear)
+
+    def _clear(self):
+        self._change("")
+        self.deleteLater()
+
+    def _change(self, value):
+        signal = QDBusMessage.createSignal(self.path, self.interface, "PropertyChange")
+        signal.setArguments(["accessible-description", 0, 0, QDBusVariant(value), {}])
+        self.bus.send(signal)

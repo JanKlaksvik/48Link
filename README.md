@@ -1,11 +1,11 @@
 # 48Link · Calculator Development Studio
 
-**0.2.0-beta.4** is a local desktop application for transferring HP 48GX objects
+**1.0.0** is a local build for transferring HP 48GX objects
 and editing User RPL on Ubuntu 24.04 LTS and Ubuntu 26.04 LTS. It starts in
 Offline Demo with an English interface. The [test plan](PLAN.md) lists the
 hardware checks, and the [changelog](CHANGELOG.md) records release history.
 
-48Link is a private project owned by Jan Olsen. He distributes 48Link free
+48Link is a private project owned by Jan Olsen. Contact [Jan](mailto:janklaksvik@proton.me) for help or missing sources. He distributes 48Link free
 of charge and licenses the project contributions he controls under the GNU General Public
 License, version 3 only (GPL-3.0-only). The source archive and Debian package
 include the license, its scope, third-party notices and information about
@@ -39,16 +39,21 @@ cd ~/48Link
 changes the PC directory. 48Link remembers your choice in its own Qt settings.
 You can open an existing directory without moving your files.
 
-## Local Snap
+## Snap on Ubuntu amd64
 
-See the [beta release notes](CHANGELOG.md) and [HP 48GX Refresh guidance](manual/en/05-physical-calculator.html#refresh-warning). The strict beta Snap has its own user data and includes Python, PyQt5, Qt and C-Kermit. Use the [local Snap guide](SNAP.md) for build, sideload and diagnostic commands. The amd64 Snap includes the GX build of Saturnus v0.12.1. Select your own revision R ROM in Emulator Setup to use its LCD, keyboard, transfers and program testing. Physical transfers require an authorized serial-port slot.
+The [Snap Store](https://snapcraft.io/48link) offered `0.2.0-beta.4` revision 2 in `latest/beta` on 29 December 2026. Check `snap info 48link` before installing and `snap list 48link` afterwards. The local 1.0.0 build includes the keyboard fix. In this copy, Tab and Shift+Tab leave either file list and keep the selection. In Store revision 2, make the window narrow enough to stack the lists if focus cycles in a wide list.
+
+**Screen readers.** The file lists use the headings **This PC** and **HP 48GX** as their accessible names. Use Tab or Shift+Tab to enter a list and the arrow keys to check the selected row. In the editor, search with Ctrl+F and press Enter. Listen for the line, column and surrounding text or “No matches”. Stop before sending or restoring if you cannot confirm the target, directory and direction. See [known limitations](manual/en/19-limitations.html#accessibility).
+
+
+See the [release notes](CHANGELOG.md) and [HP 48GX Refresh guidance](manual/en/05-physical-calculator.html#refresh-warning). The strict Snap has its own user data and includes Python, PyQt5, Qt and C-Kermit. Use the [local Snap guide](SNAP.md) for build, sideload and diagnostic commands. The amd64 Snap includes the GX build of Saturnus v0.12.1. Select your own revision R ROM in Emulator Setup to use its LCD, keyboard, transfers and program testing. Physical transfers require an authorized serial-port slot.
 
 ## Install the local Debian package
 
 Install the locally built package from the directory that contains it.
 
 ```sh
-sudo apt install ./48link_0.2.0~beta.4_all.deb
+sudo apt install ./48link_1.0.0_all.deb
 48link
 ```
 
@@ -61,14 +66,14 @@ Your programs and backups remain in your data directory.
 ## Try the offline demo
 
 1. On first launch, the PC pane shows the three User RPL examples created in the default directory, `DOBBEL.rpl`, `MIDDEL.rpl` and `PYTAG.rpl`.
-2. Select `MIDDEL.rpl` in the PC pane, click **Send to Calculator** and use `MIDDEL` as the object name. The calculator pane should list it.
-3. Select `MIDDEL` in the calculator pane and click **Receive to PC**. With the original file still present, the new copy receives a numbered filename. Use **Edit** to open a User RPL source file and **File → Save As** to save a separate copy.
+2. Select `MIDDEL.rpl` in the PC pane, check **Offline Demo** and `{ HOME DEMO }`, then click **Send to Calculator**. Even in the demo the title says **Send to HP 48GX**. Confirm that the message says no data will go through the serial port. Use `MIDDEL` if free, or choose a fresh name. The calculator pane should list it.
+3. Select the new object in the calculator pane and click **Receive to PC**. With the original file still present, the new copy receives a numbered filename. Use **Edit** to open a User RPL source file and **File → Save As…** to save a separate copy.
 4. Click **Backup** to create a `DEMO_…zip` archive in the selected PC directory. Use **Open PC Directory** to find it.
 5. Closing 48Link resets the simulated calculator objects. Files and backups created on the PC persist. The demo models file transfers and cannot execute User RPL programs.
 
 ## Use the HP48GX emulator
 
-1. Select **HP48GX Emulator** and open **Emulator Setup**. Choose the interactive 48Link engine and its executable, your own lawfully obtained HP48GX revision R ROM, and a profile directory. The local engine is `~/48Link/engine-dev/saturnus-0.12.1-private/bin/saturnus`. The ROM must be 524,288 bytes with SHA-256 `de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33`.
+1. Select **HP48GX Emulator** and open **Emulator Setup**. Choose your own lawfully obtained HP48GX revision R ROM and a profile directory. The amd64 Snap supplies the interactive GX engine. Workspace and Debian users must select their separately built Saturnus executable. The ROM must be 524,288 bytes with SHA-256 `de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33`.
 2. Use a new directory or reopen a profile created by 48Link. The proposed location is `$XDG_DATA_HOME/48link/emulators/saturnus/profiles/default`, normally under `~/.local/share`. Only one session can write a profile at a time. **Start Emulator** opens the calculator panel.
 3. Click the calculator keys, or click the LCD to give the panel keyboard focus. Digits, arithmetic operators, Enter, Backspace and arrows map to their calculator keys. Escape presses ON. F1–F6 press soft keys A–F. F7 presses ALPHA, and F8/F9 press the left/right shift keys. A–Z press the matching physical key positions, so use the GX’s ALPHA mode to enter letters.
 4. Choose **Auto fit**, **2×**, **3×** or **4×** for the native 131 × 64 LCD. Use the dock title bar to detach, dock or close the panel. **Calculator Panel** reopens it. Closing the dock leaves the emulator and calculator memory active.
@@ -80,6 +85,8 @@ The optional stock v0.12.1 executable at `~/.local/opt/48link/saturnus/0.12.1/sa
 A forcibly closed application may leave its Saturnus child holding the profile lock or an uncommitted checkpoint needing recovery. See the [recovery instructions](EMULATOR-INTEGRATION.md) and [calculator panel verification](CALCULATOR-PANEL.md). The source workspace also includes the reproducible patch, build instructions and notices described in `SATURNUS-PRIVATE-CONTROL.md`.
 
 ## Edit User RPL programs
+
+If the beginning of the program or search field is off screen on Wayland, maximise the editor with Super+Up. The [editor guide](manual/en/11-editor.html#files) explains how to save letters such as `æøå` in HP transfer notation.
 
 Choose **New User RPL** or select a PC file and choose **Edit**. Each program
 opens in its own tab. Opening the same path again returns to its current
@@ -222,6 +229,9 @@ small disposable variable. Back up important data using a known method first.
 
 ## Verify an upload or recover an interrupted transfer
 
+After a cancelled receive, wait for the final **Activity Log** message. Check the exact filename, including any numeric suffix, in **This PC**. Open the new source or compare the binary with a trusted original. An older file with the requested name proves nothing about this attempt. Keep both copies until you have checked the result.
+
+
 Enable **Transfers → Verify uploads by read-back** before sending. The default
 is off. Each Send still checks for collisions and looks up the destination
 name after the transfer. The activity log distinguishes four outcomes.
@@ -231,6 +241,7 @@ name after the transfer. The activity log distinguishes four outcomes.
 | Transfer completed | Kermit acknowledged the upload. Read-back was not requested. |
 | Transfer verified | A separate GET matched the original binary bytes or equivalent User RPL tokens. |
 | Verification failed | A complete listing lacked the exact destination name, or the returned data differed. |
+| Completed send with a binary reply to an ASCII program | The calculator acknowledged the send. Check the object on the calculator before sending again. The binary reply cannot verify the original text. |
 | Verification unavailable | The read-back could not be interpreted, the directory changed, or communication stopped before a comparison was possible. |
 
 Binary verification compares length, SHA-256 and every byte. For supported
@@ -249,8 +260,8 @@ for inspection before deciding whether to send under a new name.
 
 ## Verify and restore a backup
 
-Choose **Transfers → Verify backup archive** to check a ZIP without connecting
-a calculator. **Transfers → Restore backup** opens a preview for the connected
+Choose **Transfers → Verify backup archive…** to check a ZIP without connecting
+a calculator. **Transfers → Restore backup…** opens a preview for the connected
 target and directory. On a calculator, use BIN. Existing objects, names
 differing only by case, and reserved names cannot be selected. Check the
 objects you want, review the source and destination, and confirm. Each restored
@@ -281,17 +292,16 @@ changed, unrecognized and unverifiable objects for manual inspection. Runs from 
 - The PC pane lists supported program file extensions and files without an extension. ZIP archives can be viewed with **Open PC Directory**. File contents determine the transfer format.
 - Each file may contain up to 256 KiB. 48Link checks for ASCII source with a `%%HP:` header or an HP 48 binary object header. These checks only identify the format. Use files from sources you trust. The User RPL editor encodes its toolbar symbols as HP ASCII T(3) escapes. Use the calculator’s T(3) notation for other special characters.
 - Object names may contain 1–31 ASCII characters. Start with a letter, then use letters, digits or underscores. Choose an unused name and avoid system and command names.
-- A backup from a physical calculator requires **BIN** mode. The unencrypted ZIP contains the objects in the current directory listing and a `manifest.json` with SHA-256 digests. Its scope excludes separate port memory and a recursive scan of subdirectories. Use the restore preview to select and verify individual objects.
+- A backup from a physical calculator requires **BIN** mode. The unencrypted ZIP contains the objects in the current directory listing and a `manifest.json` with SHA-256 digests. It excludes the stack, memory cards and the contents of subdirectories. Use the restore preview to select and verify individual objects.
 
 ## Development and tests
 
-Use the system Python 3 interpreter in `~/48Link`. The tests use temporary
-directories and require no physical serial port. If your ZIP utility discarded
-executable permissions, run `chmod +x fake_peer.py` before testing.
+In the extracted `48Link` directory, use the system Python 3 interpreter. Install the test dependencies, including C-Kermit, GNU patch and dpkg-deb. Use a private working directory, a standard build umask such as `022` and a system that permits local Unix socket pairs. The tests use temporary directories and virtual serial ports. If your ZIP utility discarded
+executable permissions, run `chmod +x 48link fake_peer.py link48.py snap/local/launch` before testing.
 
 ```sh
 QT_QPA_PLATFORM=offscreen /usr/bin/python3 -m unittest -v
-/usr/bin/python3 build.py
+out="$(mktemp -d)" && /usr/bin/python3 build.py --source-dir "$out"
 ```
 
 The unittest command covers the application suite. Installed Snap checks run separately in a disposable test installation. The [Snap build guide](SNAP.md) explains how to prepare a local candidate and its source.
@@ -305,7 +315,7 @@ The [transfer integrity and recovery report](TRANSFER-RECOVERY.md) records the 4
 
 The [emulator integration report](EMULATOR-INTEGRATION.md) records live GUI transfers, screenshots and the command for testing with a disposable profile.
 
-Use `/usr/bin/python3 -B build.py --source-dir dist` for the allowlisted application and engine source ZIP alone. A default build also creates the Debian package in the parent directory. Keep `link48_version.py`, the Snap recipe, Debian metadata and current release documentation in sync.
+The source-only command above places the ZIP in a new empty directory outside the tree. Use `echo "$out"` to see the location. A default `/usr/bin/python3 build.py` also creates the Debian package in the parent directory. Keep `link48_version.py`, the Snap recipe, Debian metadata and current release documentation in sync.
 
 ## Voluntary development support
 

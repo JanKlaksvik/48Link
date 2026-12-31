@@ -14,6 +14,7 @@ from threading import Event
 from time import monotonic
 
 from PyQt5.QtCore import QEvent, Qt, QThread, pyqtSignal, QUrl, QSettings, QStandardPaths, QLocale, QTimer
+from PyQt5.QtCore import QObject, QMetaObject, Q_ARG, pyqtSlot, qVersion, qWarning
 from PyQt5.QtGui import QDesktopServices, QIcon, QPainter, QPalette
 from PyQt5.QtWidgets import (QActionGroup, QApplication, QBoxLayout, QLabel, QMainWindow, QPushButton, QHBoxLayout, QVBoxLayout,
     QTableWidget, QTableWidgetItem, QAbstractItemView, QHeaderView, QInputDialog,
@@ -74,8 +75,21 @@ class Task(QThread):
             self.error = str(exc) or type(exc).__name__
 
 
+class FileTable(QTableWidget):
+    def focusInEvent(self, event):
+        # Qt initializes the cursor on first entry. An extra cell focus
+        # event just before table focus can hide the side name from Orca.
+        # Leave cursor placement to Qt, including its normal scroll rules.
+        if not self.currentIndex().isValid() and event.reason() in (Qt.TabFocusReason, Qt.BacktabFocusReason):
+            from PyQt5.QtCore import QSignalBlocker
+            with QSignalBlocker(self.selectionModel()):
+                super().focusInEvent(event)
+        else:
+            super().focusInEvent(event)
+
+
 def table():
-    t = QTableWidget(0, 3)
+    t = FileTable(0, 3)
     t.setHorizontalHeaderLabels([
         translate("MainWindow", "Name"),
         translate("MainWindow", "Type"),
@@ -92,6 +106,7 @@ def table():
     t.setSelectionBehavior(QAbstractItemView.SelectRows)
     t.setSelectionMode(QAbstractItemView.SingleSelection)
     t.setEditTriggers(QAbstractItemView.NoEditTriggers)
+    t.setTabKeyNavigation(False)
     t.setWordWrap(False)
     # Let the tables share the available height before scrolling the workspace.
     t.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Ignored)
@@ -145,6 +160,7 @@ def pane(title, symbol):
     location.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
     layout.addWidget(location)
     grid = table()
+    grid.setAccessibleName(title)
     layout.addWidget(grid, 1)
     actions = QHBoxLayout()
     layout.addLayout(actions)
@@ -457,7 +473,6 @@ class Window(QMainWindow):
         self._transfer_actions.setDirection(QBoxLayout.LeftToRight if compact else QBoxLayout.TopToBottom)
         for grid in (self.pc, self.hp):
             grid.setMinimumHeight(130 if compact else grid.minimumSizeHint().height())
-            grid.setTabKeyNavigation(not compact)
 
     def eventFilter(self, watched, event):
         if event.type() == QEvent.Resize and watched is self.workspace_scroll.viewport():
@@ -577,6 +592,36 @@ class Window(QMainWindow):
                 self.preferences.setValue("folder", path)
             self.load_local()
 
+    def _populate_files(self, grid, records, select=None):
+        # Qt 5 does not forward table model changes to AT-SPI. Orca can
+        # otherwise query a removed row on re-entry, crashing Qt on an
+        # empty list. Give a resized model a new accessible identity.
+        from PyQt5.QtDBus import QDBusConnection
+
+        if grid.rowCount() != len(records) and grid.isVisible() and QDBusConnection("a11y").isConnected():
+            old = grid
+            grid = table()
+            grid.setAccessibleName(old.accessibleName())
+            grid.setMinimumHeight(old.minimumHeight())
+            grid.setEnabled(old.isEnabled())
+            old.parentWidget().layout().replaceWidget(old, grid)
+            if old is self.pc:
+                self.pc = grid
+                grid.itemDoubleClicked.connect(lambda _: self.edit_selected())
+                QWidget.setTabOrder(self.refresh_btn, grid)
+            else:
+                self.hp = grid
+                QWidget.setTabOrder(self.get_btn, grid)
+            grid.itemSelectionChanged.connect(self.enable)
+            populate(grid, records, select)
+            grid.show()
+            if old.hasFocus():
+                grid.setFocus()
+            old.hide()
+            old.deleteLater()
+        else:
+            populate(grid, records, select)
+
     def load_local(self, select=None):
         try:
             display = "~/" + str(self.folder.relative_to(Path.home()))
@@ -606,7 +651,7 @@ class Window(QMainWindow):
         except OSError as exc:
             self.note(str(exc))
         self.pc_count.setText(translate("MainWindow", "Files: {count}").format(count=len(records)))
-        populate(self.pc, records, select)
+        self._populate_files(self.pc, records, select)
         if not records:
             self.note(translate(
                 "MainWindow", "No program files found. Choose another directory or create a User RPL file."
@@ -871,7 +916,7 @@ class Window(QMainWindow):
         for entry in (() if detached else listing.items):
             kind = display_kind(entry.kind) if self.link is self.demo else entry.kind
             records.append((entry.name, kind, entry.size, entry, f"{entry.name}   {kind}   {entry.checksum}"))
-        populate(self.hp, records)
+        self._populate_files(self.hp, records)
         self.enable()
 
     def enable(self):
@@ -1443,9 +1488,16 @@ class Window(QMainWindow):
                 self.pending_uploads[key] = data
                 self.failed(str(result))
                 return
-            self.record_upload(result, key, data)
+            # Only this callback has an acknowledged send. A later inspection does not.
+            notice = None
+            if result.asc_program_to_bin:
+                notice = translate(
+                    "Transfers", "{name}: Transfer completed. The calculator returned a binary object, so 48Link "
+                    "could not verify the original User RPL text. Check the object on the calculator before sending again."
+                ).format(name=name)
+            self.record_upload(result, key, data, upload_notice=notice)
             if self.editor_window is parent:
-                parent.status_bar.showMessage(result.message, 10000)
+                parent.status_bar.showMessage(notice or result.message, 10000)
             if result.state in {"verified", "completed"} and library and not client.demo and not self.is_emulator:
                 self.note(translate(
                     "MainWindow", "Library transferred. Choose Install Library… for instructions "
@@ -1465,12 +1517,12 @@ class Window(QMainWindow):
         scope = self.target_identity(), self.listing.path
         return sorted(name for target, path, name in self.pending_uploads if (target, path) == scope)
 
-    def record_upload(self, result, key, data):
+    def record_upload(self, result, key, data, *, upload_notice=None):
         if result.state in {"failed", "unavailable"}:
             self.pending_uploads[key] = data
         else:
             self.pending_uploads.pop(key, None)
-        self.note(translate("Transfers", "{name}: {result}").format(name=key[2], result=result.message))
+        self.note(upload_notice or translate("Transfers", "{name}: {result}").format(name=key[2], result=result.message))
         if result.listing is None and self.link is not self.demo:
             self.failed(result.message)
             return
@@ -1478,7 +1530,7 @@ class Window(QMainWindow):
             self.show_list(result.listing)
         self.enable()
         if result.state in {"failed", "unavailable"}:
-            alert(self, translate("Transfers", "Upload verification"), result.message)
+            alert(self, translate("Transfers", "Upload verification"), upload_notice or result.message)
 
     def inspect_previous(self):
         client = self.link
@@ -1740,9 +1792,75 @@ class Window(QMainWindow):
         event.accept()
 
 
+class _WaylandAccessibility(QObject):
+    """Order Qt 5.15.18's own AT-SPI connection before its first export."""
+
+    @classmethod
+    def install(cls, app):
+        if not snap_runtime() or app.platformName() != "wayland" or qVersion() != "5.15.18":
+            return
+        from PyQt5.QtDBus import QDBusConnection, QDBusMessage
+        # Ask the desktop for its existing local bus. Do not change desktop
+        # settings, start a reader or enable accessibility via the environment.
+        msg = QDBusMessage.createMethodCall("org.a11y.Bus", "/org/a11y/bus", "org.a11y.Bus", "GetAddress")
+        msg.setAutoStartService(False)
+        reply = QDBusConnection.sessionBus().call(msg, timeout=1000)
+        if reply.type() != QDBusMessage.ReplyMessage:
+            qWarning("AT-SPI address unavailable: " + reply.errorName())
+            return
+        args = reply.arguments()
+        if len(args) != 1 or not isinstance(args[0], str) or not args[0].startswith("unix:"):
+            qWarning("Unexpected AT-SPI bus address")
+            return
+        cls(app, args[0])
+
+    def __init__(self, app, address):
+        super().__init__(app)
+        self.address = address
+        self.helper = None
+        app.installEventFilter(self)
+        QTimer.singleShot(0, self._stop)
+
+    def _stop(self):
+        self.parent().removeEventFilter(self)
+        if self.helper is None:
+            self.deleteLater()
+
+    def eventFilter(self, obj, event):
+        if event.type() != QEvent.ChildAdded:
+            return False
+        meta = obj.metaObject()
+        # Private Qt slots, specific to the packaged Qt version. Never
+        # invoke them on a different class or while it is being constructed.
+        if (meta.className() == "DBusConnection"
+                and meta.indexOfSlot("connectA11yBus(QString)") >= 0
+                and meta.indexOfSignal("enabledChanged(bool)") >= 0):
+            self.parent().removeEventFilter(self)
+            self.helper = obj
+            QMetaObject.invokeMethod(obj, "connectA11yBus", Qt.QueuedConnection, Q_ARG(str, self.address))
+            QMetaObject.invokeMethod(self, "_activate", Qt.QueuedConnection)
+        return False
+
+    @pyqtSlot()
+    def _activate(self):
+        from PyQt5.QtDBus import QDBusConnection
+        try:
+            bus = QDBusConnection("a11y")
+            if not bus.isConnected():
+                qWarning("AT-SPI connection unavailable")
+            elif bus.objectRegisteredAt("/org/a11y/atspi/cache") is None:
+                # Only this application's bridge. Qt manages listener changes.
+                QMetaObject.invokeMethod(self.helper, "enabledChanged", Qt.DirectConnection, Q_ARG(bool, True))
+        except RuntimeError as exc:
+            qWarning("AT-SPI bridge unavailable: " + str(exc))
+        finally:
+            self.deleteLater()
+
+
 def app_setup():
     QApplication.setAttribute(Qt.AA_EnableHighDpiScaling)
     app = QApplication(sys.argv)
+    _WaylandAccessibility.install(app)
     configure_language(app)
     app.setApplicationName(APP_NAME)
     app.setApplicationVersion(VERSION)

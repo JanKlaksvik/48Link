@@ -1,6 +1,35 @@
 # 48Link changelog
 
-## 0.2.0-beta.4 · Local Snap candidate
+## 1.0.0 · Local build, 30 December 2026
+
+- Announce the selected search result with its line, column and nearby text. Clear the selection when a search has no matches.
+- Identify the two file tables by their headings and refresh their accessibility information when the row count changes.
+- Explain when an acknowledged User RPL text upload returns a binary object. Check the object on the calculator before sending again.
+- Retain the serial recovery changes from RC3. This local build has no Store revision.
+
+## 1.0.0-rc.3 · Local release candidate, 29 December 2026
+
+- Include the serial recovery changes tested in 48L-038. The application code is unchanged from that test build.
+- An interrupted send can leave an empty or complete object on the receiver. Check the destination before deciding what to do next.
+
+## 1.0.0-rc.2-port.1 · Local serial recovery tests, 29 December 2026
+
+- Stop C-Kermit on loss of its owner. Restore and verify the serial line before releasing the lock.
+- After an interrupted upload, reconnect and check the destination before taking any further action.
+
+## 1.0.0-rc.2 · 29 December 2026 · Local testing only
+
+- The Snap initializes the Qt 5.15.18 accessibility bridge on Wayland before the first export.
+- The editor limits its initial width when opened from a narrow Wayland window.
+
+## 1.0.0-rc.1 · 29 December 2026 · Local testing only
+
+- The unpublished amd64 build uses core26, strict confinement and the stable build grade. The Store beta remains a separate release.
+
+- Tab and Shift+Tab leave either file list in wide and compact layouts. The selected row remains selected on return. Arrow keys still move within a list.
+- The manual explains which beta is in the Store, how to check a receive after interruption and what Orca could read on each desktop. The Wayland screen reader problem remains open.
+
+## 0.2.0-beta.4 · 25 December 2026 · Snap Store beta, revision 2
 
 The Snap requests `desktop-legacy` so Qt can use the accessibility bus on X11 and XWayland. The X11 launcher now also uses the packaged Compose tables and the IBus portal when appropriate. The default Wayland platform selection and transfer settings are unchanged.
 
@@ -51,7 +80,7 @@ Refresh reports its result and elapsed time in the Activity Log. A failed or can
 
 ## 0.2.0-dev · Development history
 
-- Tested the installed 48L-021B Snap under strict confinement on Ubuntu 26.04.1. Added five live confinement regressions. Wayland startup and icon, offline tools, LCD and keyboard, private transport primitives, profile restart and Offline Demo ZIP restoration passed. AppArmor denied C-Kermit's serial lock, blocking emulator transfer workflows. Forced XCB startup also aborted. [48L-021C results](compliance/48l-021c/REPORT.md)
+- Tested the installed 48L-021B Snap under strict confinement on Ubuntu 26.04.1. Added five live confinement regressions. Wayland startup and icon, offline tools, LCD and keyboard, private transport primitives, profile restart and Offline Demo ZIP restoration passed. AppArmor denied C-Kermit's serial lock, blocking emulator transfer workflows. Forced XCB startup also aborted. The internal test record is 48L-021C.
 - Bundled the GX-specific Saturnus v0.12.1 engine in the local strict amd64 Snap. The calculator, transfers and firmware tests select a digest-verified executable and use Snap-owned profiles. The matching editable engine source, dependency notices, reconstruction instructions and patch accompany the local build.
 - Recorded the direct MIT grant for the original Saturnus private-control changes. Added the exact upstream patch inputs to the application source kit and reviewed the existing binary’s embedded data and build paths for Snap redistribution.
 - Prepared the first strict local amd64 Snap with its own data directories, Python/Qt runtime, offline manual and C-Kermit. Its package excludes emulator binaries and firmware. See the [local Snap guide](SNAP.md).

@@ -23,6 +23,7 @@ import tty
 from core import CURRENT_DIRECTORY, Entry, Listing, Issue, classify, read_small, check_name, new_name
 from bundled_engine import snap_runtime
 from i18n import translate
+import serial_guard
 
 PORT = re.compile(r"/dev/tty(USB|ACM|S)([0-9]+)")
 DIRECTORY_HEADER = re.compile(
@@ -314,7 +315,10 @@ def _open_physical_serial(port, trace=None):
             if trace:
                 trace.serial("tty locked", fd)
                 cleanup.callback(trace.serial, "after restore attempt", fd)
-            cleanup.callback(termios.tcsetattr, fd, termios.TCSANOW, saved)
+            # Arm a second holder before changing the line. The GUI still
+            # restores on normal exits, including cancellation and child failure.
+            lease = cleanup.enter_context(serial_guard.supervise(fd))
+            cleanup.callback(lease.restore, saved)
             _configure_physical_line(fd, saved)
             if trace:
                 trace.serial("raw 9600 8N1 configured", fd)
@@ -392,7 +396,10 @@ class Kermit:
 
     def _run(self, exe, action, script, data, *, pass_fds=()):
         trace = self.trace if action in ("list", "finish") else None
-        with tempfile.TemporaryDirectory(prefix="48link-") as tmp, ExitStack() as cleanup:
+        lease = serial_guard.current(pass_fds)
+        if lease:
+            lease.check()
+        with tempfile.TemporaryDirectory(prefix="48link-", dir=lease.directory if lease else None) as tmp, ExitStack() as cleanup:
             work = Path(tmp)
             if trace and cleanup.enter_context(trace.capture(work)):
                 script = script.replace("set take error on\n", "set take error on\nlog packets events.pipe\n", 1)
@@ -404,10 +411,15 @@ class Kermit:
                 raise Issue(translate("Transport", "The operation was canceled."))
             if trace:
                 trace.mark("C-Kermit starting")
+            command = [exe, "-Y", "-C", "take job.ksc,exit 1"]
+            inherited = pass_fds
+            if lease:
+                command = lease.command(command)
+                inherited = (*pass_fds, lease.request, lease.reply)
             proc = subprocess.Popen(
-                [exe, "-Y", "-C", "take job.ksc,exit 1"], cwd=work,
+                command, cwd=work,
                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                pass_fds=pass_fds,
+                pass_fds=inherited,
                 env={**os.environ, "LC_ALL": "C", "TERM": "dumb"},
             )
             output = b""
@@ -417,9 +429,16 @@ class Kermit:
                 until = time.monotonic() + (30 if action in ("list", "finish", "probe") else 600)
                 while True:
                     try:
-                        output = proc.communicate(timeout=0.15)[0]
+                        output = proc.communicate(timeout=0.03 if lease else 0.15)[0]
                         break
                     except subprocess.TimeoutExpired:
+                        if lease:
+                            try:
+                                lease.check()
+                            except OSError:
+                                proc.kill()
+                                proc.wait()
+                                raise
                         if self.cancel_event.is_set():
                             if trace:
                                 trace.mark("host cancellation")
@@ -452,6 +471,8 @@ class Kermit:
                         output = output[:counters.start()] + output[counters.end():]
                     if trace:
                         trace.mark(f"final xfer (retransmits, damaged, timeouts)={self.list_stats}")
+            if lease:
+                lease.check()
             log = output.decode("utf-8", "replace").strip()
             if proc.returncode or OK not in (s.strip() for s in log.splitlines()):
                 message = translate("Transport", "C-Kermit did not complete the operation.")

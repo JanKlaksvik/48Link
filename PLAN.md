@@ -2,13 +2,15 @@
 
 Development plan for **0.2.0-beta.4**, 20 December 2026.
 
+This is a historical checklist. For current beta availability and remaining desktop limitations, see the [Snap guide](SNAP.md) and [known limitations](manual/en/19-limitations.html).
+
 ## Desktop checks
 
 - [ ] 01 · Test the local package on Ubuntu 24.04 LTS and 26.04 LTS. Launch 48Link from the applications menu, run `48link --check` and record any error message.
 - [ ] 02 · In Offline Demo, send `MIDDEL` to the calculator, receive it back on the PC and open the backup ZIP. Compare the received object with the original. Create and edit a new User RPL program.
 
-- [x] 48L-021C · Test the installed 021B Snap on Ubuntu 26.04.1 under snapd. Verified strict enforcement, interface state, hidden-file isolation, Wayland startup and icon, the offline tools, private transports, LCD, keyboard, saved stack and Offline Demo ZIP restoration. Recorded the transfer failures, socket observations and audit evidence. [Installed Snap report](compliance/48l-021c/REPORT.md)
-- [x] 48L-021C1 · Verified inherited emulator PTY descriptors, transfers, automated RPL, restoration and shutdown under strict confinement. [Installed tests](compliance/48l-021c1/REPORT.md)
+- [x] 48L-021C · Test the installed 021B Snap on Ubuntu 26.04.1 under snapd. Verified strict enforcement, interface state, hidden-file isolation, Wayland startup and icon, the offline tools, private transports, LCD, keyboard, saved stack and Offline Demo ZIP restoration. Recorded the transfer failures, socket observations and audit evidence. The internal test record is 48L-021C.
+- [x] 48L-021C1 · Verified inherited emulator PTY descriptors, transfers, automated RPL, restoration and shutdown under strict confinement.
 - [ ] Investigate the forced XCB startup abort on the Wayland host. Verify a dedicated X11 login, Ubuntu 24.04, settings and profiles across a Snap refresh, desktop file selection and a real serial-slot connection. [Snap guide](SNAP.md)
 
 ## Physical HP 48GX and cable
@@ -55,8 +57,7 @@ packages and test fixtures.
 - [x] 48L-017 · Run per-program test suites on disposable revision R calculators, compare binary stack results, and export JSON and CSV reports. See the [firmware and isolation checks](AUTOMATED-RPL-TESTS.md).
 - [ ] Repeat the editor desktop checks on Ubuntu 24.04 LTS and the editor Send workflow on a physical calculator.
 
-48Link is free to use. English is the default interface language. Snap Store
-distribution is planned for a future release.
+48Link is free to use. English is the default interface language. The Snap Store beta reached revision 2 on 25 December 2026.
 
 ## Completed locally
 

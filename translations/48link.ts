@@ -4,7 +4,7 @@
 <context>
     <name>About</name>
     <message>
-        <location filename="../link48.py" line="+180"/>
+        <location filename="../link48.py" line="+194"/>
         <location line="+178"/>
         <source>About 48Link</source>
         <translation type="unfinished"></translation>
@@ -533,7 +533,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../editor_workspace.py" line="+296"/>
+        <location filename="../editor_workspace.py" line="+305"/>
         <location filename="../support.py" line="+72"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
@@ -547,7 +547,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+349"/>
+        <location line="+379"/>
         <source>Send the active tab to the connected calculator or Offline Demo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -587,7 +587,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../editor_workspace.py" line="-257"/>
+        <location filename="../editor_workspace.py" line="-262"/>
         <source>Use HP escape sequences for unsupported characters.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -602,7 +602,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+15"/>
         <source>RPL symbols</source>
         <translation type="unfinished"></translation>
     </message>
@@ -623,12 +623,12 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
     </message>
     <message>
         <location line="+15"/>
-        <location line="+434"/>
+        <location line="+448"/>
         <source>Open programs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-426"/>
+        <location line="-440"/>
         <source>Object name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -843,17 +843,22 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+49"/>
         <source>No matches</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+12"/>
+        <source>Match, line {line}, column {column}. {context}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
         <source>{count} replacements</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+45"/>
         <source>No documented command at the cursor.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -874,23 +879,23 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
     </message>
     <message>
         <location line="+80"/>
-        <location line="+62"/>
+        <location line="+65"/>
         <source>The editor accepts ASCII User RPL source files only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-56"/>
-        <location line="+118"/>
+        <location line="-59"/>
+        <location line="+121"/>
         <source>User RPL files (*.rpl *.asc *.txt *.prg);;All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-113"/>
+        <location line="-116"/>
         <source>Cannot open file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+24"/>
         <source>Ln {line}, Col {column}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1421,7 +1426,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
 <context>
     <name>Integrity</name>
     <message>
-        <location filename="../integrity.py" line="+20"/>
+        <location filename="../integrity.py" line="+23"/>
         <source>Transfer completed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1441,12 +1446,12 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+104"/>
+        <location line="+112"/>
         <source>Read-back used a different transfer format. Check the calculator FMT setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>{size} bytes match byte-for-byte. SHA-256 {digest}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1506,7 +1511,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+4"/>
         <source>Token verification is available for User RPL programs only.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1584,7 +1589,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
     <message><source>Kermit reported {retries} retransmissions, {damaged} damaged packets, {timeouts} timeouts.</source><translation type="unfinished"></translation></message>
     <message><source>Resize window</source><translation type="unfinished"></translation></message>
     <message>
-        <location filename="../link48.py" line="-963"/>
+        <location filename="../link48.py" line="-1007"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1609,13 +1614,13 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+63"/>
         <location filename="../support.py" line="-22"/>
         <source>Calculator Development Studio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../link48.py" line="+29"/>
+        <location filename="../link48.py" line="+30"/>
         <source>Emulator</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1661,12 +1666,12 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
     <message>
         <location line="+18"/>
         <location line="+137"/>
-        <location line="+346"/>
+        <location line="+376"/>
         <source>DEMO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-471"/>
+        <location line="-501"/>
         <source>Connection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1707,12 +1712,12 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
     </message>
     <message>
         <location line="+2"/>
-        <location line="+428"/>
+        <location line="+458"/>
         <source>Connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-426"/>
+        <location line="-456"/>
         <source>Calculator Panel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1742,12 +1747,12 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+96"/>
         <source>This PC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-89"/>
         <source>Choose Directory</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1902,7 +1907,7 @@ Not attempted after this object: {pending}. Inspect the directory before retryin
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+89"/>
         <source>Emulator stopped</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2772,7 +2777,7 @@ Choose Open PC Directory to view the backup.</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../editor_workspace.py" line="-693"/>
+        <location filename="../editor_workspace.py" line="-715"/>
         <source>The source contains an unexpected control character.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2958,7 +2963,7 @@ Choose Open PC Directory to view the backup.</source>
 <context>
     <name>Support</name>
     <message>
-        <location filename="../link48.py" line="-704"/>
+        <location filename="../link48.py" line="-734"/>
         <location filename="../support.py" line="-14"/>
         <source>Support Development</source>
         <translation type="unfinished"></translation>
@@ -3456,7 +3461,7 @@ Choose Open PC Directory to view the backup.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+679"/>
+        <location line="+709"/>
         <source>Approve the guarded removal of these recorded objects: {names}.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3466,7 +3471,7 @@ Choose Open PC Directory to view the backup.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+174"/>
+        <location line="+538"/>
         <source>Read-back verification is enabled.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3481,7 +3486,12 @@ Choose Open PC Directory to view the backup.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+32"/>
+        <source>{name}: Transfer completed. The calculator returned a binary object, so 48Link could not verify the original User RPL text. Check the object on the calculator before sending again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+31"/>
         <source>{name}: {result}</source>
         <translation type="unfinished"></translation>
     </message>

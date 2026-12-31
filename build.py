@@ -16,7 +16,7 @@ from bundled_engine import ENGINE_LOCATION, verified_gx_engine
 
 BASE = Path(__file__).resolve().parent
 SRC = f"48Link-{VERSION}-source.zip"
-MODULES = ["link48_version.py", "bundled_engine.py", "core.py", "dialogs.py", "file_chooser.py", "i18n.py", "link48.py", "style.py", "transport.py", "diagnose.py",
+MODULES = ["link48_version.py", "bundled_engine.py", "core.py", "dialogs.py", "file_chooser.py", "i18n.py", "link48.py", "style.py", "transport.py", "serial_guard.py", "diagnose.py",
            "emulator.py", "emulator_setup.py", "private_session.py", "calculator_panel.py", "run_source.py", "program_runner.py",
            "integrity.py", "restoration.py", "recovery.py", "serial_diagnostics.py", "transfer_dialogs.py", "editor_workspace.py", "rpl_editor.py", "editor_templates.py",
            "rpl_commands.py", "rpl_charset.py", "rpl_highlighter.py", "reference_context.py",
@@ -165,7 +165,7 @@ def build(source_dir=None):
             control.chmod(0o644)
             run(["dpkg-deb", "--root-owner-group", "--build", str(pkg), str(BASE.parent)], check=True)
     more = ["48link", "fake_peer.py", "test_ui.py", "test_core.py", "test_gx_directory.py", "build.py",
-            "test_physical_transport.py", "test_serial_diagnostics.py", "test_serial_selection.py",
+            "test_serial_guard.py", "test_physical_transport.py", "test_serial_diagnostics.py", "test_serial_selection.py",
             "test_directory_refresh.py", "test_kermit_trace.py",
             "test_file_chooser.py", "test_appearance.py", "test_window_resizing.py",
             "test_emulator.py", "test_emulator_ui.py", "test_emulator_transport.py", "test_private_control.py",

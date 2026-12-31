@@ -34,6 +34,29 @@ class WorkspaceTests(unittest.TestCase):
         self.app.processEvents()
         self.addCleanup(self.w.deleteLater)
 
+    def test_wayland_editor_fits_a_tiled_parent_without_shrinking_other_windows(self):
+        self.parent.resize(720, 800)
+        self.parent.show()
+        self.app.processEvents()
+        for driver, width in (("wayland", 720), ("wayland", 1100), ("xcb", 720)):
+            with self.subTest(driver=driver, width=width), patch.object(QApplication, "platformName", return_value=driver):
+                self.parent.resize(width, 800)
+                self.app.processEvents()
+                window = Editor(self.parent, self.folder)
+                self.addCleanup(window.deleteLater)
+                window.show()
+                window.show_find()
+                self.app.processEvents()
+                if driver == "wayland" and width < 900:
+                    self.assertLessEqual(window.width(), self.parent.width())
+                    self.assertTrue(window.query.isVisible())
+                    self.assertGreater(window.query.width(), 0)
+                    self.assertTrue(window.rect().contains(window.query.mapTo(window, window.query.rect().center())))
+                else:
+                    self.assertGreaterEqual(window.width(), 900)
+                window.close()
+        self.parent.close()
+
     def test_independent_files_drafts_and_reopen_focus(self):
         first = self.w.editor
         first.insertPlainText("1")
@@ -179,6 +202,128 @@ class WorkspaceTests(unittest.TestCase):
             self.assertTrue(self.w.close_tab(0))
         self.assertEqual(self.w.tabs.count(), 1)
         self.assertIn(b"1", (self.folder / "CLOSED.rpl").read_bytes())
+
+    def test_find_speaks_selection_before_escape_without_moving_focus(self):
+        page = self.w.editor
+        page.setPlainText("ALFA HP FIRST\nBETA HP SECOND")
+        self.w.show_find()
+        self.w.query.setText("HP")
+        with patch.object(self.w, "_announce_find", create=True) as announce:
+            for key, modifier, line in (
+                (Qt.Key_Return, Qt.NoModifier, 1), (Qt.Key_Return, Qt.NoModifier, 2),
+                (Qt.Key_F3, Qt.ShiftModifier, 1), (Qt.Key_F3, Qt.ShiftModifier, 2),
+                (Qt.Key_F3, Qt.NoModifier, 1),
+            ):
+                QTest.keyClick(self.w.query, key, modifier)
+                self.assertIs(self.app.focusWidget(), self.w.query)
+                self.assertEqual(page.textCursor().selectedText(), "HP")
+                text = page.toPlainText().splitlines()[line - 1]
+                announce.assert_called_once_with(f"Match, line {line}, column 6. {text}")
+                announce.reset_mock()
+        QTest.keyClick(self.w.query, Qt.Key_Escape)
+        self.assertIs(self.app.focusWidget(), page)
+        self.assertEqual(page.textCursor().selectionStart(), 5)
+        self.assertFalse(page.document().isModified())
+
+    def test_find_miss_removes_stale_selection_and_reports_repeat(self):
+        page = self.w.editor
+        page.setPlainText("ALFA HP FIRST")
+        page.selectAll()
+        self.w.show_find()
+        self.w.query.setText("QQQ")
+        with patch.object(self.w, "_announce_find", create=True) as announce:
+            for backwards in (False, True):
+                self.assertFalse(self.w.find_next(backwards))
+                self.assertFalse(page.textCursor().hasSelection())
+                self.assertEqual(self.w.find_info.text(), "No matches")
+                announce.assert_called_once_with("No matches")
+                announce.reset_mock()
+        QTest.keyClick(self.w.query, Qt.Key_Escape)
+        QTest.keyClicks(page, "!")
+        self.assertEqual(page.toPlainText(), "ALFA HP FIRST!")
+        page.undo()
+        self.assertEqual(page.toPlainText(), "ALFA HP FIRST")
+
+    def test_find_distinguishes_columns_after_non_bmp_and_matches_actual_case(self):
+        self.w.editor.setPlainText("😀 hp HP")
+        self.w.show_find()
+        self.w.query.setText("HP")
+        self.w.match_case.setChecked(False)
+        with patch.object(self.w, "_announce_find", create=True) as announce:
+            for col, selected in ((3, "hp"), (6, "HP"), (3, "hp")):
+                self.assertTrue(self.w.find_next())
+                self.assertEqual(self.w.editor.textCursor().selectedText(), selected)
+                announce.assert_called_once_with(f"Match, line 1, column {col}. 😀 hp HP")
+                announce.reset_mock()
+
+    def test_find_limits_context_and_does_not_speak_an_empty_query(self):
+        self.w.editor.setPlainText("other\n" + "x" * 500 + " HP " + "y" * 500 + "\nother")
+        self.w.show_find()
+        with patch.object(self.w, "_announce_find", create=True) as announce:
+            self.assertFalse(self.w.find_next())
+            announce.assert_not_called()
+            self.w.query.setText("HP")
+            self.assertTrue(self.w.find_next(True))
+            announce.assert_called_once()
+            text = announce.call_args.args[0]
+            self.assertTrue(text.startswith("Match, line 2, column 502. "))
+            self.assertIn(" HP ", text)
+            self.assertNotIn("other", text)
+            self.assertLessEqual(len(text), 100)
+
+    def test_find_relays_only_own_qt_description_once_and_restores_original(self):
+        from PyQt5.QtDBus import QDBusMessage, QDBusVariant
+        self.w.editor.setPlainText("HP")
+        self.w.show_find()
+        self.w.query.setAccessibleDescription("Hint")
+        self.w.query.setText("HP")
+        with patch("editor_workspace.QDBusConnection", create=True) as connection:
+            bus = connection.return_value
+            bus.baseService.return_value = ":1.25"
+            self.assertTrue(self.w.find_next())
+            bus.connect.assert_called_once()
+            service, path, interface, member, args, signature, callback = bus.connect.call_args.args
+            self.assertEqual((service, path, interface, member, args, signature),
+                             (":1.25", "", "org.a11y.atspi.Event.Object", "PropertyChange",
+                              ["accessible-description"], "siiv(so)"))
+            path = "/org/a11y/atspi/accessible/123"
+            event = QDBusMessage.createSignal(path, interface, member)
+            with patch("editor_workspace.QTimer.singleShot") as later:
+                callback(event)
+                callback(event)
+                bus.send.assert_called_once()
+                later.assert_called_once()
+                delay, clear = later.call_args.args
+                self.assertGreater(delay, 0)
+                clear()
+            self.assertEqual(self.w.query.accessibleDescription(), "Hint")
+            self.assertTrue(self.w.query.hasFocus())
+            self.assertEqual(bus.send.call_count, 2)
+            for call, text in zip(bus.send.call_args_list, ("Match, line 1, column 1. HP", "")):
+                msg = call.args[0]
+                self.assertEqual((msg.path(), msg.interface(), msg.member()), (path, interface, member))
+                self.assertEqual(msg.arguments()[:3], ["accessible-description", 0, 0])
+                payload = msg.arguments()[3]
+                self.assertEqual(payload.variant() if isinstance(payload, QDBusVariant) else payload, text)
+
+    def test_find_offline_and_late_feedback_keep_editor_usable(self):
+        page = self.w.editor
+        page.setPlainText("HP")
+        self.w.show_find()
+        self.w.query.setText("HP")
+        with patch("editor_workspace.QDBusConnection", create=True) as connection:
+            bus = connection.return_value
+            bus.isConnected.return_value = False
+            self.assertTrue(self.w.find_next())
+            bus.connect.assert_not_called()
+            bus.isConnected.return_value = True
+            self.assertTrue(self.w.find_next())
+            bus.connect.assert_called_once()
+            self.w.hide_find()
+            bus.connect.call_args.args[-1](None)
+            bus.send.assert_not_called()
+        self.assertTrue(page.hasFocus())
+        self.assertEqual(page.textCursor().selectedText(), "HP")
 
     def test_find_wrap_case_reverse_and_replacement_is_one_undo_step(self):
         page = self.w.editor

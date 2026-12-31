@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Project contributions are licensed as described in COPYRIGHT.md.
 """Read-only evidence for a transfer. A missing acknowledgment never triggers a resend."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import re
@@ -15,6 +15,7 @@ from transport import DIRECTORY_HEADER, Kermit, UploadInterrupted
 class Verification:
     state: str
     detail: str
+    asc_program_to_bin: bool = field(default=False, kw_only=True)
 
     @property
     def message(self):
@@ -114,6 +115,14 @@ def _program_tokens(data):
     return settings.groups(), tokens
 
 
+def _is_user_rpl_program(data):
+    try:
+        _program_tokens(data)
+    except UnsupportedProgram:
+        return False
+    return True
+
+
 def compare_payload(expected, received):
     try:
         mode = classify(expected)
@@ -127,7 +136,8 @@ def compare_payload(expected, received):
         received_mode = "damaged"
     if received_mode in {"BIN", "ASC"} and received_mode != mode:
         return Verification("unavailable", translate(
-            "Integrity", "Read-back used a different transfer format. Check the calculator FMT setting."))
+            "Integrity", "Read-back used a different transfer format. Check the calculator FMT setting."),
+            asc_program_to_bin=mode == "ASC" and received_mode == "BIN" and _is_user_rpl_program(expected))
     if mode == "BIN":
         source_hash, actual_hash = sha256(expected).hexdigest(), sha256(received).hexdigest()
         equal_bytes = expected == received
@@ -186,15 +196,13 @@ def _inspect(client, name, expected, path, readback):
             return TransferResult("unavailable", translate(
                 "Integrity", "The object changed during read-back."), listing)
         if classify(expected) == "ASC" and entry.kind.casefold() != "program":
-            try:
-                _program_tokens(expected)
-            except UnsupportedProgram:
+            if not _is_user_rpl_program(expected):
                 return TransferResult("unavailable", translate(
                     "Integrity", "Token verification is available for User RPL programs only."), listing)
             return TransferResult("failed", translate(
                 "Integrity", "Expected a User RPL program. The calculator reported {kind}.").format(kind=entry.kind), listing)
         result = compare_payload(expected, received)
-        return TransferResult(result.state, result.detail, listing)
+        return TransferResult(result.state, result.detail, listing, asc_program_to_bin=result.asc_program_to_bin)
     except (Issue, OSError) as error:
         return TransferResult("unavailable", str(error), None)
 

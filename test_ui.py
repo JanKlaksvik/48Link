@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from PyQt5.QtCore import QLocale
+from PyQt5.QtCore import QLocale, Qt
 from PyQt5.QtTest import QTest
 from PyQt5.QtWidgets import QApplication
 from core import Listing, backup
@@ -22,6 +22,69 @@ from dialogs import Editor
 
 BASE = Path(__file__).resolve().parent
 FIXTURES = BASE / "tests" / "fixtures"
+
+
+class WaylandAccessibility(unittest.TestCase):
+    """Keep the first adapter export behind the Qt connection in the event queue."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.app = QApplication.instance() or app_setup()
+
+    def exercise(self, connected, registered):
+        from PyQt5.QtCore import QObject, pyqtSignal, pyqtSlot
+        from link48 import _WaylandAccessibility
+
+        events = []
+
+        class DBusConnection(QObject):
+            enabledChanged = pyqtSignal(bool)
+
+            @pyqtSlot(str)
+            def connectA11yBus(self, address):
+                events.append(("connect", address))
+
+        helper = DBusConnection()
+        helper.enabledChanged.connect(lambda enabled: events.append(("activate", enabled)))
+        _WaylandAccessibility(self.app, "unix:path=/example")
+        watcher = QObject(helper)
+        self.assertEqual(events, [])
+        with patch("PyQt5.QtDBus.QDBusConnection") as connection, patch("link48.qWarning") as warning:
+            bus = connection.return_value
+            bus.isConnected.return_value = connected
+            bus.objectRegisteredAt.return_value = object() if registered else None
+            self.app.processEvents()
+            another = QObject(helper)
+            self.app.processEvents()
+            connection.assert_called_once_with("a11y")
+            if not connected:
+                warning.assert_called_once()
+            else:
+                warning.assert_not_called()
+        self.assertIs(watcher.parent(), another.parent())
+        return events
+
+    def test_connect_then_export_once(self):
+        self.assertEqual(self.exercise(True, False), [("connect", "unix:path=/example"), ("activate", True)])
+
+    def test_no_export_without_a_connection(self):
+        self.assertEqual(self.exercise(False, False), [("connect", "unix:path=/example")])
+
+    def test_do_not_repeat_an_existing_export(self):
+        self.assertEqual(self.exercise(True, True), [("connect", "unix:path=/example")])
+
+    def test_scope_is_the_reviewed_wayland_snap(self):
+        from unittest.mock import Mock
+        from link48 import _WaylandAccessibility
+
+        for snap, platform, version in ((False, "wayland", "5.15.18"), (True, "xcb", "5.15.18"),
+                                         (True, "wayland", "5.15.19"), (True, "offscreen", "5.15.18")):
+            app = Mock()
+            app.platformName.return_value = platform
+            with patch("link48.snap_runtime", return_value=snap), patch("link48.qVersion", return_value=version), \
+                    patch("PyQt5.QtDBus.QDBusConnection") as connection:
+                _WaylandAccessibility.install(app)
+                connection.sessionBus.assert_not_called()
 
 
 class DemoWindow(unittest.TestCase):
@@ -56,6 +119,126 @@ class DemoWindow(unittest.TestCase):
         w.refresh_btn.click()
         self.wait()
         self.assertEqual(w.hp.rowCount(),3)
+
+    def test_file_tables_identify_their_side_after_reload(self):
+        w = self.win
+        for phase in ("initial", "empty", "reloaded"):
+            with self.subTest(phase=phase):
+                if phase == "empty":
+                    w.folder = self.dest / "empty"
+                    w.folder.mkdir()
+                    w.load_local()
+                    w.show_list(Listing(()))
+                elif phase == "reloaded":
+                    w.folder = self.dest
+                    w.load_local()
+                    w.show_list(w.demo.listing())
+                for grid in (w.pc, w.hp):
+                    self.assertEqual(grid.rowCount(), 0 if phase == "empty" else 3)
+                    self.assertEqual([grid.horizontalHeaderItem(i).text() for i in range(grid.columnCount())],
+                                     ["Name", "Type", "Size"])
+                    self.assertIsNone(current(grid))
+                self.assertEqual((w.pc.accessibleName(), w.hp.accessibleName()), ("This PC", "HP 48GX"))
+
+    def test_first_tab_enters_table_without_changing_the_current_cell(self):
+        from PyQt5.QtTest import QSignalSpy
+        for grid in (self.win.pc, self.win.hp):
+            with self.subTest(grid=grid):
+                self.assertIsNone(current(grid))
+                changes = QSignalSpy(grid.selectionModel().currentChanged)
+                for _ in range(20):
+                    if grid.hasFocus():
+                        break
+                    QTest.keyClick(self.app.focusWidget(), Qt.Key_Tab)
+                self.assertTrue(grid.hasFocus())
+                self.assertEqual(len(changes), 0)
+                self.assertIsNone(current(grid))
+                QTest.keyClick(grid, Qt.Key_Down)
+                self.assertEqual(grid.currentRow(), 1)
+                self.assertEqual(len(changes), 1)
+                self.assertIsNotNone(current(grid))
+
+    @patch("PyQt5.QtDBus.QDBusConnection")
+    def test_changed_row_count_renews_accessible_table_and_preserves_focus(self, connection):
+        connection.return_value.isConnected.return_value = True
+        w = self.win
+        for side, following in (("pc", w.open_btn), ("hp", w.library_btn)):
+            with self.subTest(side=side):
+                grid = getattr(w, side)
+                grid.setFocus()
+                grid.selectRow(1)
+                self.app.processEvents()
+                self.assertIsNotNone(current(grid))
+                title = grid.accessibleName()
+                if side == "pc":
+                    w.folder = self.dest / "vacant"
+                    w.folder.mkdir()
+                    w.load_local()
+                else:
+                    w.show_list(Listing(()))
+                empty = getattr(w, side)
+                self.assertIsNot(empty, grid)
+                self.assertIs(self.app.focusWidget(), empty)
+                self.assertEqual(empty.accessibleName(), title)
+                self.assertIsNone(current(empty))
+                QTest.keyClick(empty, Qt.Key_Tab)
+                self.assertIs(self.app.focusWidget(), following)
+                QTest.keyClick(following, Qt.Key_Tab, Qt.ShiftModifier)
+                self.assertIs(self.app.focusWidget(), empty)
+                if side == "pc":
+                    w.folder = self.dest
+                    w.load_local()
+                else:
+                    w.show_list(w.demo.listing())
+                restored = getattr(w, side)
+                self.assertIsNot(restored, empty)
+                self.assertIs(self.app.focusWidget(), restored)
+                self.assertEqual(restored.accessibleName(), title)
+                self.assertIsNone(current(restored))
+                restored.selectRow(0)
+                self.assertTrue((w.send_btn if side == "pc" else w.get_btn).isEnabled())
+
+    def test_table_uses_the_supplied_heading(self):
+        from link48 import pane
+
+        title = "Denne PC-en"
+        card, grid, *_ = pane(title, "computer")
+        self.addCleanup(card.deleteLater)
+        self.assertEqual(grid.accessibleName(), title)
+
+    def test_tab_leaves_file_tables_and_preserves_selection(self):
+        w = self.win
+
+        def press(key, modifiers=Qt.NoModifier):
+            QTest.keyClick(self.app.focusWidget(), key, modifiers)
+            self.app.processEvents()
+
+        for table, previous, following in ((w.pc, w.refresh_btn, w.open_btn),
+                                           (w.hp, w.get_btn, w.backup_btn)):
+            for _ in range(8):
+                if self.app.focusWidget() is table:
+                    break
+                press(Qt.Key_Tab)
+            self.assertIs(self.app.focusWidget(), table)
+            for width in (1100, 640, 1100):
+                w.resize(width, 720)
+                self.app.processEvents()
+                press(Qt.Key_End, Qt.ControlModifier)
+                press(Qt.Key_Home, Qt.ControlModifier)
+                for row in range(3):
+                    if row:
+                        press(Qt.Key_Down)
+                        press(Qt.Key_Right)
+                    self.assertEqual((table.currentRow(), table.currentColumn()), (row, row))
+                    selected = current(table)
+                    self.assertIsNotNone(selected)
+                    for direction, neighbor, reverse in ((Qt.NoModifier, following, Qt.ShiftModifier),
+                                                         (Qt.ShiftModifier, previous, Qt.NoModifier)):
+                        press(Qt.Key_Tab, direction)
+                        self.assertIs(self.app.focusWidget(), neighbor)
+                        press(Qt.Key_Tab, reverse)
+                        self.assertIs(self.app.focusWidget(), table)
+                        self.assertEqual(current(table), selected)
 
     def test_send_get_zip(self):
         w = self.win

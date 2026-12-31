@@ -1,6 +1,6 @@
 # 48L-018 · Offline user manual verification
 
-48Link · Calculator Development Studio · 0.2.0-beta.4
+48Link · Calculator Development Studio · 1.0.0
 
 Choose **Help → User Manual** in the main window. The [English contents](manual/en/index.html) also open directly from disk in a browser. Start with [Getting started](manual/en/03-getting-started.html) for a round trip in Offline Demo or [Introduction to User RPL](manual/en/10-user-rpl.html) for a first stack calculation.
 
@@ -57,7 +57,7 @@ The Debian payload contains the reader and complete manual under `/usr/share/48l
 
 For future Snap staging, retain the Debian payload’s relative layout, including `usr/share/48link/manual_viewer.py` and the whole `usr/share/48link/manual/` tree. The reader resolves resources relative to its own module. The unpacked payload was exercised at a temporary prefix with its application and manual tree read-only. Help opened all 21 pages, found two chapters for “tolerance”, displayed the demo PNG and followed an anchor and a next-chapter action. Store publication, confinement, the launcher and host integration need their own Snap trial.
 
-The 48L-018 build outputs are preserved as private historical artifacts. Use the current release candidate and its verification report when preparing a public package.
+The 48L-018 build outputs are preserved as private historical artifacts. Use the current local build and its verification report when preparing a public package.
 
 ## Files changed
 

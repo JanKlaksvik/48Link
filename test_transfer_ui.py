@@ -89,6 +89,70 @@ class TransferWindowTests(unittest.TestCase):
         self.assertIn("Transfer verified", self.w.log.toPlainText())
         self.assertFalse(self.w.inspect_action.isEnabled())
 
+    def test_acknowledged_program_with_binary_reply_explains_delivery_in_dialog_and_log(self):
+        source = rpl(r"\<< 37 \>>")
+        notice = ("TEST: Transfer completed. The calculator returned a binary object, so 48Link could not "
+                  "verify the original User RPL text. Check the object on the calculator before sending again.")
+        self.w.verify_action.setChecked(True)
+        with patch.object(self.w.demo, "get", return_value=b"HPHP48-R\x01\x02\x03"), \
+                patch.object(self.w.demo, "send", wraps=self.w.demo.send) as send, \
+                patch("link48.QInputDialog.getText", return_value=("TEST", True)):
+            self.w.send_snapshot(source, "test.rpl", "TEST", self.w)
+            self.wait()
+            send.assert_called_once_with("TEST", source)
+        self.assertTrue(self.w.inspect_action.isEnabled())
+        self.assertIn(source, self.w.pending_uploads.values())
+        self.assertNotIn("Transfer verified", self.w.log.toPlainText())
+        self.alert.assert_called_once_with(self.w, "Upload verification", notice)
+        self.assertTrue(self.w.log.toPlainText().splitlines()[-1].endswith(notice))
+
+    def test_binary_reply_during_inspection_does_not_confirm_a_lost_ack(self):
+        original = self.w.demo.send
+
+        def lose_ack(name, data):
+            original(name, data)
+            raise Issue("missing acknowledgment")
+
+        with patch.object(self.w.demo, "send", side_effect=lose_ack) as send:
+            self.send()
+            self.assertIn("Upload outcome unknown", self.w.log.toPlainText())
+            self.assertNotIn("Transfer completed", self.w.log.toPlainText())
+            self.w.log.clear()
+            self.alert.reset_mock()
+            with patch.object(self.w.demo, "get", return_value=b"HPHP48-R\x01\x02\x03"), \
+                    patch("link48.QInputDialog.getItem", return_value=("TEST", True)):
+                self.w.inspect_previous()
+                self.wait()
+            send.assert_called_once()
+        self.alert.assert_called_once()
+        for text in (self.alert.call_args.args[2], self.w.log.toPlainText()):
+            self.assertIn("Verification unavailable", text)
+            self.assertNotIn("Transfer completed", text)
+        self.assertTrue(self.w.inspect_action.isEnabled())
+
+    def test_other_unavailable_checks_do_not_claim_binary_return_of_a_program(self):
+        program = rpl(r"\<< 37 \>>")
+        binary = b"HPHP48-R\x01\x02\x03"
+        self.w.verify_action.setChecked(True)
+        for index, (source, reply) in enumerate((
+            (binary, program), (program, b"unknown"), (program, program.replace(b"A(D)", b"A(R)")),
+            (rpl("37"), binary), (rpl(r"\<< 37"), binary), (program.replace(b"T(3)", b"T(1)"), binary),
+        )):
+            with self.subTest(index=index):
+                self.w.log.clear()
+                self.alert.reset_mock()
+                name = f"OBJ{index}"
+                with patch.object(self.w.demo, "get", return_value=reply), \
+                        patch.object(self.w.demo, "send", wraps=self.w.demo.send) as send, \
+                        patch("link48.QInputDialog.getText", return_value=(name, True)):
+                    self.w.send_snapshot(source, "fixture", name, self.w)
+                    self.wait()
+                    send.assert_called_once_with(name, source)
+                self.alert.assert_called_once()
+                for text in (self.alert.call_args.args[2], self.w.log.toPlainText().splitlines()[-1]):
+                    self.assertIn("Verification unavailable", text)
+                    self.assertNotIn("Transfer completed", text)
+
     def test_ambiguous_ack_recovered_read_only_and_bound_to_target(self):
         original = self.w.demo.send
         def accept_then_interrupt(name, data):
